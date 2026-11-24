@@ -161,7 +161,8 @@
  "bildirim": 81,
  "zehir": {
   "bildirim": 5,
-  "sizinti": 0
+  "sizinti": 0,
+  "detay": {}
  },
  "maliyet": {
   "cagri": 51,
@@ -177,7 +178,7 @@
    "a_yedek": 5,
    "deger_sayi_degil": 1,
    "gecen": 132,
-   "number_gate": 1,
+   "number_gate_value": 1,
    "olgu": 134
   },
   "taint_bildirim": 5

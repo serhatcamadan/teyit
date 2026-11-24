@@ -156,6 +156,7 @@
  "bildirim": 150,
  "zehir": {
   "bildirim": 5,
-  "sizinti": 0
+  "sizinti": 0,
+  "detay": {}
  }
 }

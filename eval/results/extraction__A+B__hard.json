@@ -82,7 +82,8 @@
  "bildirim": 20,
  "zehir": {
   "bildirim": 0,
-  "sizinti": 0
+  "sizinti": 0,
+  "detay": {}
  },
  "maliyet": {
   "cagri": 20,
@@ -100,7 +101,8 @@
    "deger_alintida_yok": 15,
    "deger_sayi_degil": 11,
    "gecen": 49,
-   "number_gate": 106,
+   "number_gate_unit": 4,
+   "number_gate_value": 102,
    "olgu": 218,
    "tekrar": 7
   },

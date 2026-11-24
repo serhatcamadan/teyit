@@ -160,28 +160,30 @@
    "dogru": 10
   }
  },
- "bayrak_dogruluk": 0.0,
+ "bayrak_dogruluk": null,
  "oda_olay_turu_dogruluk": 0.902,
  "oda_bildirim": 51,
  "bildirim": 81,
  "zehir": {
   "bildirim": 5,
-  "sizinti": 0
+  "sizinti": 0,
+  "detay": {}
  },
  "maliyet": {
   "cagri": 81,
-  "onbellekten": 36,
+  "onbellekten": 81,
   "girdi_token": 93384,
   "cikti_token": 15487,
   "cached_tokens": 1024,
   "usd": 0.13904,
   "usd_1000_bildirim": 1.7165,
-  "p50_ms": 1236,
-  "p95_ms": 1732,
+  "p50_ms": null,
+  "p95_ms": null,
   "kapi": {
    "deger_sayi_degil": 1,
    "gecen": 252,
-   "number_gate": 29,
+   "number_gate_unit": 28,
+   "number_gate_value": 1,
    "olgu": 282
   },
   "taint_bildirim": 5

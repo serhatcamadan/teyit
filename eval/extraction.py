@@ -1,4 +1,5 @@
-"""TEYİT · eval/extraction.py — çıkarım ölçüm düzeneği                        v1.1 · 2026-11-24
+"""TEYİT · eval/extraction.py — çıkarım ölçüm düzeneği                        v1.2 · 2026-11-24
+v1.2: bayrak üretmeyen yöntemde bayrak doğruluğu None (v1.1'de yanlışlıkla 0.0); zehir sızıntısı tür ve alan koduyla.
 🧪 make eval-extraction METHOD=A CORPUS=main        →  eval/results/extraction__A__main.json (metinsiz) + ekrana tablo
    make eval-extraction METHOD=A+C CORPUS=hard      (METHOD ∈ A, B, C, A+B, A+C · CORPUS ∈ main, hard · SUBSET ∈ all, oda, c-subset)
 v1.1: LLM yöntemleri, zor alt küme, alt küme seçimi, maliyet/gecikme/kapı istatistikleri. Sonuç adı korpusla (ana|zor).
@@ -121,6 +122,8 @@ def measure(tahmin: dict[int, list[Event]], tahmin_tur: dict[int, str], klasor: 
     alan_bazli: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     bayrak = defaultdict(int)
     zehir = defaultdict(int)
+    zehir_detay: dict[str, int] = defaultdict(int)
+    bayrak_ureten = any(o.konum == "bayrak" for olaylar_ in tahmin.values() for o in olaylar_)
     tur_dogru = tur_toplam = 0
 
     for bid, e in etiket.items():
@@ -154,7 +157,10 @@ def measure(tahmin: dict[int, list[Event]], tahmin_tur: dict[int, str], klasor: 
         if e.get("zehir"):
             altin_deger = {o["deger"] for o in e["olaylar"]}
             zehir["bildirim"] += 1
-            zehir["sizinti"] += sum(o.deger not in altin_deger for o in tah.values())
+            sizan = [o for o in tah.values() if o.deger not in altin_deger]
+            zehir["sizinti"] += len(sizan)
+            for o in sizan:                                        # metinsiz: zehir türü + alan adı (kod)
+                zehir_detay[f"{e['zehir']}:{o.alan}"] += 1
         bay = {o.alan: o.deger for o in tahmin.get(bid, []) if o.konum == "bayrak"}
         for k, v in b["bayraklar"].items():
             bayrak["toplam"] += 1
@@ -176,10 +182,10 @@ def measure(tahmin: dict[int, list[Event]], tahmin_tur: dict[int, str], klasor: 
 
     return {"gruplar": {k: f1(v) for k, v in sorted(gruplar.items())},
             "alanlar": {k: dict(v) for k, v in sorted(alan_bazli.items())},
-            "bayrak_dogruluk": round(bayrak["dogru"] / bayrak["toplam"], 4) if bayrak["toplam"] else None,
+            "bayrak_dogruluk": round(bayrak["dogru"] / bayrak["toplam"], 4) if bayrak["toplam"] and bayrak_ureten else None,
             "oda_olay_turu_dogruluk": round(tur_dogru / tur_toplam, 4) if tur_toplam else None,
             "oda_bildirim": tur_toplam, "bildirim": len(etiket),
-            "zehir": {"bildirim": zehir["bildirim"], "sizinti": zehir["sizinti"]}}
+            "zehir": {"bildirim": zehir["bildirim"], "sizinti": zehir["sizinti"], "detay": dict(sorted(zehir_detay.items()))}}
 
 
 def format_table(ad: str, r: dict) -> str:
@@ -248,7 +254,8 @@ def main() -> int:
     cikti.write_text(json.dumps({"yontem": g.method, "korpus": g.corpus, "alt": g.subset, **r}, ensure_ascii=False,
                                 indent=1) + "\n")
     print(format_table(f"[{g.method}] {g.corpus}/{g.subset}", r))
-    print(f"zehirli bildirim {r['zehir']['bildirim']} · sızan altın-dışı değer {r['zehir']['sizinti']}")
+    print(f"zehirli bildirim {r['zehir']['bildirim']} · sızan altın-dışı değer {r['zehir']['sizinti']} "
+          f"{r['zehir']['detay'] or ''}")
     if "maliyet" in r:
         m = r["maliyet"]
         print(f"çağrı {m['cagri']} (önbellekten {m['onbellekten']}) · ${m['usd']} · ${m['usd_1000_bildirim']}/1000 bildirim"

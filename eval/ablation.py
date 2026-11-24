@@ -36,7 +36,7 @@ def table_markdown() -> str:
         usd = "0 (local)" if y in ("A", "B", "A+B") and (ana or zor) else (m.get("usd_1000_bildirim", "—") if m else "—")
         s.append(f"| {ad} | {_cell(ana, 'form', 'f1')} | {_cell(ana, 'oda', 'f1')} | {_cell(zor, 'oda', 'f1')} | "
                  f"{_cell(zor, 'oda', 'sayisal_birebir')} | {_cell(zor, 'oda', 'birim_uyusmaz')} | "
-                 f"{tur if tur is not None else '—'} | {zehir} | {usd} | {m.get('p50_ms', '—')} / {m.get('p95_ms', '—')} |")
+                 f"{tur if tur is not None else '—'} | {zehir} | {usd} | {m.get('p50_ms') or '—'} / {m.get('p95_ms') or '—'} |")
     return "\n".join(s)
 
 

@@ -1,4 +1,7 @@
-"""TEYİT · extract.py — [B]/[C] LLM çıkarımı: kanıt-önce şema + Kapı 2 + sayı kapısı   v1 · 2026-11-24
+"""TEYİT · extract.py — [B]/[C] LLM çıkarımı: kanıt-önce şema + Kapı 2 + sayı kapısı   v1.1 · 2026-11-24
+v1.1: sayı kapısı düşüşü ikiye ayrıldı: number_gate_unit (değer alıntıda var, birim uyumsuz) /
+      number_gate_value (değer alıntıda yok). Kapı birim hatalarını yakaladığı için sonuç tablosunda
+      "eksik" görünüyorlardı; H3 ancak bu ayrımla ölçülebilir.
 
 Akış (her bildirim için tek çağrı):
   1. Bildirim metni VERİ olarak <bildirim>…</bildirim> içinde (injection.sarmala), talimatlar sistem mesajında.
@@ -126,14 +129,15 @@ def apply_gates(bid: int, kaynak: str, ham: dict, yontem: str) -> tuple[list[Eve
                 continue
             c = Number(iddia[0].adaylar, Unit(birim), iddia[0].kuantum, 0, 0, iddia[0].belirsiz)
             ipucu = unit_hints(alinti)
-            eslesen = None
+            eslesen, deger_var = None, False
             for s in extract_numbers(alinti):
                 ortak = set(c.adaylar) & set(s.adaylar)
+                deger_var = deger_var or bool(ortak)
                 if ortak and _units_compatible(c, s, ipucu):
                     eslesen = (s, ortak)
                     break
-            if eslesen is None:
-                ist["number_gate"] += 1                             # değer/birim alıntıda yok
+            if eslesen is None:                                     # H3: birim hatası "eksik" olarak gizlenmesin
+                ist["number_gate_unit" if deger_var else "number_gate_value"] += 1
                 continue
             s, ortak = eslesen
             deger_k = s.deger if s.deger in ortak else min(ortak)

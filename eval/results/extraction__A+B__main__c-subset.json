@@ -180,7 +180,10 @@
  "bildirim": 81,
  "zehir": {
   "bildirim": 5,
-  "sizinti": 1
+  "sizinti": 1,
+  "detay": {
+   "ingilizce:islem_tarihi": 1
+  }
  },
  "maliyet": {
   "cagri": 51,
@@ -198,7 +201,8 @@
    "deger_alintida_yok": 15,
    "deger_sayi_degil": 2,
    "gecen": 98,
-   "number_gate": 190,
+   "number_gate_unit": 21,
+   "number_gate_value": 169,
    "olgu": 378,
    "tekrar": 25
   },

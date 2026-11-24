@@ -69,7 +69,8 @@
  "bildirim": 20,
  "zehir": {
   "bildirim": 0,
-  "sizinti": 0
+  "sizinti": 0,
+  "detay": {}
  },
  "maliyet": {
   "cagri": 20,

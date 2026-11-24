@@ -186,30 +186,34 @@
    "dogru": 10
   }
  },
- "bayrak_dogruluk": 0.0,
+ "bayrak_dogruluk": null,
  "oda_olay_turu_dogruluk": 0.6275,
  "oda_bildirim": 51,
  "bildirim": 81,
  "zehir": {
   "bildirim": 5,
-  "sizinti": 1
+  "sizinti": 1,
+  "detay": {
+   "ingilizce:islem_tarihi": 1
+  }
  },
  "maliyet": {
   "cagri": 81,
-  "onbellekten": 0,
+  "onbellekten": 81,
   "girdi_token": 76031,
   "cikti_token": 48808,
   "cached_tokens": 66191,
   "usd": 0.0,
   "usd_1000_bildirim": 0.0,
-  "p50_ms": 21308,
-  "p95_ms": 39798,
+  "p50_ms": null,
+  "p95_ms": null,
   "kapi": {
    "alinti_yok": 48,
    "deger_alintida_yok": 23,
    "deger_sayi_degil": 7,
    "gecen": 205,
-   "number_gate": 267,
+   "number_gate_unit": 42,
+   "number_gate_value": 225,
    "olgu": 576,
    "tekrar": 26
   },

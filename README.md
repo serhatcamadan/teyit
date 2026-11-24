@@ -3,7 +3,7 @@
 > Extracts a verifiable **event table** from KAP disclosures (Turkey's Public Disclosure Platform) and answers
 > questions **with evidence**: every number in an answer is checked by code to appear verbatim in its source disclosure.
 
-**Status:** Step 6/12 — LLM extraction (evidence-first schema + quote gate + number gate), hard ÖDA subset, ablation.
+**Status:** Step 6/12 done — LLM extraction (evidence-first schema + quote gate + number gate), hard ÖDA subset, ablation measured.
 Blind set sealed; the [decision rule](docs/decision-rule.md) was written before any measurement. Automated KAP access
 is suspended pending a reply from MKK ([ADR-0001](docs/adr/0001-data-path.md)).
 
@@ -21,13 +21,17 @@ KAP summarisation and raw access already exist. Teyit contributes two measuremen
 
 ## No model ↔ model (from day one; filled in Steps 5–6)
 
-| Configuration | Field F1 | Exact numeric | Unit confusion | Note |
-|---|---|---|---|---|
-| [A] deterministic parser (no model) | form 1.000 · ÖDA 0.882 (hard: 0.565) | 1.000 | 0 | synthetic; form F1 is circular (see [Step 5](docs/step-05-parser.md)); first run 0.863 / 66 unit errors |
-| [B] qwen3.5:4b local | — | — | — | |
-| [C] gpt-5.4-mini | — | — | — | |
-| [A+B] hybrid | — | — | — | |
-| [A+C] hybrid | — | — | — | |
+| Configuration | Form F1 | ÖDA F1 (main) | ÖDA F1 (hard) | Exact numeric (hard) | Poison leak | $/1000 disclosures |
+|---|---|---|---|---|---|---|
+| [A] deterministic parser (no model) | 1.000 | 0.882 | 0.565 | 0.765 | 0 | 0 |
+| [B] qwen3.5:4b local | 0.766 | 0.441 | 0.687 | 0.735 | 1 | 0 |
+| [C] gpt-5.4-mini | 0.876 | 0.939 | 0.852 | 0.912 | 0 | 1.59 |
+| [A+B] hybrid local | 1.000 | 0.739 | 0.731 | 0.853 | 1 | 0 |
+| **[A+C] hybrid gpt** | **1.000** | **0.958** | **0.852** | **0.912** | **0** | **0.94** |
+
+Synthetic data; same subset for every method; details and caveats in [Step 6](docs/step-06-llm.md). Form F1 of [A] is
+circular (the parser and the generator were written together). **The local hybrid is worse than no model on main ÖDA**
+(0.739 < 0.882): the small model's wrong values override the parser's correct ones.
 
 | Answer mode | Invented-number rate | Correct abstain | Note |
 |---|---|---|---|

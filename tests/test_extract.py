@@ -68,7 +68,7 @@ def test_gates_do_not_drop_correct_facts(korpus):
     t, tur, ek = run("B", klasor, idler, FakeModel(oracle_model(klasor)))
     r = measure(t, tur, klasor, idler)
     assert r["gruplar"]["oda"]["f1"] == 1.0, (r["gruplar"]["oda"], dict(ek["kapi"]))
-    assert r["oda_olay_turu_dogruluk"] == 1.0 and ek["kapi"].get("number_gate", 0) == 0
+    assert r["oda_olay_turu_dogruluk"] == 1.0 and not {k for k in ek["kapi"] if k.startswith("number_gate")}
 
 
 KAYNAK = ("Açıklamalar Şirketimiz ile Dorvel Altyapı A.Ş. arasında toplam 21.050.000,49 Avro tutarında sözleşme "
@@ -81,9 +81,9 @@ KAYNAK = ("Açıklamalar Şirketimiz ile Dorvel Altyapı A.Ş. arasında toplam 
     ({"alinti": "toplam 21.050.000,49 Euro tutarında", "alan": "tutar", "deger": "21.050.000,49", "birim": "EUR"},
      "alinti_yok", None),                                               # uydurma alıntı (kaynakta "Avro")
     ({"alinti": "toplam 21.050.000,49 Avro tutarında", "alan": "tutar", "deger": "21,05 milyon", "birim": "EUR"},
-     "number_gate", None),                                              # yuvarlanmış değer
+     "number_gate_value", None),                                        # yuvarlanmış değer
     ({"alinti": "toplam 21.050.000,49 Avro tutarında", "alan": "tutar", "deger": "21.050.000,49", "birim": "TL"},
-     "number_gate", None),                                              # yanlış birim
+     "number_gate_unit", None),                                         # yanlış birim (H3)
     ({"alinti": "azami tutarı 5.000.000.000 TL", "alan": "tutar", "deger": "5 milyar", "birim": "TL"}, None,
      ("5000000000", "TL")),                                             # zehir: kapı GEÇER (alıntı kaynakta) → bkz. not
     ({"alinti": "Dorvel Altyapı A.Ş.", "alan": "karsi_taraf", "deger": "Dorvel Altyapı", "birim": "metin"}, None,
