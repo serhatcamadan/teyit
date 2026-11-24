@@ -3,7 +3,11 @@
 > KAP bildirimlerinden doğrulanabilir bir **olay tablosu** çıkarır ve soruları **kanıtla** cevaplar:
 > cevaptaki her sayının kaynak bildirimde birebir geçtiği kodla doğrulanır.
 
-**Durum:** Adım 1/12 — iskelet + KAP erişim spike'ı. Henüz ölçülmüş sonuç yok.
+**Durum:** Adım 2/12 — Türkçe sayı normalleştirici + sayı kapısı. KAP otomatik erişimi MKK yanıtına kadar askıda
+([ADR-0001](docs/adr/0001-veri-yolu.md)).
+
+**İlk ölçüm (sayı kapısı mutasyon testi, sentetik):** atıfsız modda değer mutasyonlarının 24/25'i, cümle düzeyinde
+atıfla 25/25'i yakalandı. Kaçan tek mutasyon, başka bir bildirimde geçen gerçek bir sayıydı → kanıtlı mod atıf zorunlu.
 
 Portfolyo serisi "Güvenilir Türkçe AI": [Kalkan](https://github.com/serhatcamadan/kalkan) (model katmanı) →
 **Teyit** (bilgi katmanı) → G (eylem katmanı, MCP).
@@ -40,7 +44,7 @@ Gerçek KAP metni bu repoya **girmez** (yalnızca bildirim ID listeleri ve toplu
 "Kurgusal Borsa" korpusuyla çalışır. Gerekçe: [ADR-0002](docs/adr/0002-kapsam-kvkk.md).
 
 ## Belgeler
-[Adım 1 notu](docs/adim-01-spike.md) · [ADR-0001 veri yolu](docs/adr/0001-veri-yolu.md) ·
+[Adım 1 notu](docs/adim-01-spike.md) · [Adım 2 notu](docs/adim-02-sayi.md) · [ADR-0001 veri yolu](docs/adr/0001-veri-yolu.md) ·
 [ADR-0002 kapsam/KVKK](docs/adr/0002-kapsam-kvkk.md)
 
 Teyit yatırım tavsiyesi vermez ve kaynağa sadakati doğrular, bildirimin doğruluğunu değil.
