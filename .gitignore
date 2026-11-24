@@ -19,3 +19,6 @@ deploy/logs/
 
 # örnek bazlı sonuçlar gerçek bildirimlere referans verir → yerelde; toplu metrikler docs/eval-report.md'de
 eval/results/*__gercek*.json
+
+# kör set Adım 9'daki tek ölçüme kadar yalnızca yerelde; repoda yalnızca özeti (docs/kor-muhur.json)
+data/kor/kor.jsonl

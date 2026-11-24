@@ -1,9 +1,9 @@
-# TEYİT · Makefile                                                        v1.2 · 2026-11-24
+# TEYİT · Makefile                                                        v1.3 · 2026-11-24
 # v1.1: hedefler .venv/bin/ programlarını doğrudan çağırır (etkinleştirme gerekmez); kap-tani eklendi.
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
 
-.PHONY: kur test lint spike spike-temizle kap-tani sentetik
+.PHONY: kur test lint spike spike-temizle kap-tani sentetik golden goster kor-muhurle kor-dogrula
 kur:            ## sanal ortam + geliştirme bağımlılıkları
 	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api]"
 test:
@@ -21,3 +21,11 @@ kap-tani:       ## robots.txt'ye TEK istek: durum kodu + yönlendirme hedefi (g�
 	curl -sS -o /dev/null --max-time 20 -A "$(UA)" -w "apex → %{http_code} %{redirect_url}\n" https://kap.org.tr/robots.txt
 sentetik:       ## Adım 3: "Kurgusal Borsa" korpusu (deterministik, tohum 2026) → data/sentetik/
 	$(VENV)/python -m teyit.sentetik --tohum 2026 --adet 150
+golden:         ## Adım 4: golden soruların beklenen cevaplarını kâhinden derle → data/sorular/golden.jsonl
+	$(VENV)/python -m eval.altin
+goster:         ## korpusu oku: make goster | make goster S=ZEYRQ | make goster S=9000079
+	@$(VENV)/python tools/korpus_goster.py $(S)
+kor-muhurle:    ## kör seti mühürle (bir kez)
+	$(VENV)/python tools/kor_muhurle.py muhurle
+kor-dogrula:    ## Adım 9: ölçümden önce mühür kontrolü
+	$(VENV)/python tools/kor_muhurle.py dogrula
