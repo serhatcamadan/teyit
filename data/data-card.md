@@ -24,7 +24,9 @@ update/correction/deferred flags, dividends announced via ÖDA, distractor numbe
 
 **Deliberate simplifications:** single share group (real forms may have A/B/C group rows) · no PDF attachments ·
 fictional HTML structure (`kb-*` classes; NOT the real KAP structure — a separate reader comes with real samples) ·
-at most one event chain per company and type.
+at most one event chain per company and type · a correction's *publication date* can precede the
+update it invalidates (ids follow creation order; dates are random within a window) — harmless for the chain rule,
+which uses disclosure numbers, but unrealistic.
 
 **Collision check:** the 30 fictional tickers (`…Q`) and name roots are compared against a list of 759 BIST companies;
 the generator fails on a collision (tested). List: `bist_list_2026-03.json`, ticker + name only, source pykap 0.2.0 (MIT).

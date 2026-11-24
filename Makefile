@@ -1,4 +1,4 @@
-# TEYIT · Makefile                                                          v2.1 · 2026-11-24
+# TEYIT · Makefile                                                          v2.2 · 2026-11-24
 # All targets call .venv/bin/ directly (no activation needed).
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
@@ -7,10 +7,13 @@ CORPUS ?= main
 SUBSET ?= all
 
 .PHONY: install test lint spike spike-clean kap-diag synthetic synthetic-hard golden show blind-seal blind-verify \
-        eval-extraction measure-A measure-B measure-C-dry measure-C ablation diag-B diag-C
+        eval-extraction measure-A measure-B measure-C-dry measure-C ablation diag-B diag-C \
+        install-embed db-up db-down db-psql ingest eval-structured eval-retrieval test-db
 
 install:         ## venv + dev dependencies
-	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api]"
+	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api,db]"
+install-embed:   ## heavy: sentence-transformers + torch for Qwen3-Embedding-0.6B (Step 7+)
+	$(VENV)/pip install -q -e ".[embed]"
 test:
 	$(VENV)/python -m pytest -q
 lint:
@@ -67,3 +70,24 @@ measure-C:       ## [C] + [A+C] (needs OPENAI_API_KEY; ~$0.20; A+C hits the cach
 	$(VENV)/python -m eval.extraction --method A+C --corpus hard
 ablation:        ## ablation table from eval/results/*.json
 	@$(VENV)/python -m eval.ablation
+
+# ---- Step 7: events + search (Postgres 18 + pgvector + pg_textsearch, Docker) ----------------------------------------
+DB_URL   ?= postgresql://teyit:teyit@localhost:5433/teyit
+EMBEDDER ?= hash
+RESET    ?=
+db-up:           ## build + start the dev database (first build ~2–4 min: compiles pg_textsearch)
+	docker compose -f deploy/db/compose.yaml up -d --build --wait
+db-down:         ## stop the database (data kept in the docker volume; add -v to delete it)
+	docker compose -f deploy/db/compose.yaml down
+db-psql:
+	docker compose -f deploy/db/compose.yaml exec db psql -U teyit -d teyit
+ingest:          ## make ingest METHOD=A+C EMBEDDER=qwen RESET=1   (A+C reads the LLM cache; --offline = no network)
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m teyit.ingest --corpus main --method $(METHOD) --embedder $(EMBEDDER) \
+	  --offline $(if $(RESET),--reset,)
+eval-structured: ## events view vs oracle on the 20 structured golden questions
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.structured $(METHOD)
+eval-retrieval:  ## BM25 vs vector vs RRF on open/unanswerable golden questions (same EMBEDDER as ingest!)
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.retrieval --embedder $(EMBEDDER)
+test-db:         ## DB integration tests on a SEPARATE database (they TRUNCATE tables)
+	docker compose -f deploy/db/compose.yaml exec -T db psql -U teyit -d teyit -qc "CREATE DATABASE teyit_test" 2>/dev/null || true
+	TEYIT_TEST_DB_URL=postgresql://teyit:teyit@localhost:5433/teyit_test $(VENV)/python -m pytest -q tests/test_db.py

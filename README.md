@@ -3,7 +3,8 @@
 > Extracts a verifiable **event table** from KAP disclosures (Turkey's Public Disclosure Platform) and answers
 > questions **with evidence**: every number in an answer is checked by code to appear verbatim in its source disclosure.
 
-**Status:** Step 6/12 done — LLM extraction (evidence-first schema + quote gate + number gate), hard ÖDA subset, ablation measured.
+**Status:** Step 7/12 — events table with label-free version chains, Turkish BM25 + vector + RRF search on PostgreSQL 18
+(pgvector, pg_textsearch). Step 6 (extraction ablation) measured.
 Blind set sealed; the [decision rule](docs/decision-rule.md) was written before any measurement. Automated KAP access
 is suspended pending a reply from MKK ([ADR-0001](docs/adr/0001-data-path.md)).
 
@@ -44,6 +45,8 @@ make install
 make test
 make synthetic   # regenerates the corpus (deterministic; CI compares it byte-for-byte with the repo)
 make ablation    # extraction ablation table from eval/results/
+make db-up && make test-db                      # Postgres 18 + pgvector + pg_textsearch in Docker, integration tests
+make ingest METHOD=A RESET=1 && make eval-structured METHOD=A
 ```
 
 ## Data principle
@@ -53,7 +56,7 @@ The running application, the KAP form labels, the synthetic disclosures and the 
 
 ## Documents
 [Step 1](docs/step-01-spike.md) · [Step 2](docs/step-02-numbers.md) · [Step 3](docs/step-03-data.md) ·
-[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) ·
+[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) · [Step 7](docs/step-07-index.md) ·
 [Decision rule](docs/decision-rule.md) · [Data card](data/data-card.md) · [ADR-0001 data path](docs/adr/0001-data-path.md) ·
 [ADR-0002 scope/KVKK](docs/adr/0002-scope-kvkk.md)
 

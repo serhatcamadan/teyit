@@ -1,0 +1,21 @@
+# TEYIT · deploy/db/compose.yaml — local development database (synthetic corpus only)        v1 · 2026-11-24
+# make db-up  →  postgresql://teyit:teyit@localhost:5433/teyit   (port 5433: does not clash with a local Postgres)
+services:
+  db:
+    build: .
+    image: teyit-db:pg18-ts1.4.0
+    environment:
+      POSTGRES_USER: teyit
+      POSTGRES_PASSWORD: teyit
+      POSTGRES_DB: teyit
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - teyit-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teyit -d teyit"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  teyit-db:

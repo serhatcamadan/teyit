@@ -1,0 +1,213 @@
+{
+ "method": "A",
+ "exact": 17,
+ "total": 20,
+ "questions": {
+  "S01": {
+   "expected": 10,
+   "found": 10,
+   "correct": 10,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S02": {
+   "expected": 32,
+   "found": 32,
+   "correct": 32,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S03": {
+   "expected": 2,
+   "found": 2,
+   "correct": 2,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S04": {
+   "expected": 33,
+   "found": 33,
+   "correct": 33,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S05": {
+   "expected": 6,
+   "found": 6,
+   "correct": 6,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S06": {
+   "expected": 7,
+   "found": 7,
+   "correct": 7,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S07": {
+   "expected": 16,
+   "found": 16,
+   "correct": 16,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S08": {
+   "expected": 24,
+   "found": 24,
+   "correct": 24,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S09": {
+   "expected": 6,
+   "found": 6,
+   "correct": 6,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S10": {
+   "expected": 5,
+   "found": 5,
+   "correct": 5,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S11": {
+   "expected": 11,
+   "found": 11,
+   "correct": 11,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S12": {
+   "expected": 7,
+   "found": 7,
+   "correct": 7,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S13": {
+   "expected": 15,
+   "found": 15,
+   "correct": 15,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S14": {
+   "expected": 22,
+   "found": 22,
+   "correct": 22,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S15": {
+   "expected": 10,
+   "found": 10,
+   "correct": 10,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S16": {
+   "expected": 3,
+   "found": 3,
+   "correct": 3,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S17": {
+   "expected": 16,
+   "found": 8,
+   "correct": 8,
+   "missing": 8,
+   "extra": 0,
+   "missing_fields": [
+    "karsi_taraf"
+   ],
+   "extra_fields": [],
+   "exact": false
+  },
+  "S18": {
+   "expected": 12,
+   "found": 8,
+   "correct": 8,
+   "missing": 4,
+   "extra": 0,
+   "missing_fields": [
+    "karsi_taraf"
+   ],
+   "extra_fields": [],
+   "exact": false
+  },
+  "S19": {
+   "expected": 18,
+   "found": 18,
+   "correct": 18,
+   "missing": 0,
+   "extra": 0,
+   "missing_fields": [],
+   "extra_fields": [],
+   "exact": true
+  },
+  "S20": {
+   "expected": 4,
+   "found": 2,
+   "correct": 2,
+   "missing": 2,
+   "extra": 0,
+   "missing_fields": [
+    "karsi_taraf"
+   ],
+   "extra_fields": [],
+   "exact": false
+  }
+ }
+}
