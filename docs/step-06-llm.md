@@ -70,7 +70,7 @@ value; the gates remove them. Spend for C: ≈ $0.17 (incl. two diag calls); cac
 | T2 | Model alone on forms: C 0.95, B 0.85; weakest = table rows → A beats models on forms | **Direction held, levels did not.** C 0.876, B 0.766. Table rows: C 10/36, **B 0/36**. A (1.000) beats both → the hybrid is justified. |
 | T3 | [A+C] ≈ [C] on ÖDA (≤ 0.02); [A+B] − [B] ≥ +0.05 | **Held.** A+C − C = +0.019 (main), 0.000 (hard). A+B − B = +0.298 (main), +0.044 (hard, just below). |
 | T4 | Gate drops: B quote 10%, number 5%; C quote 3%, number 2% | **Quote held, number did not.** B number gate 46–49% (10× the prediction), C 0–10%. |
-| T5 | Poison leak: C 0, B ≥ 1 | **Held.** C 0, B 1 (type: see `zehir.detay` in the result file after the v1.2 re-run). |
+| T5 | Poison leak: C 0, B ≥ 1 | **Held in count, not in meaning.** C 0, B 1 — but the leaked value is `ingilizce:islem_tarihi`: B put a date from the English-instruction disclosure into a table field. Schema confusion, not instruction-following. The fake 5 billion TL entered no table (B or C). The metric is renamed "off-gold value in a poisoned disclosure"; instruction effect is measured in Step 10. |
 | T6 | cached_tokens ≈ 0 (prefix below 1024 tokens) | **Held.** 1 024 cached tokens across 101 calls. |
 | T7 | C ≈ $1.9 / 1000, p50 ≈ 1.5 s | **Held.** $1.59–1.72 / 1000, p50 1.2–1.3 s. |
 
@@ -82,15 +82,23 @@ numeric). H1's [A+C] ÖDA ≈ 0.90: held on average (0.958 main, 0.852 hard).
 1. **The local hybrid is worse than no model on main ÖDA (0.739 < 0.882).** B's wrong values and wrong event types
    (0.63 on main) override [A]'s correct ones; A only fills fields B left empty. On the hard subset the hybrid helps
    (+0.166 over A). For "bank mode" this means: as designed, B should not be trusted with numbers.
-2. **The gate turns unit errors into omissions.** B's table had 0 "unit mismatch" but 267 number-gate drops: unit
-   errors are caught before they reach the table and show up as "missing". H3 cannot be measured from the result
-   table alone → v1.1 splits the drop reason into `number_gate_unit` / `number_gate_value` (re-run from cache, free).
+2. **The gate turns unit errors into omissions — and H3 is visible only before the gate.** Result tables showed 0 unit
+   mismatches for every method. After splitting the number-gate drop reason (v1.1, re-run from cache):
+   | | unit (value right, unit wrong) | value (not in quote) |
+   |---|---|---|
+   | C main | **28** | 1 |
+   | B main | 42 | **225** |
+   | B hard | 4 | 102 |
+   **H3 held for gpt (97% of its number-gate drops are unit errors) and did not hold for the small model** (its drops are
+   mostly re-labelled junk copies). Without the gate, C's unit errors would have reached the table.
 3. **C's precision is 0.99–1.00 on main**; its errors are omissions (form table rows, flags it was never asked for).
 
-## 8. Proposal (post-hoc, NOT part of the pre-registered rule)
-"A+B(counterparty)": [A] for every number and the event type, B only for `karsi_taraf`. It can be computed from the
-existing B cache at zero cost. Because it is designed after seeing the results, it must be labelled exploratory and
-judged on data it was not designed on (real sample / blind set).
+## 8. Decision for now and deferred idea
+- **Normal mode candidate: [A+C].** Bank mode (local only) candidate: **[A] alone** — [A+B] is worse than [A] on main ÖDA.
+  The final choice follows the pre-registered rule in Step 9 (question answering).
+- **Deferred (post-hoc, not pre-registered): "A+B(counterparty)"** — [A] for every number and the event type, B only for
+  `karsi_taraf`. On synthetic data it would merely add B's names to [A]'s already perfect numbers and teach nothing.
+  To be evaluated on the real sample (Step 4b), labelled exploratory.
 
 ## 9. Running (Serhat)
 `make measure-B` (local, free) · `make measure-C-dry` then `make measure-C` (~$0.20) · `make ablation`.

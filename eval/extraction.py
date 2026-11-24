@@ -1,4 +1,5 @@
 """TEYİT · eval/extraction.py — çıkarım ölçüm düzeneği                        v1.2 · 2026-11-24
+v1.3: gecikme önbellekteki ilk ölçüm süresinden (tekrar oynatmada p50/p95 korunur).
 v1.2: bayrak üretmeyen yöntemde bayrak doğruluğu None (v1.1'de yanlışlıkla 0.0); zehir sızıntısı tür ve alan koduyla.
 🧪 make eval-extraction METHOD=A CORPUS=main        →  eval/results/extraction__A__main.json (metinsiz) + ekrana tablo
    make eval-extraction METHOD=A+C CORPUS=hard      (METHOD ∈ A, B, C, A+B, A+C · CORPUS ∈ main, hard · SUBSET ∈ all, oda, c-subset)
@@ -94,8 +95,8 @@ def run(yontem: str = "A", klasor: Path = KOK / "data/synthetic", idler: set[int
             ek["cikti"] += c.cikti
             ek["onbellekli"] += c.onbellekli
             ek["usd"] += c.usd(client.ayar.model)
-            if not c.onbellekten:
-                ek["sure_ms"].append(c.sure_ms)
+            if c.sure_ms:                                          # önbellek ilk ölçümün süresini taşır → tekrar
+                ek["sure_ms"].append(c.sure_ms)                    # oynatmada gecikme kaybolmaz (v1.2'de kayboluyordu)
     return olaylar, turler, ek
 
 

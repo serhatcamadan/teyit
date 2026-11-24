@@ -177,8 +177,8 @@
   "cached_tokens": 1024,
   "usd": 0.13904,
   "usd_1000_bildirim": 1.7165,
-  "p50_ms": null,
-  "p95_ms": null,
+  "p50_ms": 1314,
+  "p95_ms": 2048,
   "kapi": {
    "deger_sayi_degil": 1,
    "gecen": 252,

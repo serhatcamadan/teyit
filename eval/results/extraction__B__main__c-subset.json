@@ -205,8 +205,8 @@
   "cached_tokens": 66191,
   "usd": 0.0,
   "usd_1000_bildirim": 0.0,
-  "p50_ms": null,
-  "p95_ms": null,
+  "p50_ms": 21308,
+  "p95_ms": 39798,
   "kapi": {
    "alinti_yok": 48,
    "deger_alintida_yok": 23,

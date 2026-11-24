@@ -80,8 +80,8 @@
   "cached_tokens": 1024,
   "usd": 0.03187,
   "usd_1000_bildirim": 1.5936,
-  "p50_ms": null,
-  "p95_ms": null,
+  "p50_ms": 1332,
+  "p95_ms": 2137,
   "kapi": {
    "a_yedek": 0,
    "gecen": 58,
