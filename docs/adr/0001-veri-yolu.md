@@ -1,6 +1,6 @@
 # ADR-0001 — KAP veri yolu: kendi ince istemcimiz, dürüst kimlik, nazik indirme
 
-- Durum: **Önerildi** (yerel spike S1–S4 sonucuyla kesinleşecek) · 2026-11-23
+- Durum: **Askıda — MKK yanıtı bekleniyor** · 2026-11-23 önerildi, 2026-11-24 güncellendi
 
 ## Bağlam
 Ham erişim için iki kütüphane var: `pykap` 0.2.0 (Mart 2026) ve `kap-client` 1.2.0 (Temmuz 2026, MIT). İkisi de bildirim
@@ -24,3 +24,16 @@ gövdede. `kap-client`, KAP'ın WAF'ını geçmek için tarayıcıyı taklit ede
 
 ## Açık soru (spike sonrası)
 WAF dürüst UA'yı reddederse: (a) MKK'ya izin e-postası + (b) 60 golden bildirimi tarayıcıdan elle kaydetmek önerilir.
+
+## Güncelleme 2026-11-24 — açık soru gerçekleşti
+Dürüst UA ile `www.kap.org.tr/robots.txt` → HTTP 666 (WAF). Tarayıcıdan da MKK engel sayfası (hata no `3225863-PPE14`).
+- (c) tarayıcı taklidi **reddedildi**: açık bir engeli kimlik gizleyerek aşmak, projenin "güvenilir AI" iddiasıyla çelişir.
+- (a) uygulandı: kapdestek@mkk.com.tr adresine hata bildirimi + kapsam açıklaması + izin/kanal sorusu gönderildi.
+- Yanıta kadar `data/gercek/KAP_DURDURULDU` → istemci ağa çıkmaz (kodla zorlanır, testli).
+
+Yanıta göre:
+| MKK yanıtı | Yol |
+|---|---|
+| İzin (koşullu da olsa) | Koşullar ADR'ye yazılır, dosya kaldırılır, spike S1'den tekrar. |
+| Ret ya da yanıt yok (≤ 5 iş günü) | (b): 60 golden bildirim tarayıcıdan **elle**, insan hızında kaydedilir; ölçümler 60 gerçek + sentetik korpusla yapılır. 250–300 hedefi düşer, README'de sınırlama olarak yazılır. |
+| Önerilen kanal (veri hizmeti/API) | Maliyet ve koşul değerlendirilir; portfolyo için orantısızsa (b). |

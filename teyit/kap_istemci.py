@@ -1,4 +1,5 @@
-"""TEYİT · kap_istemci.py — KAP'a nazik, önbellekli, robots'a saygılı ince istemci   v1.1 · 2026-11-24
+"""TEYİT · kap_istemci.py — KAP'a nazik, önbellekli, robots'a saygılı ince istemci   v1.2 · 2026-11-24
+v1.2: DURDURMA_DOSYASI varsa hiçbir ağ isteği atılmaz (MKK yanıtı beklenirken; ADR-0001).
 v1.1: (1) KAP alan adları içinde en çok 5 yönlendirme elle izlenir (RFC 9309 §2.3.1.2), her atlama bir istek
       sayılır ve 2 sn kuralına uyar. (2) Yalnızca 2xx (ve robots için 4xx) önbelleğe girer; v1 robots'un 3xx/5xx
       yanıtını da önbelleğe yazıyordu → hata kalıcılaşıyordu. (3) Hata sebebi metinsiz kodla kaydedilir.
@@ -33,6 +34,7 @@ TABAN = "https://www.kap.org.tr"
 ROBOTS_URL = f"{TABAN}/robots.txt"
 LISTE_URL = f"{TABAN}/tr/api/disclosure/members/byCriteria"    # POST, JSON gövde (kap-client 1.2.0 ile aynı)
 DETAY_URL = TABAN + "/tr/Bildirim/{id}"                        # GET, HTML
+DURDURMA_DOSYASI = Path("data/gercek/KAP_DURDURULDU")
 KAP_ALANLARI = frozenset({"www.kap.org.tr", "kap.org.tr"})
 MAKS_YONLENDIRME = 5
 UA = "TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)"
@@ -60,6 +62,7 @@ class Ayar:
     zaman_asimi_sn: float = 30.0
     onbellek: Path = Path("data/gercek/onbellek")
     ua: str = UA
+    durdurma: Path = DURDURMA_DOSYASI
 
 
 @dataclass
@@ -175,6 +178,8 @@ class KapIstemci:
 
     def _ag(self, yontem: str, url: str, govde: dict | None) -> httpx.Response:
         """Tek ağ isteği: bütçe + 2 sn kuralı burada; yönlendirme atlamaları da buradan geçer."""
+        if self.ayar.durdurma.exists():
+            raise ErisimEngeli(f"{self.ayar.durdurma} var: KAP'a istek durduruldu (ADR-0001)", 0)
         if self.sayac.ag >= self.ayar.istek_butcesi:
             raise ButceAsildi(f"istek bütçesi ({self.ayar.istek_butcesi}) doldu")
         self._bekle()

@@ -70,6 +70,7 @@ class SahteSaat:
 
 def istemci(tmp_path, isleyici, **ayar):
     saat = SahteSaat()
+    ayar.setdefault("durdurma", tmp_path / "yok")
     ist = KapIstemci(Ayar(onbellek=tmp_path / "ob", **ayar), http=httpx.Client(transport=httpx.MockTransport(isleyici)),
                      saat=saat, uyu=saat.uyu, rastgele=lambda: 0.5)
     return ist, saat
@@ -222,3 +223,12 @@ def test_ag_hatasi_sebep_kodu(tmp_path):
     with pytest.raises(RobotsEngeli):
         ist.robots_yukle()
     assert ist.sayac.robots_sebep == "ag_ConnectTimeout"
+
+
+def test_durdurma_dosyasi_ag_istegini_engeller(tmp_path):
+    (tmp_path / "DUR").write_text("MKK yanıtı bekleniyor")
+    isleyici, sayac = kap()
+    ist, _ = istemci(tmp_path, isleyici, durdurma=tmp_path / "DUR")
+    with pytest.raises(RobotsEngeli):
+        ist.robots_yukle()
+    assert sayac["n"] == 0 and ist.sayac.ag == 0

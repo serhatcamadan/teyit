@@ -1,4 +1,4 @@
-# TEYİT · Makefile                                                        v1.1 · 2026-11-24
+# TEYİT · Makefile                                                        v1.2 · 2026-11-24
 # v1.1: hedefler .venv/bin/ programlarını doğrudan çağırır (etkinleştirme gerekmez); kap-tani eklendi.
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
@@ -15,6 +15,7 @@ spike:          ## Adım 1: KAP erişim spike'ı (≈25 istek, ≥2 sn aralık).
 spike-temizle:  ## yerel önbelleği sil (bir sonraki spike ağa yeniden çıkar)
 	rm -rf data/gercek/onbellek data/gercek/_spike
 kap-tani:       ## robots.txt'ye TEK istek: durum kodu + yönlendirme hedefi (gövde yazılmaz)
+	@test ! -e data/gercek/KAP_DURDURULDU || { echo "DUR: data/gercek/KAP_DURDURULDU var (MKK yanıtı bekleniyor)"; exit 1; }
 	@curl -sS -o /dev/null --max-time 20 -A "$(UA)" -w "www  → %{http_code} %{redirect_url}\n" https://www.kap.org.tr/robots.txt; \
 	sleep 2; \
 	curl -sS -o /dev/null --max-time 20 -A "$(UA)" -w "apex → %{http_code} %{redirect_url}\n" https://kap.org.tr/robots.txt

@@ -43,13 +43,24 @@
 | S4 taksonomi | ≥ 15/20 sayfada önek var | Ayrıştırıcı taksonomi eleman adına bağlanır (etiket metni yalnızca yedek). |
 | S3 tür sayıları | 14 günde herhangi bir tür < 5 | `--gun 30` ile tekrar (önbellek sayesinde yalnızca yeni istekler ağa çıkar). |
 
-## 5. Yerel sonuç (doldurulacak)
+## 5. Yerel sonuç (2026-11-24)
 
 | Ölçüm | Değer | Tahmin tuttu mu? |
 |---|---|---|
-| robots / izinler | | T1 |
-| WAF (dürüst UA) | | — |
-| liste satır / tür sayıları | | — |
-| SSR oranı | | T2 |
-| taksonomi önekli sayfa | | T3 ek |
-| ekli bildirim sayısı | | T3 |
+| `www.kap.org.tr/robots.txt` (dürüst UA, curl + httpx) | **HTTP 666** — standart dışı kod, WAF engeli | T1 — ölçülemedi |
+| `kap.org.tr/robots.txt` | 307 → `/en/robots.txt` (dil yönlendirmesi; asıl site www) | — |
+| Aynı adres, gerçek tarayıcıdan | MKK erişim engeli sayfası, hata no `3225863-PPE14`, iletişim kapdestek@mkk.com.tr | — |
+| WAF (dürüst UA) | **reddetti** → §4 kuralı: DUR | — |
+| liste / SSR / taksonomi / ekler | ölçülmedi (S1'de durdu) | T2, T3 açık |
+
+**Değerlendirme.** Fail-closed davranış tasarlandığı gibi çalıştı: v1.1, bilinmeyen 666 kodunu hata saydı ve tek
+robots isteğinden sonra durdu. Toplam ağ isteği: spike ×2 + kap-tani ×2 ≈ 5. Engel tarayıcıya da uygulandığı için
+IP düzeyinde olabilir. Ana sayfa testiyle ayırt edilecek.
+
+**Karar (§4 tablosuna göre).** Tarayıcı taklidi yok. MKK'ya hata numarasıyla birlikte bildirim + izin talebi gönderildi.
+Yanıta kadar `data/gercek/KAP_DURDURULDU` dosyası duruyor: kap_istemci v1.2 ve `make kap-tani` bu dosya varken ağa
+çıkmaz. Gerçek veri gerektirmeyen adımlar (2 sayı kapısı, 3 sentetik üretici) beklemeden ilerler.
+
+**Ders (README "sınırlamalar"a).** Kalkan'daki "savunmanın yanlış alarmı" dersi burada ters yönden geldi: bu sefer
+*bizim* istemcimiz başkasının savunmasına takıldı. Spike'ın yarım günlük ilk iş olması, veri yolunun 4. günde
+değil 1. günde kırılmasını sağladı.

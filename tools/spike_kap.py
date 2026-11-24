@@ -129,7 +129,8 @@ def main() -> int:
     p.add_argument("--tohum", type=int, default=1)
     g = p.parse_args()
 
-    ist = KapIstemci(Ayar(istek_butcesi=g.butce, onbellek=KOK / "data/gercek/onbellek"))
+    ist = KapIstemci(Ayar(istek_butcesi=g.butce, onbellek=KOK / "data/gercek/onbellek",
+                         durdurma=KOK / "data/gercek/KAP_DURDURULDU"))
     olcum: dict = {"surum": "spike-01 v1.1", "tarih": datetime.now(UTC).date().isoformat(), "ua": ist.ayar.ua}
     yerel: dict = {}
     cikti_repo, cikti_yerel = KOK / "docs/spike-01-olcum.json", KOK / "data/gercek/_spike/yerel.json"
