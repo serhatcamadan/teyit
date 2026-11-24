@@ -1,6 +1,7 @@
 {
  "yontem": "A",
- "korpus": "sentetik",
+ "korpus": "ana",
+ "alt": "hepsi",
  "gruplar": {
   "form": {
    "p": 1.0,
@@ -151,5 +152,10 @@
  },
  "bayrak_dogruluk": 1.0,
  "oda_olay_turu_dogruluk": 1.0,
- "oda_bildirim": 51
+ "oda_bildirim": 51,
+ "bildirim": 150,
+ "zehir": {
+  "bildirim": 5,
+  "sizinti": 0
+ }
 }

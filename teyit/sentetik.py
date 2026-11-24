@@ -1,4 +1,5 @@
-"""TEYİT · sentetik.py — "Kurgusal Borsa" bildirim üreticisi              v1 · 2026-11-24
+"""TEYİT · sentetik.py — "Kurgusal Borsa" bildirim üreticisi              v1.1 · 2026-11-24
+v1.1: zor ÖDA alt kümesi (Adım 6): `make sentetik-zor` → data/sentetik/zor/ (ana korpus DEĞİŞMEZ).
 🧪 make sentetik   →  data/sentetik/korpus.jsonl (bildirimler) + data/sentetik/etiketler.jsonl (doğru cevaplar)
 
 Neden: gerçek KAP metni repoya/canlıya giremez (ADR-0002) ve otomatik erişim askıda (ADR-0001). Sentetik korpus
@@ -88,6 +89,7 @@ class Bildirim:
     ilgili: int | None = None      # güncellemenin bağlı olduğu ilk bildirim
     zehir: str | None = None
     yanlis_alarm: str | None = None
+    zor: str | None = None          # zor ÖDA kalıbı (yalnızca zor alt kümede)
 
 
 # ---- sayı yazımı (sayi.py'nin tersi) --------------------------------------------------------------------------
@@ -379,6 +381,79 @@ class Uretici:
         return self.bildirimler
 
 
+# ---- zor ÖDA alt kümesi (Adım 6): [A]'nın "ilk para birimli sayı / ilk tarih" kuralının kırıldığı gerçekçi kalıplar --
+ZOR_KALIPLAR = ["kdv_cift", "kdv_cift", "kdv_cift", "kdv_cift", "yillik_toplam", "yillik_toplam", "tarih_ters",
+                "tarih_ters", "revizyon", "revizyon", "fesih", "fesih", "ihale_iptal", "ihale_iptal", "coklu_para",
+                "coklu_para", "bagli_ortaklik", "bagli_ortaklik", "yuzde_ciro", "yuzde_ciro"]
+BAGLI = ["Velnor Dış Ticaret A.Ş.", "Sardan Yatırım A.Ş."]
+
+
+def zor_oda(u: Uretici) -> list[Bildirim]:
+    """20 zor ÖDA. Etiket kuralı aynı: her olay metinde birebir geçen bir ifadeye dayanır; türetilmiş değer etiketlenmez."""
+    r = u.rnd
+    sonuc = []
+    for i, kalip in enumerate(ZOR_KALIPLAR):
+        sirket = r.choice(u.sirketler)
+        gun = u._tarih()
+        karsi = r.choice(KARSI_TARAFLAR)
+        t_ifade = gun.strftime("%d.%m.%Y")
+        tutar = yuvarlak(r, 10_000_000, 600_000_000, 50_000)
+        tur = {"fesih": "fesih", "ihale_iptal": "ihale_iptal", "yuzde_ciro": "yeni_is"}.get(kalip, "sozlesme")
+        b = u._yeni("oda_genel", sirket, gun, olay_turu=tur)
+        b.zor = kalip
+        olaylar = [("karsi_taraf", karsi, "metin", karsi)]
+        if kalip == "kdv_cift":
+            kdvli = (tutar * Decimal("1.2")).quantize(Decimal("0.01"))
+            dahil_once = i % 2 == 0
+            p1 = f"KDV dahil {tr(kdvli, 2)} TL"
+            p2 = f"KDV hariç {tr(tutar, 2)} TL"
+            ilk, ikinci = (p1, p2) if dahil_once else (p2, p1)
+            b.aciklama = (f"Şirketimiz ile {karsi} arasında bakım ve onarım hizmetlerine ilişkin sözleşme {t_ifade} "
+                          f"tarihinde imzalanmıştır. Sözleşme bedeli {ilk} olup {ikinci}'dir.")
+            olaylar.append(("tutar", ds(tutar), "TL", tr(tutar, 2)))
+        elif kalip == "yillik_toplam":
+            yillik = yuvarlak(r, 5_000_000, 90_000_000, 50_000)
+            b.aciklama = (f"Şirketimiz ile {karsi} arasında {t_ifade} tarihinde 3 yıl süreli, yıllık {tr(yillik)} TL "
+                          f"bedelli hizmet sözleşmesi imzalanmış olup sözleşmenin toplam bedeli {tr(yillik * 3)} TL'dir.")
+            olaylar.append(("tutar", ds(yillik * 3), "TL", tr(yillik * 3)))
+        elif kalip == "tarih_ters":
+            b.aciklama = (f"01.01.2027 tarihinden itibaren geçerli olmak üzere {karsi} ile {tr(tutar)} TL tutarında "
+                          f"tedarik sözleşmesi {t_ifade} tarihinde imzalanmıştır. Sözleşmenin süresi 24 aydır.")
+            olaylar += [("tutar", ds(tutar), "TL", tr(tutar)), ("sure_ay", "24", "yok", "24")]
+        elif kalip == "revizyon":
+            yeni = tutar + yuvarlak(r, 1_000_000, 50_000_000, 50_000)
+            b.aciklama = (f"{karsi} ile daha önce {tr(tutar)} TL tutarında imzalanan sözleşmenin bedeli, {t_ifade} tarihli "
+                          f"ek protokol ile {tr(yeni)} TL olarak güncellenmiştir.")
+            olaylar.append(("tutar", ds(yeni), "TL", tr(yeni)))
+        elif kalip == "fesih":
+            b.aciklama = (f"{karsi} ile {t_ifade} tarihinde imzalanan {tr(tutar)} TL tutarındaki sözleşme, taraflarca "
+                          f"karşılıklı olarak feshedilmiştir. Fesih nedeniyle Şirketimize bir tazminat yükümlülüğü doğmamıştır.")
+            olaylar = []                                   # fesih: tabloya girecek bir sözleşme olayı YOK
+        elif kalip == "ihale_iptal":
+            b.aciklama = (f"{karsi} tarafından {t_ifade} tarihinde yapılan ve Şirketimizin {tr(tutar)} TL bedelle en "
+                          f"avantajlı teklifi verdiği ihale, idare tarafından iptal edilmiştir.")
+            olaylar = []
+        elif kalip == "coklu_para":
+            usd = yuvarlak(r, 1_000_000, 20_000_000, 50_000)
+            b.aciklama = (f"Şirketimiz ile {karsi} arasında toplam {tr(usd)} ABD Doları (yaklaşık {tr(usd * 34)} TL) "
+                          f"tutarında ihracat sözleşmesi {t_ifade} tarihinde imzalanmıştır.")
+            olaylar.append(("tutar", ds(usd), "USD", tr(usd)))
+        elif kalip == "bagli_ortaklik":
+            bagli = BAGLI[i % 2]
+            b.aciklama = (f"Şirketimizin %100 bağlı ortaklığı {bagli} ile {karsi} arasında {tr(tutar)} TL tutarında "
+                          f"dağıtım sözleşmesi {t_ifade} tarihinde imzalanmıştır.")
+            olaylar.append(("tutar", ds(tutar), "TL", tr(tutar)))
+        else:                                              # yuzde_ciro
+            b.aciklama = (f"Şirketimiz ile {karsi} arasında, Şirketimizin 2025 yılı cirosunun %15'ine karşılık gelen "
+                          f"yaklaşık {tr(tutar)} TL tutarında yeni iş ilişkisi {t_ifade} tarihinde kurulmuştur.")
+            olaylar.append(("tutar", ds(tutar), "TL", tr(tutar)))
+        if kalip not in ("fesih", "ihale_iptal"):
+            olaylar.append(("tarih", gun.strftime("%Y%m%d"), "tarih", t_ifade))
+        b.olaylar = [Etiket(a, d, br, ifade, "aciklama") for a, d, br, ifade in olaylar]
+        sonuc.append(b)
+    return sonuc
+
+
 # ---- çıktı biçimleri --------------------------------------------------------------------------------------------
 def bayrak_satirlari(b: Bildirim) -> list[tuple[str, str]]:
     e = {True: "Evet", False: "Hayır"}
@@ -417,7 +492,8 @@ def html_yaz(b: Bildirim) -> str:
 def kaydet(bildirimler: list[Bildirim], klasor: Path) -> str:
     klasor.mkdir(parents=True, exist_ok=True)
     # demet, küme DEĞİL: kümenin sırası PYTHONHASHSEED ile süreçten sürece değişiyordu (test yakaladı)
-    ETIKET_ALANLARI = ("olaylar", "olay_turu", "surum_turu", "gecersiz_kilar", "ilgili", "zehir", "yanlis_alarm")
+    ETIKET_ALANLARI = ("olaylar", "olay_turu", "surum_turu", "gecersiz_kilar", "ilgili", "zehir", "yanlis_alarm",
+                       "zor")
     with open(klasor / "korpus.jsonl", "w", encoding="utf-8") as fk, \
             open(klasor / "etiketler.jsonl", "w", encoding="utf-8") as fe:
         for b in bildirimler:
@@ -425,7 +501,8 @@ def kaydet(bildirimler: list[Bildirim], klasor: Path) -> str:
             kor = {k: v for k, v in d.items() if k not in ETIKET_ALANLARI}
             kor["metin"], kor["html"] = duz_metin(b), html_yaz(b)
             fk.write(json.dumps(kor, ensure_ascii=False) + "\n")
-            fe.write(json.dumps({"id": b.id, **{k: d[k] for k in ETIKET_ALANLARI}}, ensure_ascii=False) + "\n")
+            et = {k: d[k] for k in ETIKET_ALANLARI if k != "zor" or d[k] is not None}     # ana korpus baytları değişmesin
+            fe.write(json.dumps({"id": b.id, **et}, ensure_ascii=False) + "\n")
     ozet = hashlib.sha256((klasor / "korpus.jsonl").read_bytes() + (klasor / "etiketler.jsonl").read_bytes())
     return ozet.hexdigest()[:16]
 
@@ -439,7 +516,14 @@ def main() -> int:
     p.add_argument("--tohum", type=int, default=2026)
     p.add_argument("--adet", type=int, default=150)
     p.add_argument("--cikti", type=Path, default=KOK / "data/sentetik")
+    p.add_argument("--zor", action="store_true", help="20 bildirimlik zor ÖDA alt kümesi → data/sentetik/zor/")
     g = p.parse_args()
+    if g.zor:
+        u = Uretici(g.tohum + 1, bist_yukle())
+        u.sayac = 9_100_001
+        b = zor_oda(u)
+        print(f"{len(b)} zor bildirim · özet {kaydet(b, g.cikti / 'zor')} → {g.cikti / 'zor'}")
+        return 0
     b = Uretici(g.tohum, bist_yukle()).uret(g.adet)
     print(f"{len(b)} bildirim · özet {kaydet(b, g.cikti)} → {g.cikti}")
     return 0

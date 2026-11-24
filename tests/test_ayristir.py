@@ -85,12 +85,12 @@ def test_duzeltmede_eski_deger_degil_form_degeri():
 # ---------- ölçüm sabitleri: taban çizgi değişirse test BİLEREK kırılır --------------------------------------------
 @pytest.fixture(scope="module")
 def sonuc():
-    t, tur = calistir("A")
+    t, tur, _ = calistir("A")
     return olc(t, tur)
 
 
 def test_olcum_dosyasi_guncel(sonuc):
-    kayitli = json.loads((KOK / "eval/results/cikarim__A__sentetik.json").read_text("utf-8"))
+    kayitli = json.loads((KOK / "eval/results/cikarim__A__ana.json").read_text("utf-8"))
     assert {k: kayitli[k] for k in sonuc} == sonuc, "make eval-cikarim çalıştırılmamış"
 
 
@@ -103,7 +103,7 @@ def test_taban_cizgi_sentetik(sonuc):
 
 
 def test_sonuc_dosyasi_metinsiz():
-    ham = (KOK / "eval/results/cikarim__A__sentetik.json").read_text("utf-8")
+    ham = (KOK / "eval/results/cikarim__A__ana.json").read_text("utf-8")
     for b in KORPUS[:20]:
         assert b["sirket_adi"] not in ham and (b["aciklama"][:30] not in ham if b["aciklama"] else True)
 

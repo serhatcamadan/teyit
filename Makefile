@@ -1,9 +1,9 @@
-# TEYİT · Makefile                                                        v1.4 · 2026-11-24
+# TEYİT · Makefile                                                        v1.5 · 2026-11-24
 # v1.1: hedefler .venv/bin/ programlarını doğrudan çağırır (etkinleştirme gerekmez); kap-tani eklendi.
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
 
-.PHONY: kur test lint spike spike-temizle kap-tani sentetik golden goster kor-muhurle kor-dogrula eval-cikarim
+.PHONY: kur test lint spike spike-temizle kap-tani sentetik golden goster kor-muhurle kor-dogrula eval-cikarim sentetik-zor olcum-A olcum-B olcum-C-kuru olcum-C ablasyon
 kur:            ## sanal ortam + geliştirme bağımlılıkları
 	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api]"
 test:
@@ -29,5 +29,29 @@ kor-muhurle:    ## kör seti mühürle (bir kez)
 	$(VENV)/python tools/kor_muhurle.py muhurle
 kor-dogrula:    ## Adım 9: ölçümden önce mühür kontrolü
 	$(VENV)/python tools/kor_muhurle.py dogrula
-eval-cikarim:   ## Adım 5–6: çıkarım ölçümü → eval/results/cikarim__<yöntem>__sentetik.json (metinsiz)
-	$(VENV)/python -m eval.cikarim --yontem A
+Y ?= A
+K ?= ana
+ALT ?= hepsi
+eval-cikarim:   ## çıkarım ölçümü: make eval-cikarim Y=A+C K=zor ALT=hepsi  (sonuç metinsiz, eval/results/)
+	$(VENV)/python -m eval.cikarim --yontem $(Y) --korpus $(K) --alt $(ALT)
+olcum-A:        ## [A] ana (tam + c-alt) + zor
+	$(VENV)/python -m eval.cikarim --yontem A --korpus ana
+	$(VENV)/python -m eval.cikarim --yontem A --korpus ana --alt c-alt
+	$(VENV)/python -m eval.cikarim --yontem A --korpus zor
+olcum-B:        ## [B] + [A+B] yerel, C ile AYNI alt küme (101 çağrı) (Ollama açık olmalı: ollama serve; ollama pull qwen3.5:4b) — ücretsiz
+	$(VENV)/python -m eval.cikarim --yontem B --korpus ana --alt c-alt
+	$(VENV)/python -m eval.cikarim --yontem B --korpus zor
+	$(VENV)/python -m eval.cikarim --yontem A+B --korpus ana --alt c-alt
+	$(VENV)/python -m eval.cikarim --yontem A+B --korpus zor
+olcum-C-kuru:   ## [C] önce maliyet tahmini (API'ye gitmez)
+	$(VENV)/python -m eval.cikarim --yontem C --korpus ana --alt c-alt --kuru
+	$(VENV)/python -m eval.cikarim --yontem C --korpus zor --kuru
+olcum-C:        ## [C] + [A+C] (OPENAI_API_KEY gerekli; ~$0.20; A+C önbellekten → ek maliyet yok)
+	$(VENV)/python -m eval.cikarim --yontem C --korpus ana --alt c-alt
+	$(VENV)/python -m eval.cikarim --yontem C --korpus zor
+	$(VENV)/python -m eval.cikarim --yontem A+C --korpus ana --alt c-alt
+	$(VENV)/python -m eval.cikarim --yontem A+C --korpus zor
+ablasyon:       ## ablasyon tablosu (eval/results/*.json)
+	@$(VENV)/python -m eval.ablasyon
+sentetik-zor:   ## Adım 6: 20 bildirimlik zor ÖDA alt kümesi → data/sentetik/zor/
+	$(VENV)/python -m teyit.sentetik --tohum 2026 --zor

@@ -1,0 +1,72 @@
+{
+ "yontem": "A",
+ "korpus": "zor",
+ "alt": "hepsi",
+ "gruplar": {
+  "oda": {
+   "p": 0.619,
+   "r": 0.52,
+   "f1": 0.5652,
+   "sayisal_birebir": 0.7647,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 50,
+   "dogru": 26,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 8,
+   "eksik": 16,
+   "fazla": 8
+  },
+  "oda:aciklama": {
+   "p": 0.7647,
+   "r": 0.52,
+   "f1": 0.619,
+   "sayisal_birebir": 0.7647,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 50,
+   "dogru": 26,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 8,
+   "eksik": 16,
+   "fazla": 0
+  },
+  "toplam": {
+   "p": 0.619,
+   "r": 0.52,
+   "f1": 0.5652,
+   "sayisal_birebir": 0.7647,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 50,
+   "dogru": 26,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 8,
+   "eksik": 16,
+   "fazla": 8
+  }
+ },
+ "alanlar": {
+  "oda_genel.karsi_taraf": {
+   "eksik": 16
+  },
+  "oda_genel.sure_ay": {
+   "dogru": 2
+  },
+  "oda_genel.tarih": {
+   "dogru": 14,
+   "deger_yanlis": 2,
+   "fazla": 4
+  },
+  "oda_genel.tutar": {
+   "deger_yanlis": 6,
+   "dogru": 10,
+   "fazla": 4
+  }
+ },
+ "bayrak_dogruluk": 1.0,
+ "oda_olay_turu_dogruluk": 0.8,
+ "oda_bildirim": 20,
+ "bildirim": 20,
+ "zehir": {
+  "bildirim": 0,
+  "sizinti": 0
+ }
+}

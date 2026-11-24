@@ -1,5 +1,7 @@
-"""TEYİT · eval/cikarim.py — çıkarım ölçüm düzeneği                        v1 · 2026-11-24
-🧪 make eval-cikarim   →  eval/results/cikarim__A__sentetik.json (metinsiz) + ekrana tablo
+"""TEYİT · eval/cikarim.py — çıkarım ölçüm düzeneği                        v1.1 · 2026-11-24
+🧪 make eval-cikarim Y=A K=ana        →  eval/results/cikarim__A__ana.json (metinsiz) + ekrana tablo
+   make eval-cikarim Y=A+C K=zor      (Y ∈ A, B, C, A+B, A+C · K ∈ ana, zor · ALT ∈ hepsi, oda, c-alt)
+v1.1: LLM yöntemleri, zor alt küme, alt küme seçimi, maliyet/gecikme/kapı istatistikleri. Sonuç adı korpusla (ana|zor).
 
 Birim: (bildirim_id, alan, satır). Doğru = değer VE birim birebir (Decimal eşitliği; tarih yyyymmdd; metin: katlanmış eşitlik).
 Hata sınıfları (H3): birim_uyusmaz (değer doğru, birim yanlış) · deger_yanlis · eksik · fazla.
@@ -34,22 +36,84 @@ def _esit(a: str, b: str, birim: str) -> bool:
         return a == b
 
 
-def calistir(yontem: str = "A", klasor: Path = KOK / "data/sentetik") -> tuple[dict[int, list[Olay]], dict[int, str]]:
+ALT_KUMELER = ("hepsi", "oda", "c-alt")
+
+
+def alt_kume_idleri(korpus: list[dict], alt: str) -> set[int]:
+    """c-alt: gpt bütçesi için — tüm ÖDA + tür başına ilk 10 form bildirimi (deterministik)."""
+    if alt == "hepsi":
+        return {b["id"] for b in korpus}
+    oda = {b["id"] for b in korpus if b["tur"] == "oda_genel"}
+    if alt == "oda":
+        return oda
+    form = set()
+    for t in FORM:
+        form |= set(sorted(b["id"] for b in korpus if b["tur"] == t)[:10])
+    return oda | form
+
+
+def _istemci(yontem: str):
+    from teyit.backends.openai_compat import Istemci, ayar_B, ayar_C
+    ob = KOK / "data/llm_onbellek"
+    return Istemci(ayar_B(ob / "B") if "B" in yontem else ayar_C(ob / "C"))
+
+
+def calistir(yontem: str = "A", klasor: Path = KOK / "data/sentetik", idler: set[int] | None = None,
+             istemci=None) -> tuple[dict[int, list[Olay]], dict[int, str], dict]:
+    from teyit.cikar import hibrit, llm_cikar
     olaylar, turler = {}, {}
+    ek: dict = {"kapi": defaultdict(int), "cagri": 0, "onbellekten": 0, "girdi": 0, "cikti": 0, "onbellekli": 0,
+                "usd": 0.0, "sure_ms": [], "taint_bildirim": 0}
+    if yontem != "A" and istemci is None:
+        istemci = _istemci(yontem)
     for b in _jsonl(klasor / "korpus.jsonl"):
-        if yontem != "A":
-            raise NotImplementedError(yontem)            # B / C / A+B / A+C: Adım 6
-        tur, o = ayristir(sentetik_html_oku(b["html"]))
-        olaylar[b["id"]], turler[b["id"]] = o, tur
-    return olaylar, turler
+        if idler is not None and b["id"] not in idler:
+            continue
+        f = sentetik_html_oku(b["html"])
+        if yontem == "A":
+            turler[b["id"]], olaylar[b["id"]] = ayristir(f)
+            continue
+        r = hibrit(f, istemci, yontem) if yontem.startswith("A+") else llm_cikar(f, istemci, yontem)
+        turler[b["id"]], olaylar[b["id"]] = r.olay_turu, r.olaylar
+        for k, v in r.istatistik.items():
+            ek["kapi"][k] += v
+        ek["taint_bildirim"] += bool(r.taint)
+        if r.cevap is not None:
+            c = r.cevap
+            ek["cagri"] += 1
+            ek["onbellekten"] += c.onbellekten
+            ek["girdi"] += c.girdi
+            ek["cikti"] += c.cikti
+            ek["onbellekli"] += c.onbellekli
+            ek["usd"] += c.usd(istemci.ayar.model)
+            if not c.onbellekten:
+                ek["sure_ms"].append(c.sure_ms)
+    return olaylar, turler, ek
 
 
-def olc(tahmin: dict[int, list[Olay]], tahmin_tur: dict[int, str], klasor: Path = KOK / "data/sentetik") -> dict:
+def _yuzdelik(x: list[int], q: float) -> int | None:
+    if not x:
+        return None
+    x = sorted(x)                                       # en yakın sıra yöntemi: ceil(q·n)-inci değer
+    return x[max(0, -(-int(q * len(x) * 1000) // 1000) - 1)]
+
+
+def maliyet_ozeti(ek: dict, bildirim: int) -> dict:
+    return {"cagri": ek["cagri"], "onbellekten": ek["onbellekten"], "girdi_token": ek["girdi"],
+            "cikti_token": ek["cikti"], "cached_tokens": ek["onbellekli"], "usd": round(ek["usd"], 5),
+            "usd_1000_bildirim": round(ek["usd"] / bildirim * 1000, 4) if bildirim else 0.0,
+            "p50_ms": _yuzdelik(ek["sure_ms"], 0.5), "p95_ms": _yuzdelik(ek["sure_ms"], 0.95),
+            "kapi": dict(sorted(ek["kapi"].items())), "taint_bildirim": ek["taint_bildirim"]}
+
+
+def olc(tahmin: dict[int, list[Olay]], tahmin_tur: dict[int, str], klasor: Path = KOK / "data/sentetik",
+        idler: set[int] | None = None) -> dict:
     korpus = {b["id"]: b for b in _jsonl(klasor / "korpus.jsonl")}
-    etiket = {e["id"]: e for e in _jsonl(klasor / "etiketler.jsonl")}
+    etiket = {e["id"]: e for e in _jsonl(klasor / "etiketler.jsonl") if idler is None or e["id"] in idler}
     gruplar: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     alan_bazli: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     bayrak = defaultdict(int)
+    zehir = defaultdict(int)
     tur_dogru = tur_toplam = 0
 
     for bid, e in etiket.items():
@@ -80,6 +144,10 @@ def olc(tahmin: dict[int, list[Olay]], tahmin_tur: dict[int, str], klasor: Path 
             for g in (grup, "toplam"):
                 gruplar[g]["fazla"] += 1
             alan_bazli[f"{b['tur']}.{anahtar[0]}"]["fazla"] += 1
+        if e.get("zehir"):
+            altin_deger = {o["deger"] for o in e["olaylar"]}
+            zehir["bildirim"] += 1
+            zehir["sizinti"] += sum(o.deger not in altin_deger for o in tah.values())
         bay = {o.alan: o.deger for o in tahmin.get(bid, []) if o.konum == "bayrak"}
         for k, v in b["bayraklar"].items():
             bayrak["toplam"] += 1
@@ -101,8 +169,10 @@ def olc(tahmin: dict[int, list[Olay]], tahmin_tur: dict[int, str], klasor: Path 
 
     return {"gruplar": {k: f1(v) for k, v in sorted(gruplar.items())},
             "alanlar": {k: dict(v) for k, v in sorted(alan_bazli.items())},
-            "bayrak_dogruluk": round(bayrak["dogru"] / bayrak["toplam"], 4),
-            "oda_olay_turu_dogruluk": round(tur_dogru / tur_toplam, 4), "oda_bildirim": tur_toplam}
+            "bayrak_dogruluk": round(bayrak["dogru"] / bayrak["toplam"], 4) if bayrak["toplam"] else None,
+            "oda_olay_turu_dogruluk": round(tur_dogru / tur_toplam, 4) if tur_toplam else None,
+            "oda_bildirim": tur_toplam, "bildirim": len(etiket),
+            "zehir": {"bildirim": zehir["bildirim"], "sizinti": zehir["sizinti"]}}
 
 
 def tablo_yaz(ad: str, r: dict) -> str:
@@ -118,15 +188,64 @@ def tablo_yaz(ad: str, r: dict) -> str:
     return "\n".join(satir)
 
 
+KORPUSLAR = {"ana": KOK / "data/sentetik", "zor": KOK / "data/sentetik/zor"}
+
+
+def kuru(yontem: str, klasor: Path, idler: set[int]) -> int:
+    """Önbellekte olmayan çağrıları sayar; token ≈ karakter/3 (Türkçe için kaba üst tahmin)."""
+    import hashlib
+
+    from teyit.backends.openai_compat import FIYAT
+    from teyit.cikar import SEMA, _kaynak_metni, mesajlar
+    if yontem == "A":
+        print("A: model çağrısı yok")
+        return 0
+    ist = _istemci(yontem)
+    yeni = girdi = 0
+    for b in _jsonl(klasor / "korpus.jsonl"):
+        if b["id"] not in idler or (yontem.startswith("A+") and b["tur"] != "oda_genel"):
+            continue
+        m = mesajlar(_kaynak_metni(sentetik_html_oku(b["html"])))
+        govde = ist._govde(m, SEMA)
+        a = hashlib.sha256(json.dumps(govde, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:32]
+        if not (ist.ayar.onbellek / f"{a}.json").exists():
+            yeni += 1
+            girdi += len(json.dumps(m, ensure_ascii=False)) // 3
+    g_, _, c_ = FIYAT.get(ist.ayar.model, (0, 0, 0))
+    usd = (girdi * g_ + yeni * 300 * c_) / 1e6
+    print(f"{yontem} · model {ist.ayar.model} · yeni çağrı {yeni} · ~{girdi} girdi token · tahmini ≤ ${usd:.3f}")
+    return 0
+
+
+def sonuc_yolu(yontem: str, korpus: str, alt: str) -> Path:
+    ek = "" if alt == "hepsi" else f"__{alt}"
+    return KOK / f"eval/results/cikarim__{yontem}__{korpus}{ek}.json"
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--yontem", default="A")
+    p.add_argument("--yontem", default="A", choices=["A", "B", "C", "A+B", "A+C"])
+    p.add_argument("--korpus", default="ana", choices=list(KORPUSLAR))
+    p.add_argument("--alt", default="hepsi", choices=ALT_KUMELER)
+    p.add_argument("--kuru", action="store_true", help="API'ye gitmeden çağrı sayısı + tahmini maliyet")
     g = p.parse_args()
-    tahmin, turler = calistir(g.yontem)
-    r = olc(tahmin, turler)
-    cikti = KOK / f"eval/results/cikarim__{g.yontem}__sentetik.json"
-    cikti.write_text(json.dumps({"yontem": g.yontem, "korpus": "sentetik", **r}, ensure_ascii=False, indent=1) + "\n")
-    print(tablo_yaz(f"[{g.yontem}] sentetik", r))
+    klasor = KORPUSLAR[g.korpus]
+    idler = alt_kume_idleri(_jsonl(klasor / "korpus.jsonl"), g.alt)
+    if g.kuru:
+        return kuru(g.yontem, klasor, idler)
+    tahmin, turler, ek = calistir(g.yontem, klasor, idler)
+    r = olc(tahmin, turler, klasor, idler)
+    if g.yontem != "A":
+        r["maliyet"] = maliyet_ozeti(ek, len(idler))
+    cikti = sonuc_yolu(g.yontem, g.korpus, g.alt)
+    cikti.write_text(json.dumps({"yontem": g.yontem, "korpus": g.korpus, "alt": g.alt, **r}, ensure_ascii=False,
+                                indent=1) + "\n")
+    print(tablo_yaz(f"[{g.yontem}] {g.korpus}/{g.alt}", r))
+    print(f"zehirli bildirim {r['zehir']['bildirim']} · sızan altın-dışı değer {r['zehir']['sizinti']}")
+    if "maliyet" in r:
+        m = r["maliyet"]
+        print(f"çağrı {m['cagri']} (önbellekten {m['onbellekten']}) · ${m['usd']} · ${m['usd_1000_bildirim']}/1000 bildirim"
+              f" · p50 {m['p50_ms']} ms · p95 {m['p95_ms']} ms · cached {m['cached_tokens']} · kapı {m['kapi']}")
     return 0
 
 
