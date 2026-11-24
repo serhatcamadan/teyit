@@ -3,7 +3,7 @@
 > KAP bildirimlerinden doğrulanabilir bir **olay tablosu** çıkarır ve soruları **kanıtla** cevaplar:
 > cevaptaki her sayının kaynak bildirimde birebir geçtiği kodla doğrulanır.
 
-**Durum:** Adım 4/12 — golden soru seti (40), kör set mühürü, [karar kuralı ve tahminler](docs/karar-kurali.md) (ölçümden önce). KAP otomatik erişimi MKK yanıtına kadar askıda
+**Durum:** Adım 5/12 — [A] deterministik ayrıştırıcı + çıkarım ölçüm düzeneği. Kör set mühürlü, [karar kuralı](docs/karar-kurali.md) ölçümden önce yazıldı. KAP otomatik erişimi MKK yanıtına kadar askıda
 ([ADR-0001](docs/adr/0001-veri-yolu.md)).
 
 **İlk ölçüm (sayı kapısı mutasyon testi, sentetik):** atıfsız modda değer mutasyonlarının 24/25'i, cümle düzeyinde
@@ -21,7 +21,7 @@ KAP özetleme ve ham erişim zaten var. Teyit'in katkısı iki ölçüm:
 
 | Yapılandırma | Alan F1 | Sayısal birebir | Birim karışıklığı | Not |
 |---|---|---|---|---|
-| [A] deterministik ayrıştırıcı (model yok) | — | — | — | taban çizgi |
+| [A] deterministik ayrıştırıcı (model yok) | form 1.000 · ÖDA 0.882 | 1.000 | 0 | sentetik; form F1 çembersel (bkz. [Adım 5](docs/adim-05-ayristirici.md)); ilk ölçüm 0.863 / 66 birim hatası |
 | [B] qwen3.5:4b yerel | — | — | — | |
 | [C] gpt-5.4-mini | — | — | — | |
 | [A+B] hibrit | — | — | — | |
@@ -45,7 +45,7 @@ Gerçek KAP metni bu repoya **girmez** (yalnızca bildirim ID listeleri ve toplu
 "Kurgusal Borsa" korpusuyla çalışır. Gerekçe: [ADR-0002](docs/adr/0002-kapsam-kvkk.md).
 
 ## Belgeler
-[Adım 1 notu](docs/adim-01-spike.md) · [Adım 2 notu](docs/adim-02-sayi.md) · [Adım 3 notu](docs/adim-03-veri.md) · [Adım 4 notu](docs/adim-04-golden.md) · [Karar kuralı](docs/karar-kurali.md) · [Veri kartı](data/veri-karti.md) · [ADR-0001 veri yolu](docs/adr/0001-veri-yolu.md) ·
+[Adım 1 notu](docs/adim-01-spike.md) · [Adım 2 notu](docs/adim-02-sayi.md) · [Adım 3 notu](docs/adim-03-veri.md) · [Adım 4 notu](docs/adim-04-golden.md) · [Adım 5 notu](docs/adim-05-ayristirici.md) · [Karar kuralı](docs/karar-kurali.md) · [Veri kartı](data/veri-karti.md) · [ADR-0001 veri yolu](docs/adr/0001-veri-yolu.md) ·
 [ADR-0002 kapsam/KVKK](docs/adr/0002-kapsam-kvkk.md)
 
 Teyit yatırım tavsiyesi vermez ve kaynağa sadakati doğrular, bildirimin doğruluğunu değil.
