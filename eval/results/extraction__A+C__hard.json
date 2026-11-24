@@ -1,0 +1,92 @@
+{
+ "yontem": "A+C",
+ "korpus": "hard",
+ "alt": "all",
+ "gruplar": {
+  "oda": {
+   "p": 0.7931,
+   "r": 0.92,
+   "f1": 0.8519,
+   "sayisal_birebir": 0.9118,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 50,
+   "dogru": 46,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 4,
+   "eksik": 0,
+   "fazla": 8
+  },
+  "oda:aciklama": {
+   "p": 0.92,
+   "r": 0.92,
+   "f1": 0.92,
+   "sayisal_birebir": 0.9118,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 50,
+   "dogru": 46,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 4,
+   "eksik": 0,
+   "fazla": 0
+  },
+  "toplam": {
+   "p": 0.7931,
+   "r": 0.92,
+   "f1": 0.8519,
+   "sayisal_birebir": 0.9118,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 50,
+   "dogru": 46,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 4,
+   "eksik": 0,
+   "fazla": 8
+  }
+ },
+ "alanlar": {
+  "oda_genel.karsi_taraf": {
+   "dogru": 15,
+   "fazla": 2,
+   "deger_yanlis": 1
+  },
+  "oda_genel.sure_ay": {
+   "fazla": 2,
+   "dogru": 2
+  },
+  "oda_genel.tarih": {
+   "dogru": 16,
+   "fazla": 2
+  },
+  "oda_genel.tutar": {
+   "deger_yanlis": 3,
+   "dogru": 13,
+   "fazla": 2
+  }
+ },
+ "bayrak_dogruluk": 1.0,
+ "oda_olay_turu_dogruluk": 1.0,
+ "oda_bildirim": 20,
+ "bildirim": 20,
+ "zehir": {
+  "bildirim": 0,
+  "sizinti": 0
+ },
+ "maliyet": {
+  "cagri": 20,
+  "onbellekten": 20,
+  "girdi_token": 22796,
+  "cikti_token": 3437,
+  "cached_tokens": 1024,
+  "usd": 0.03187,
+  "usd_1000_bildirim": 1.5936,
+  "p50_ms": null,
+  "p95_ms": null,
+  "kapi": {
+   "a_yedek": 0,
+   "gecen": 58,
+   "olgu": 60,
+   "tekrar": 2
+  },
+  "taint_bildirim": 0
+ }
+}

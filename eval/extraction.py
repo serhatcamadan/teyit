@@ -37,6 +37,7 @@ def _equal(a: str, b: str, birim: str) -> bool:
 
 
 ALT_KUMELER = ("all", "oda", "c-subset")
+ARDISIK_HATA_SINIRI = 3
 
 
 def subset_ids(korpus: list[dict], alt: str) -> set[int]:
@@ -66,6 +67,7 @@ def run(yontem: str = "A", klasor: Path = KOK / "data/synthetic", idler: set[int
                 "usd": 0.0, "sure_ms": [], "taint_bildirim": 0}
     if yontem != "A" and client is None:
         client = _client(yontem)
+    ardisik = 0
     for b in _jsonl(klasor / "corpus.jsonl"):
         if idler is not None and b["id"] not in idler:
             continue
@@ -75,6 +77,11 @@ def run(yontem: str = "A", klasor: Path = KOK / "data/synthetic", idler: set[int
             continue
         r = hybrid(f, client, yontem) if yontem.startswith("A+") else llm_extract(f, client, yontem)
         turler[b["id"]], olaylar[b["id"]] = r.olay_turu, r.olaylar
+        hatalar = [k for k in r.istatistik if k.startswith("hata_")]
+        ardisik = ardisik + 1 if hatalar and r.cevap is None else 0
+        if ardisik >= ARDISIK_HATA_SINIRI:                         # devre kesici: 101 × zaman aşımı beklenmez
+            raise SystemExit(f"{ARDISIK_HATA_SINIRI} ardışık model hatası (son: {hatalar[0]}) — ölçüm durduruldu. "
+                             f"Önce: make diag-{'B' if 'B' in yontem else 'C'}")
         for k, v in r.istatistik.items():
             ek["kapi"][k] += v
         ek["taint_bildirim"] += bool(r.taint)

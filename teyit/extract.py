@@ -18,6 +18,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass, field
 
+from .backends.openai_compat import ConfigError, ModelError
 from .form_parser import Event, FormDisclosure, ds, parse
 from .gate import _units_compatible, unit_hints
 from .injection import scan, wrap
@@ -156,8 +157,10 @@ def llm_extract(f: FormDisclosure, client, yontem: str) -> ExtractionResult:
         ham = json.loads(cevap.icerik)
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         return ExtractionResult("kapsam_disi", [], Counter({f"hata_{type(e).__name__}": 1}), taint)
-    except RuntimeError:
-        return ExtractionResult("kapsam_disi", [], Counter({"hata_http": 1}), taint)
+    except ConfigError:
+        raise                                                      # anahtar yok → ölçümü durdur
+    except ModelError as e:                                        # zaman aşımı / ağ / HTTP / boş içerik → fail-closed
+        return ExtractionResult("kapsam_disi", [], Counter({f"hata_{str(e).split(':')[-1]}": 1}), taint)
     olaylar, ist = apply_gates(f.id, kaynak, ham, yontem)
     tur = ham.get("olay_turu") if ham.get("olay_turu") in OLAY_TURLERI else "kapsam_disi"
     return ExtractionResult(tur, olaylar, ist, taint, cevap)

@@ -1,0 +1,1 @@
+{"icerik": "{\"olgular\":[{\"alinti\":\"Şirketimiz Yönetim Kurulu 22.10.2026 tarihinde görev dağılımı yapmıştır.\",\"alan\":\"tarih\",\"deger\":\"22.10.2026\",\"birim\":\"tarih\",\"satir\":null}],\"olay_turu\":\"kapsam_disi\"}", "girdi": 1102, "cikti": 80, "onbellekli": 0, "sure_ms": 1051, "ham_kullanim": {"prompt_tokens": 1102, "completion_tokens": 80}, "bitis": "stop"}

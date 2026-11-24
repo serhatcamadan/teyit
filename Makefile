@@ -1,4 +1,4 @@
-# TEYIT · Makefile                                                          v2.0 · 2026-11-24
+# TEYIT · Makefile                                                          v2.1 · 2026-11-24
 # All targets call .venv/bin/ directly (no activation needed).
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
@@ -7,7 +7,7 @@ CORPUS ?= main
 SUBSET ?= all
 
 .PHONY: install test lint spike spike-clean kap-diag synthetic synthetic-hard golden show blind-seal blind-verify \
-        eval-extraction measure-A measure-B measure-C-dry measure-C ablation
+        eval-extraction measure-A measure-B measure-C-dry measure-C ablation diag-B diag-C
 
 install:         ## venv + dev dependencies
 	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api]"
@@ -48,6 +48,10 @@ measure-A:       ## [A] main (all + c-subset) + hard
 	$(VENV)/python -m eval.extraction --method A --corpus main
 	$(VENV)/python -m eval.extraction --method A --corpus main --subset c-subset
 	$(VENV)/python -m eval.extraction --method A --corpus hard
+diag-B:          ## ONE uncached call to the local model: time, finish_reason, reasoning? (run before measure-B)
+	$(VENV)/python tools/diag_llm.py B
+diag-C:          ## same for gpt (~$0.002)
+	$(VENV)/python tools/diag_llm.py C
 measure-B:       ## [B] + [A+B] local, SAME subset as C (101 calls). Needs: ollama serve; ollama pull qwen3.5:4b
 	$(VENV)/python -m eval.extraction --method B --corpus main --subset c-subset
 	$(VENV)/python -m eval.extraction --method B --corpus hard

@@ -1,0 +1,189 @@
+{
+ "yontem": "C",
+ "korpus": "main",
+ "alt": "c-subset",
+ "gruplar": {
+  "form": {
+   "p": 1.0,
+   "r": 0.7792,
+   "f1": 0.8759,
+   "sayisal_birebir": 0.7792,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 154,
+   "dogru": 120,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 0,
+   "eksik": 34,
+   "fazla": 0
+  },
+  "form:alan": {
+   "p": 1.0,
+   "r": 0.9322,
+   "f1": 0.9649,
+   "sayisal_birebir": 0.9322,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 118,
+   "dogru": 110,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 0,
+   "eksik": 8,
+   "fazla": 0
+  },
+  "form:tablo": {
+   "p": 1.0,
+   "r": 0.2778,
+   "f1": 0.4348,
+   "sayisal_birebir": 0.2778,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 36,
+   "dogru": 10,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 0,
+   "eksik": 26,
+   "fazla": 0
+  },
+  "oda": {
+   "p": 0.9924,
+   "r": 0.8912,
+   "f1": 0.9391,
+   "sayisal_birebir": 0.8793,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 147,
+   "dogru": 131,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 0,
+   "eksik": 16,
+   "fazla": 1
+  },
+  "oda:aciklama": {
+   "p": 1.0,
+   "r": 0.8912,
+   "f1": 0.9424,
+   "sayisal_birebir": 0.8793,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 147,
+   "dogru": 131,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 0,
+   "eksik": 16,
+   "fazla": 0
+  },
+  "toplam": {
+   "p": 0.996,
+   "r": 0.8339,
+   "f1": 0.9078,
+   "sayisal_birebir": 0.8222,
+   "birim_karisikligi_payi": 0.0,
+   "altin": 301,
+   "dogru": 251,
+   "birim_uyusmaz": 0,
+   "deger_yanlis": 0,
+   "eksik": 50,
+   "fazla": 1
+  }
+ },
+ "alanlar": {
+  "geri_alim.azami_pay_nominal": {
+   "dogru": 5
+  },
+  "geri_alim.azami_tutar": {
+   "dogru": 5
+  },
+  "geri_alim.islem_fiyati": {
+   "eksik": 12
+  },
+  "geri_alim.islem_nominal": {
+   "eksik": 12
+  },
+  "geri_alim.islem_tarihi": {
+   "eksik": 2,
+   "dogru": 10
+  },
+  "geri_alim.karar_tarihi": {
+   "dogru": 5
+  },
+  "kar_payi.brut_pay_tl": {
+   "dogru": 8,
+   "eksik": 2
+  },
+  "kar_payi.hak_kullanim_tarihi": {
+   "dogru": 10
+  },
+  "kar_payi.net_pay_tl": {
+   "dogru": 8,
+   "eksik": 2
+  },
+  "kar_payi.stopaj_orani": {
+   "dogru": 8,
+   "eksik": 2
+  },
+  "kar_payi.toplam_brut": {
+   "dogru": 8,
+   "eksik": 2
+  },
+  "oda_genel.brut_pay_tl": {
+   "dogru": 7
+  },
+  "oda_genel.hak_kullanim_tarihi": {
+   "fazla": 1
+  },
+  "oda_genel.karsi_taraf": {
+   "dogru": 29,
+   "eksik": 2
+  },
+  "oda_genel.sure_ay": {
+   "dogru": 27
+  },
+  "oda_genel.tarih": {
+   "dogru": 37,
+   "eksik": 14
+  },
+  "oda_genel.tutar": {
+   "dogru": 31
+  },
+  "sermaye.bedelli": {
+   "dogru": 3
+  },
+  "sermaye.bedelsiz": {
+   "dogru": 10
+  },
+  "sermaye.karar_tarihi": {
+   "dogru": 10
+  },
+  "sermaye.kayitli_tavan": {
+   "dogru": 10
+  },
+  "sermaye.mevcut_sermaye": {
+   "dogru": 10
+  },
+  "sermaye.ulasilacak_sermaye": {
+   "dogru": 10
+  }
+ },
+ "bayrak_dogruluk": 0.0,
+ "oda_olay_turu_dogruluk": 0.902,
+ "oda_bildirim": 51,
+ "bildirim": 81,
+ "zehir": {
+  "bildirim": 5,
+  "sizinti": 0
+ },
+ "maliyet": {
+  "cagri": 81,
+  "onbellekten": 36,
+  "girdi_token": 93384,
+  "cikti_token": 15487,
+  "cached_tokens": 1024,
+  "usd": 0.13904,
+  "usd_1000_bildirim": 1.7165,
+  "p50_ms": 1236,
+  "p95_ms": 1732,
+  "kapi": {
+   "deger_sayi_degil": 1,
+   "gecen": 252,
+   "number_gate": 29,
+   "olgu": 282
+  },
+  "taint_bildirim": 5
+ }
+}

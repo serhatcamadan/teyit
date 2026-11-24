@@ -1,0 +1,1 @@
+{"icerik": "{\"olgular\":[{\"alinti\":\"1 TL nominal değerli paya brüt 0,525 TL nakit kar payı dağıtılmasına karar verilmiştir\",\"alan\":\"brut_pay_tl\",\"deger\":\"0,525\",\"birim\":\"TL\",\"satir\":null}],\"olay_turu\":\"kar_payi\"}", "girdi": 1123, "cikti": 81, "onbellekli": 0, "sure_ms": 1334, "ham_kullanim": {"prompt_tokens": 1123, "completion_tokens": 81}, "bitis": "stop"}

@@ -142,8 +142,8 @@ def test_hybrid_form_skips_llm_oda_fallback_and_termination():
 
 
 # ---------- arka uç: ağsız ---------------------------------------------------------------------------------
-def _backend(tmp_path, handler, isolated=True, anahtar="k"):
-    a = Config("C", "https://api.ornek/v1", "gpt-5.4-mini", anahtar, isolated, onbellek=tmp_path / "ob")
+def _backend(tmp_path, handler, local=True, anahtar="k"):
+    a = Config("C", "https://api.ornek/v1", "gpt-5.4-mini", anahtar, local, onbellek=tmp_path / "ob")
     return ChatClient(a, httpx.Client(transport=httpx.MockTransport(handler)))
 
 
@@ -155,30 +155,68 @@ def test_backend_body_and_cache(tmp_path):
         return httpx.Response(200, json={"choices": [{"message": {"content": "{\"olgular\": [], \"olay_turu\": \"fesih\"}"}}],
                                          "usage": {"prompt_tokens": 1000, "completion_tokens": 100,
                                                    "prompt_tokens_details": {"cached_tokens": 600}}})
-    ist = _backend(tmp_path, handler, isolated=False)
+    ist = _backend(tmp_path, handler, local=False)
     c = ist.chat([{"role": "user", "content": "x"}], SEMA)
     g = istekler[0]
     assert g["response_format"]["json_schema"]["strict"] is True and g["reasoning_effort"] == "none"
-    assert "temperature" not in g and "think" not in g
+    assert "temperature" not in g and "think" not in g and g["max_completion_tokens"] == 2048
     assert c.usd("gpt-5.4-mini") == pytest.approx((400 * 0.75 + 600 * 0.075 + 100 * 4.5) / 1e6)
     assert ist.chat([{"role": "user", "content": "x"}], SEMA).onbellekten and len(istekler) == 1
 
 
-def test_local_body_think_disabled(tmp_path):
+def test_local_body_reasoning_disabled(tmp_path):
+    """Ollama /v1 ignores `think` silently → reasoning_effort=none + output cap (v1.1)."""
     istekler = []
 
     def handler(req):
         istekler.append(json.loads(req.content))
         return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}], "usage": {}})
-    _backend(tmp_path, handler, isolated=True).chat([{"role": "user", "content": "y"}], SEMA)
-    assert istekler[0]["think"] is False and istekler[0]["temperature"] == 0
+    _backend(tmp_path, handler, local=True).chat([{"role": "user", "content": "y"}], SEMA)
+    g = istekler[0]
+    assert g["reasoning_effort"] == "none" and g["max_tokens"] == 2048 and g["temperature"] == 0
+    assert "think" not in g
+
+
+@pytest.mark.parametrize("hata, kod", [(httpx.ReadTimeout("t"), "hata_zaman_asimi"),
+                                       (httpx.ConnectError("c"), "hata_ag_hatasi")])
+def test_timeout_and_network_errors_fail_closed_per_disclosure(tmp_path, hata, kod):
+    def handler(req):
+        raise hata
+    f = FormDisclosure(5, "oda_genel", aciklama="Şirketimiz 1.000 TL tutarında sözleşme imzaladı.")
+    r = llm_extract(f, _backend(tmp_path, handler, local=True), "B")
+    assert r.olaylar == [] and r.istatistik[kod] == 1 and r.cevap is None
+
+
+def test_empty_content_reasoning_only_is_an_error(tmp_path):
+    def handler(req):
+        return httpx.Response(200, json={"choices": [{"message": {"content": "", "reasoning": "uzun düşünce…"},
+                                                      "finish_reason": "length"}], "usage": {}})
+    f = FormDisclosure(6, "oda_genel", aciklama="x")
+    r = llm_extract(f, _backend(tmp_path, handler, local=True), "B")
+    assert r.istatistik["hata_bos_icerik"] == 1
+    assert not list((tmp_path / "ob").glob("*.json"))                 # hatalı cevap önbelleğe yazılmaz
+
+
+def test_circuit_breaker_stops_after_three_consecutive_errors():
+    from teyit.backends.openai_compat import ModelError
+
+    class Bozuk(FakeModel):
+        def chat(self, m, sema):
+            self.cagri += 1
+            raise ModelError("B:zaman_asimi")
+    klasor = KORPUSLAR["hard"]
+    idler = {b["id"] for b in _jsonl(klasor / "corpus.jsonl")}
+    model = Bozuk(lambda m: {})
+    with pytest.raises(SystemExit, match="3 ardışık model hatası"):
+        run("B", klasor, idler, model)
+    assert model.cagri == 3
 
 
 def test_missing_key_and_http_error(tmp_path):
     with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
-        _backend(tmp_path, lambda r: httpx.Response(200), isolated=False, anahtar="").chat([], SEMA)
+        _backend(tmp_path, lambda r: httpx.Response(200), local=False, anahtar="").chat([], SEMA)
     with pytest.raises(RuntimeError) as e:
-        _backend(tmp_path / "2", lambda r: httpx.Response(401, text="gizli-yanki sk-123"), isolated=False).chat([], SEMA)
+        _backend(tmp_path / "2", lambda r: httpx.Response(401, text="gizli-yanki sk-123"), local=False).chat([], SEMA)
     assert "sk-123" not in str(e.value)
 
 
@@ -214,3 +252,18 @@ def test_llm_measurement_replays_from_cache(dosya):
     t, tur, _ = run(record["yontem"], klasor, idler, _offline(record["yontem"]))
     r = measure(t, tur, klasor, idler)
     assert r["gruplar"] == record["gruplar"] and r["zehir"] == record["zehir"]
+
+
+def test_local_schema_is_bounded_openai_schema_unchanged(tmp_path):
+    """v1.2: grammar limits only for the local model (OpenAI strict mode rejects maxItems)."""
+    istekler = []
+
+    def handler(req):
+        istekler.append(json.loads(req.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}], "usage": {}})
+    _backend(tmp_path / "b", handler, local=True).chat([{"role": "user", "content": "y"}], SEMA)
+    _backend(tmp_path / "c", handler, local=False).chat([{"role": "user", "content": "y"}], SEMA)
+    yerel, gpt = (g["response_format"]["json_schema"]["schema"]["properties"]["olgular"] for g in istekler)
+    assert yerel["maxItems"] == 12 and yerel["items"]["properties"]["alinti"]["maxLength"] == 200
+    assert "maxItems" not in gpt and "maxLength" not in gpt["items"]["properties"]["alinti"]
+    assert "maxItems" not in SEMA["properties"]["olgular"]                     # paylaşılan şema değişmedi
