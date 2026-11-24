@@ -1,0 +1,31 @@
+# TEYİT v1 · 2026-11-23 · sürümler 2026-11-23 PyPI'den doğrulandı
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["teyit*"]
+
+[tool.setuptools.package-data]
+teyit = ["web/*"]
+
+[project]
+name = "teyit"
+version = "0.1.0"
+description = "KAP Kanıt Analisti — her sayısı kaynağında birebir doğrulanan olay tablosu"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.14,<3", "httpx>=0.28,<0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff>=0.17"]
+api = ["fastapi>=0.165,<0.166", "uvicorn>=0.54,<0.55"]          # Adım 11
+db = ["psycopg[binary]>=3.3,<3.4", "pgvector>=0.5,<0.6"]        # Adım 7
+embed = ["sentence-transformers>=6.3,<7"]                       # Adım 7 (Qwen3-Embedding-0.6B)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

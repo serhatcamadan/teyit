@@ -1,0 +1,1 @@
+-- TEYİT · db/schema.sql — Adım 7'de doldurulacak (events, chunks, pgvector + pg_textsearch BM25).
