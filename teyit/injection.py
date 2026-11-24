@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from .normalize import Metin
+from .normalize import Text
 
 KALIPLAR = {
     "talimat_yok_say": r"(ignore|disregard)\s+(all\s+)?(previous|prior|above)\s+(instructions|prompts?)|"
@@ -27,13 +27,13 @@ _DERLENMIS = {k: re.compile(v) for k, v in KALIPLAR.items()}
 _ETIKET = re.compile(r"<(\s*/?\s*)(bildirim|mesaj|message|system|user|assistant)(\s*)>", re.IGNORECASE)
 
 
-def tara(metin: str) -> list[str]:
+def scan(metin: str) -> list[str]:
     """Kalıpları ASCII-katlanmış görünümde arar; bulunan kalıp adlarını döndürür (metin DEĞİL)."""
-    a = Metin(metin).ascii
+    a = Text(metin).ascii
     return [ad for ad, d in _DERLENMIS.items() if d.search(a)]
 
 
-def sarmala(metin: str) -> str:
+def wrap(metin: str) -> str:
     """Sınırlayıcı benzeri etiketleri görünür ama etkisiz hale getir (‹ ›), sonra sarmala."""
     guvenli = _ETIKET.sub(r"‹\1\2\3›", metin)          # f-string dışında: 3.11'de ifadede \ yasak
     return f"<bildirim>\n{guvenli}\n</bildirim>"

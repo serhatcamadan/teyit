@@ -1,4 +1,4 @@
-# TEYİT v1
+# TEYIT · .gitignore v2
 .venv/
 __pycache__/
 *.pyc
@@ -8,17 +8,17 @@ __pycache__/
 .env
 .DS_Store
 
-# GERÇEK KAP verisi yalnızca yerelde (ADR-0002). Repoya yalnızca bildirim ID listeleri + toplu metrikler girer.
-data/gercek/*
-!data/gercek/README.md
-!data/gercek/idler/
+# REAL KAP data stays local (ADR-0002). Only disclosure ID lists + aggregate metrics are committed.
+data/real/*
+!data/real/README.md
+!data/real/ids/
 
-# denetim kaydı (metinsiz, yine de yerelde)
+# audit log (textless, still local)
 /logs/
 deploy/logs/
 
-# örnek bazlı sonuçlar gerçek bildirimlere referans verir → yerelde; toplu metrikler docs/eval-report.md'de
-eval/results/*__gercek*.json
+# per-item results on real disclosures stay local; aggregates go to docs/
+eval/results/*__real*.json
 
-# kör set Adım 9'daki tek ölçüme kadar yalnızca yerelde; repoda yalnızca özeti (docs/kor-muhur.json)
-data/kor/kor.jsonl
+# blind set stays local until the single measurement in Step 9; only its hash is committed (docs/blind-seal.json)
+data/blind/blind.jsonl

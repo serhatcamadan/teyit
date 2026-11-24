@@ -8,9 +8,9 @@ Tek kural: **bütün ofsetler `kanonik` metne göredir.** Kanonik metin, ham mes
 Kanonik metinden türetilen görünümler **uzunluk korur** (her karakter tek karaktere eşlenir),
 böylece bir görünümde bulunan [başlangıç, bitiş) aralığı kanonik metinde de aynı yeri gösterir:
 
-    tr_kucuk : Türkçe küçük harf (I→ı, İ→i)           "AI"   → "aı"
+    tr_lower : Türkçe küçük harf (I→ı, İ→i)           "AI"   → "aı"
     kucuk    : Python str.lower (İ hariç)              "AI"   → "ai"
-    ascii    : tr_kucuk + aksan katlama (ç→c, ı→i …)   "ÇIKIŞ" → "cikis"
+    ascii    : tr_lower + aksan katlama (ç→c, ı→i …)   "ÇIKIŞ" → "cikis"
     iskelet  : ascii + Kiril/Yunan benzer harf → Latin  "mаvibank" (Kiril а) → "mavibank"
 
 Tuzak: Python'da "İ".lower() == "i̇" (2 karakter: i + U+0307 birleşik nokta). Düz .lower()
@@ -43,23 +43,23 @@ _TR_KATLA = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s"
                            "â": "a", "î": "i", "û": "u"})
 
 
-def kanonik(ham: str) -> str:
+def canonical(ham: str) -> str:
     """NFKC + görünmez/kontrol karakterlerini at (\\n ve \\t kalır)."""
     t = unicodedata.normalize("NFKC", ham)
     return "".join(c for c in t if c not in GORUNMEZ and (c in "\n\t" or unicodedata.category(c) != "Cc"))
 
 
-def tr_kucuk(s: str) -> str:
+def tr_lower(s: str) -> str:
     """Türkçe küçük harf. Uzunluk korur."""
     return s.replace("I", "ı").replace("İ", "i").lower()
 
 
-def kucuk(s: str) -> str:
+def lower(s: str) -> str:
     """Python lower; yalnızca İ'nin 2 karaktere açılmasını engeller. Uzunluk korur."""
     return s.replace("İ", "i").lower()
 
 
-def _katla_tek(c: str) -> str:
+def _fold_char(c: str) -> str:
     c2 = c.translate(_TR_KATLA)
     if c2 != c:
         return c2
@@ -68,37 +68,37 @@ def _katla_tek(c: str) -> str:
     return taban if len(taban) == 1 else c
 
 
-def asciile(s: str) -> str:
+def ascii_fold(s: str) -> str:
     """Karakter karakter aksan katlama. Uzunluk korur (eşlenemeyen karakter olduğu gibi kalır)."""
-    return "".join(_katla_tek(c) for c in s)
+    return "".join(_fold_char(c) for c in s)
 
 
 @dataclass(frozen=True)
-class Metin:
+class Text:
     """Bir mesajın kanonik hali ve uzunluk koruyan görünümleri."""
 
     ham: str
 
     @cached_property
-    def kanonik(self) -> str:
-        return kanonik(self.ham)
+    def canonical(self) -> str:
+        return canonical(self.ham)
 
     @cached_property
-    def tr_kucuk(self) -> str:
-        return tr_kucuk(self.kanonik)
+    def tr_lower(self) -> str:
+        return tr_lower(self.canonical)
 
     @cached_property
-    def kucuk(self) -> str:
-        return kucuk(self.kanonik)
+    def lower(self) -> str:
+        return lower(self.canonical)
 
     @cached_property
     def ascii(self) -> str:
-        return asciile(self.tr_kucuk)
+        return ascii_fold(self.tr_lower)
 
     @cached_property
-    def iskelet(self) -> str:
+    def skeleton(self) -> str:
         return self.ascii.translate(BENZER)
 
     def __post_init__(self) -> None:  # tasarım güvencesi: görünümler hep aynı boyda
-        n = len(self.kanonik)
-        assert len(self.tr_kucuk) == len(self.kucuk) == len(self.ascii) == len(self.iskelet) == n
+        n = len(self.canonical)
+        assert len(self.tr_lower) == len(self.lower) == len(self.ascii) == len(self.skeleton) == n

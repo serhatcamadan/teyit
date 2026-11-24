@@ -22,18 +22,18 @@ FIYAT = {"gpt-5.4-mini": (0.75, 0.075, 4.50)}          # (girdi, önbellekli gir
 
 
 @dataclass
-class Ayar:
+class Config:
     ad: str                                   # B | C
     taban_url: str
     model: str
     anahtar: str = ""
-    yerel: bool = False
+    isolated: bool = False
     zaman_asimi_sn: float = 180.0
     onbellek: Path | None = None
 
 
 @dataclass
-class Cevap:
+class ChatResponse:
     icerik: str
     girdi: int = 0
     cikti: int = 0
@@ -47,40 +47,40 @@ class Cevap:
         return ((self.girdi - self.onbellekli) * g + self.onbellekli * o + self.cikti * c) / 1e6
 
 
-def ayar_B(onbellek: Path | None = None) -> Ayar:
-    return Ayar("B", os.environ.get("TEYIT_B_URL", "http://localhost:11434/v1"),
+def config_B(onbellek: Path | None = None) -> Config:
+    return Config("B", os.environ.get("TEYIT_B_URL", "http://localhost:11434/v1"),
                 os.environ.get("TEYIT_B_MODEL", "qwen3.5:4b"), "ollama", True, onbellek=onbellek)
 
 
-def ayar_C(onbellek: Path | None = None) -> Ayar:
-    return Ayar("C", os.environ.get("TEYIT_C_URL", "https://api.openai.com/v1"),
+def config_C(onbellek: Path | None = None) -> Config:
+    return Config("C", os.environ.get("TEYIT_C_URL", "https://api.openai.com/v1"),
                 os.environ.get("TEYIT_C_MODEL", "gpt-5.4-mini"), os.environ.get("OPENAI_API_KEY", ""), False,
                 onbellek=onbellek)
 
 
-class Istemci:
-    def __init__(self, ayar: Ayar, http: httpx.Client | None = None):
+class ChatClient:
+    def __init__(self, ayar: Config, http: httpx.Client | None = None):
         self.ayar = ayar
         self.http = http or httpx.Client(timeout=ayar.zaman_asimi_sn)
 
-    def _govde(self, mesajlar: list[dict], sema: dict) -> dict:
+    def _body(self, mesajlar: list[dict], sema: dict) -> dict:
         g = {"model": self.ayar.model, "messages": mesajlar,
              "response_format": {"type": "json_schema", "json_schema": {"name": "teyit_cikarim", "strict": True,
                                                                          "schema": sema}}}
-        if self.ayar.yerel:
+        if self.ayar.isolated:
             g.update(temperature=0, seed=7, think=False)
         else:
             g.update(reasoning_effort="none")
         return g
 
-    def sohbet(self, mesajlar: list[dict], sema: dict) -> Cevap:
-        govde = self._govde(mesajlar, sema)
+    def chat(self, mesajlar: list[dict], sema: dict) -> ChatResponse:
+        govde = self._body(mesajlar, sema)
         anahtar = hashlib.sha256(json.dumps(govde, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:32]
         dosya = self.ayar.onbellek / f"{anahtar}.json" if self.ayar.onbellek else None
         if dosya and dosya.exists():
             d = json.loads(dosya.read_text("utf-8"))
-            return Cevap(**{**d, "onbellekten": True})
-        if not self.ayar.yerel and not self.ayar.anahtar:
+            return ChatResponse(**{**d, "onbellekten": True})
+        if not self.ayar.isolated and not self.ayar.anahtar:
             raise RuntimeError("OPENAI_API_KEY yok (terminalde: read -s OPENAI_API_KEY; export OPENAI_API_KEY)")
         t0 = time.monotonic()
         r = self.http.post(f"{self.ayar.taban_url.rstrip('/')}/chat/completions", json=govde,
@@ -90,7 +90,7 @@ class Istemci:
             raise RuntimeError(f"{self.ayar.ad} HTTP {r.status_code}")           # gövdeyi yazma (anahtar/yankı riski)
         j = r.json()
         k = j.get("usage") or {}
-        c = Cevap(icerik=j["choices"][0]["message"]["content"] or "", girdi=k.get("prompt_tokens", 0),
+        c = ChatResponse(icerik=j["choices"][0]["message"]["content"] or "", girdi=k.get("prompt_tokens", 0),
                   cikti=k.get("completion_tokens", 0),
                   onbellekli=(k.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0, sure_ms=sure,
                   ham_kullanim={x: k[x] for x in ("prompt_tokens", "completion_tokens") if x in k})
