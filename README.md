@@ -3,7 +3,7 @@
 > KAP bildirimlerinden doğrulanabilir bir **olay tablosu** çıkarır ve soruları **kanıtla** cevaplar:
 > cevaptaki her sayının kaynak bildirimde birebir geçtiği kodla doğrulanır.
 
-**Durum:** Adım 2/12 — Türkçe sayı normalleştirici + sayı kapısı. KAP otomatik erişimi MKK yanıtına kadar askıda
+**Durum:** Adım 3/12 — sentetik "Kurgusal Borsa" korpusu (150 bildirim) + veri kartı. KAP otomatik erişimi MKK yanıtına kadar askıda
 ([ADR-0001](docs/adr/0001-veri-yolu.md)).
 
 **İlk ölçüm (sayı kapısı mutasyon testi, sentetik):** atıfsız modda değer mutasyonlarının 24/25'i, cümle düzeyinde
@@ -36,6 +36,7 @@ KAP özetleme ve ham erişim zaten var. Teyit'in katkısı iki ölçüm:
 ```bash
 make kur && source .venv/bin/activate
 make test
+make sentetik   # korpusu yeniden üretir (deterministik; CI repodakiyle bayt bayt karşılaştırır)
 make spike      # KAP erişim spike'ı: ≈25 istek, ≥2 sn aralık, sonuç docs/spike-01-olcum.json (metinsiz)
 ```
 
@@ -44,7 +45,7 @@ Gerçek KAP metni bu repoya **girmez** (yalnızca bildirim ID listeleri ve toplu
 "Kurgusal Borsa" korpusuyla çalışır. Gerekçe: [ADR-0002](docs/adr/0002-kapsam-kvkk.md).
 
 ## Belgeler
-[Adım 1 notu](docs/adim-01-spike.md) · [Adım 2 notu](docs/adim-02-sayi.md) · [ADR-0001 veri yolu](docs/adr/0001-veri-yolu.md) ·
+[Adım 1 notu](docs/adim-01-spike.md) · [Adım 2 notu](docs/adim-02-sayi.md) · [Adım 3 notu](docs/adim-03-veri.md) · [Veri kartı](data/veri-karti.md) · [ADR-0001 veri yolu](docs/adr/0001-veri-yolu.md) ·
 [ADR-0002 kapsam/KVKK](docs/adr/0002-kapsam-kvkk.md)
 
 Teyit yatırım tavsiyesi vermez ve kaynağa sadakati doğrular, bildirimin doğruluğunu değil.

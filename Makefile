@@ -3,7 +3,7 @@
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
 
-.PHONY: kur test lint spike spike-temizle kap-tani
+.PHONY: kur test lint spike spike-temizle kap-tani sentetik
 kur:            ## sanal ortam + geliştirme bağımlılıkları
 	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api]"
 test:
@@ -19,3 +19,5 @@ kap-tani:       ## robots.txt'ye TEK istek: durum kodu + yönlendirme hedefi (g�
 	@curl -sS -o /dev/null --max-time 20 -A "$(UA)" -w "www  → %{http_code} %{redirect_url}\n" https://www.kap.org.tr/robots.txt; \
 	sleep 2; \
 	curl -sS -o /dev/null --max-time 20 -A "$(UA)" -w "apex → %{http_code} %{redirect_url}\n" https://kap.org.tr/robots.txt
+sentetik:       ## Adım 3: "Kurgusal Borsa" korpusu (deterministik, tohum 2026) → data/sentetik/
+	$(VENV)/python -m teyit.sentetik --tohum 2026 --adet 150
