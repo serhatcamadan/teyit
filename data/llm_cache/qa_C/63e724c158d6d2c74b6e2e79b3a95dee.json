@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"acik\",\"olay_turu\":\"kar_payi\",\"alanlar\":[\"brut_pay_tl\"],\"sirket_adi\":\"Sefira İnşaat\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1246, "cikti": 74, "onbellekli": 1024, "sure_ms": 1067, "ham_kullanim": {"prompt_tokens": 1246, "completion_tokens": 74}, "bitis": "stop"}

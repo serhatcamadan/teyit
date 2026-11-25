@@ -1,4 +1,6 @@
-"""TEYİT · backends/openai_compat.py — OpenAI uyumlu sohbet istemcisi (OpenAI + yerel Ollama)   v1.2 · 2026-11-24
+"""TEYİT · backends/openai_compat.py — OpenAI uyumlu sohbet istemcisi (OpenAI + yerel Ollama)   v1.3 · 2026-11-24
+v1.3: chat() takes a schema name and an optional local (bounded) schema, for the router and answer schemas of Step 8.
+      Defaults are unchanged → extraction cache keys from Step 6 stay valid.
 v1.2: yerel şemaya dilbilgisi sınırları (olgu ≤ 12, alıntı ≤ 200, değer ≤ 40 kr). qwen3.5:4b düşünmeden de JSON'u
       kapatmadan 2048 token üretti (diag-B: finish_reason=length). OpenAI katı modu maxItems'ı desteklemediği için
       C şeması DEĞİŞMEZ; fark ADIM 6 notunda.
@@ -93,11 +95,11 @@ class ChatClient:
         self.ayar = ayar
         self.http = http or httpx.Client(timeout=ayar.zaman_asimi_sn)
 
-    def _body(self, mesajlar: list[dict], sema: dict) -> dict:
+    def _body(self, mesajlar: list[dict], sema: dict, ad: str = "teyit_cikarim", yerel_sema: dict | None = None) -> dict:
         if self.ayar.local:
-            sema = local_schema(sema)
+            sema = yerel_sema if yerel_sema is not None else local_schema(sema)
         g = {"model": self.ayar.model, "messages": mesajlar,
-             "response_format": {"type": "json_schema", "json_schema": {"name": "teyit_cikarim", "strict": True,
+             "response_format": {"type": "json_schema", "json_schema": {"name": ad, "strict": True,
                                                                          "schema": sema}}}
         if self.ayar.local:
             g.update(temperature=0, seed=7, reasoning_effort="none", max_tokens=self.ayar.max_cikti)
@@ -105,8 +107,9 @@ class ChatClient:
             g.update(reasoning_effort="none", max_completion_tokens=self.ayar.max_cikti)
         return g
 
-    def chat(self, mesajlar: list[dict], sema: dict) -> ChatResponse:
-        govde = self._body(mesajlar, sema)
+    def chat(self, mesajlar: list[dict], sema: dict, ad: str = "teyit_cikarim",
+             yerel_sema: dict | None = None) -> ChatResponse:
+        govde = self._body(mesajlar, sema, ad, yerel_sema)
         anahtar = hashlib.sha256(json.dumps(govde, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:32]
         dosya = self.ayar.onbellek / f"{anahtar}.json" if self.ayar.onbellek else None
         if dosya and dosya.exists():

@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"ihale\",\"alanlar\":[\"tutar\"],\"sirket_adi\":\"Hirvan Kimya\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1243, "cikti": 66, "onbellekli": 1024, "sure_ms": 883, "ham_kullanim": {"prompt_tokens": 1243, "completion_tokens": 66}, "bitis": "stop"}

@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"acik\",\"olay_turu\":\"kar_payi\",\"alanlar\":[\"brut_pay_tl\",\"net_pay_tl\",\"hak_kullanim_tarihi\"],\"sirket_adi\":\"Narfin Madencilik\",\"donem_var\":true,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1246, "cikti": 80, "onbellekli": 1024, "sure_ms": 842, "ham_kullanim": {"prompt_tokens": 1246, "completion_tokens": 80}, "bitis": "stop"}

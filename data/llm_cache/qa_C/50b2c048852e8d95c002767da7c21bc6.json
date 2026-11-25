@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"sermaye\",\"alanlar\":[\"ulasilacak_sermaye\"],\"sirket_adi\":null,\"donem_var\":true,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1239, "cikti": 67, "onbellekli": 1024, "sure_ms": 854, "ham_kullanim": {"prompt_tokens": 1239, "completion_tokens": 67}, "bitis": "stop"}

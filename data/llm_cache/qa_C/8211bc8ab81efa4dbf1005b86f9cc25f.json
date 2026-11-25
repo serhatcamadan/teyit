@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"kar_payi\",\"alanlar\":[\"brut_pay_tl\"],\"sirket_adi\":\"Kervanta İnşaat\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1241, "cikti": 71, "onbellekli": 1024, "sure_ms": 929, "ham_kullanim": {"prompt_tokens": 1241, "completion_tokens": 71}, "bitis": "stop"}

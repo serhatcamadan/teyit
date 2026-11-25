@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"acik\",\"olay_turu\":\"sozlesme\",\"alanlar\":[\"tutar\"],\"sirket_adi\":\"Lorisa Yazılım\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1238, "cikti": 63, "onbellekli": 1024, "sure_ms": 815, "ham_kullanim": {"prompt_tokens": 1238, "completion_tokens": 63}, "bitis": "stop"}

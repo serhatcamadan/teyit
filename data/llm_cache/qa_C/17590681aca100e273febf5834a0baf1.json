@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"sozlesme\",\"alanlar\":[\"karsi_taraf\",\"tutar\",\"sure_ay\"],\"sirket_adi\":\"Selvana Cam\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1241, "cikti": 74, "onbellekli": 1024, "sure_ms": 1470, "ham_kullanim": {"prompt_tokens": 1241, "completion_tokens": 74}, "bitis": "stop"}

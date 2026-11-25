@@ -1,4 +1,4 @@
-# TEYIT · Makefile                                                          v2.2 · 2026-11-24
+# TEYIT · Makefile                                                          v2.3 · 2026-11-24
 # All targets call .venv/bin/ directly (no activation needed).
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
@@ -8,7 +8,8 @@ SUBSET ?= all
 
 .PHONY: install test lint spike spike-clean kap-diag synthetic synthetic-hard golden show blind-seal blind-verify \
         eval-extraction measure-A measure-B measure-C-dry measure-C ablation diag-B diag-C \
-        install-embed db-up db-down db-psql ingest eval-structured eval-retrieval test-db
+        install-embed db-up db-down db-psql ingest eval-structured eval-retrieval test-db \
+        ask dev-answers dev-answers-replay
 
 install:         ## venv + dev dependencies
 	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api,db]"
@@ -91,3 +92,13 @@ eval-retrieval:  ## BM25 vs vector vs RRF on open/unanswerable golden questions 
 test-db:         ## DB integration tests on a SEPARATE database (they TRUNCATE tables)
 	docker compose -f deploy/db/compose.yaml exec -T db psql -U teyit -d teyit -qc "CREATE DATABASE teyit_test" 2>/dev/null || true
 	TEYIT_TEST_DB_URL=postgresql://teyit:teyit@localhost:5433/teyit_test $(VENV)/python -m pytest -q tests/test_db.py
+
+# ---- Step 8: router + narrow tools + RAG + gates -------------------------------------------------------------------
+CLIENT ?= C
+ask:             ## make ask Q="Ormisa Lojistik'in geri alım azami tutarı nedir?"   (CLIENT=C|B|none)
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m teyit.qa "$(Q)" --client $(CLIENT) --embedder $(EMBEDDER) \
+	  $(if $(OFFLINE),--offline,) $(if $(EXPLAIN),--explain,)
+dev-answers:     ## full pipeline on the 40 golden questions + advice probe; C costs ≈ $0.10 (cache: data/llm_cache/qa_C)
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.answers --client $(CLIENT) --embedder $(EMBEDDER) --show
+dev-answers-replay: ## same run from the committed cache only (no network): must reproduce dev-answers exactly
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.answers --client $(CLIENT) --embedder $(EMBEDDER) --offline

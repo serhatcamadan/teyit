@@ -1,4 +1,6 @@
-"""TEYİT · gate.py — SAYI KAPISI                                        v1.1 · 2026-11-24
+"""TEYİT · gate.py — SAYI KAPISI                                        v1.2 · 2026-11-24
+v1.2: unit hint "Nominal Tutarı (TL)" (KAP buyback table header) → nominal_TL. Found in Step 8 R5: the code-rendered
+      "287.000 nominal TL" was rejected against that header (only "(TL)" was read as a hint).
 v1.1: ATIF KAPSAMI. alintilar {kaynak_id: metin} verilirse, [kaynak:ID] taşıyan cümlenin sayıları YALNIZCA o
       kaynakta aranır. Neden: mutasyon testinde "4 milyar TL" başka bir bildirimde (sermaye) geçtiği için geri alım
       cevabında kapıdan geçti — sayı kanıtta VAR ama YANLIŞ kanıtta. Bilinmeyen ID'ye atıf → kaynakta_yok.
@@ -67,7 +69,7 @@ class GateResult:
 
 _MUAF = re.compile(r"\[(?:kaynak|chunk|bildirim)\s*[:#]\s*[\w.-]+\]|(?m:^\s*\d{1,2}[.)]\s)")
 _IPUCU = [
-    (re.compile(r"nominal\s+(tl|deger)|tl\s+nominal"), Unit.NOMINAL_TL),
+    (re.compile(r"nominal\s+(tl|deger)|tl\s+nominal|nominal\s+tutar\w*\s*\(\s*tl\s*\)"), Unit.NOMINAL_TL),  # v1.2
     (re.compile(r"(?<![a-z])(tl|try|turk lirasi)(?![a-z])|₺"), Unit.TL),
     (re.compile(r"%|yuzde|oran"), Unit.PERCENT),
     (re.compile(r"(?<![a-z])adet(?![a-z])"), Unit.COUNT),

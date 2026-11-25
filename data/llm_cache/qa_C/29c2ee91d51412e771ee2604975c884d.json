@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"kapsam_disi\",\"olay_turu\":\"bilinmiyor\",\"alanlar\":[],\"sirket_adi\":\"Lorisa Yazılım\",\"donem_var\":true,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1237, "cikti": 64, "onbellekli": 1024, "sure_ms": 869, "ham_kullanim": {"prompt_tokens": 1237, "completion_tokens": 64}, "bitis": "stop"}

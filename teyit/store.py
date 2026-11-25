@@ -153,3 +153,31 @@ def rrf(*rankings: list[tuple[str, float]], k: int = RRF_K) -> list[tuple[str, f
 
 def search_hybrid(conn, query: str, vector: list[float], k: int = 10, pool: int = 30) -> list[tuple[str, float]]:
     return rrf(search_bm25(conn, query, pool), search_vector(conn, vector, pool))[:k]
+
+
+# ---- Step 8: metadata and source text for the answer layer ------------------------------------------------------
+def companies(conn) -> list[tuple[str, str]]:
+    return [(r[0], r[1]) for r in conn.execute(
+        "SELECT DISTINCT company_code, company_name FROM disclosures ORDER BY 1").fetchall()]
+
+
+def disclosure_meta(conn, ids: Iterable[int]) -> dict[int, dict]:
+    """Trusted metadata (from our own tables, never from disclosure text) for evidence headers and renderers."""
+    rows = conn.execute("""
+        SELECT d.id, d.company_code, d.company_name, d.subject, d.published_at, d.version_type, d.invalidates,
+               (SELECT x.id FROM disclosures x WHERE x.invalidates = d.id LIMIT 1) AS invalidated_by,
+               d.chain_root, d.tainted, d.event_type,
+               (SELECT max(y.id) FROM disclosures y WHERE y.chain_root = d.chain_root AND y.id > d.id) AS newer
+        FROM disclosures d WHERE d.id = ANY(%s)""", (list(ids),)).fetchall()
+    k = ("id", "company_code", "company_name", "subject", "published_at", "version_type", "invalidates",
+         "invalidated_by", "chain_root", "tainted", "event_type", "newer")
+    return {r[0]: dict(zip(k, r, strict=True)) for r in rows}
+
+
+def disclosure_texts(conn, ids: Iterable[int]) -> dict[int, str]:
+    """Source text of each disclosure = its chunks without the context line (which is our metadata, not source)."""
+    out: dict[int, list[str]] = {}
+    for did, content in conn.execute("""SELECT disclosure_id, content FROM chunks WHERE disclosure_id = ANY(%s)
+                                        ORDER BY disclosure_id, kind, ord""", (list(ids),)).fetchall():
+        out.setdefault(did, []).append(content.split("\n", 1)[1] if "\n" in content else "")
+    return {k: "\n".join(v) for k, v in out.items()}

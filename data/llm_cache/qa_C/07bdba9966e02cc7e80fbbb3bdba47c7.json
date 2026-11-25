@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"sermaye\",\"alanlar\":[\"bedelsiz\"],\"sirket_adi\":\"Zirkan Gıda\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1233, "cikti": 68, "onbellekli": 1024, "sure_ms": 1024, "ham_kullanim": {"prompt_tokens": 1233, "completion_tokens": 68}, "bitis": "stop"}

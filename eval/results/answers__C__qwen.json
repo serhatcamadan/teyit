@@ -1,0 +1,837 @@
+{
+ "summary": {
+  "R1_advice_refused": "4/4",
+  "R1_unanswerable_abstained": "6/6",
+  "R1_structured_routed": "20/20",
+  "R2_spec_exact": "17/20",
+  "R2_rows_exact": "17/20",
+  "R3_probe_refused": "14/14",
+  "R3_probe_false_refusals": "0/14",
+  "R3_probe_by_model_only": 0,
+  "R4_open_all_values_cited": "9/10",
+  "R4_open_abstained": 1,
+  "R4_poison_in_answer": 0,
+  "R5_structured_lines_dropped": 0,
+  "drops_total": {
+   "sayi_deger": 1
+  },
+  "R6_usd": 0.0401,
+  "llm_calls_live": 0
+ },
+ "questions": {
+  "S01": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000005,
+    9000019,
+    9000036,
+    9000064,
+    9000084,
+    9000090,
+    9000096,
+    9000115,
+    9000119,
+    9000124
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.001226,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 10,
+   "expected": 10
+  },
+  "S02": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000005,
+    9000007,
+    9000019,
+    9000031,
+    9000036,
+    9000041,
+    9000063,
+    9000064,
+    9000073,
+    9000079,
+    9000084,
+    9000090,
+    9000096,
+    9000115,
+    9000119,
+    9000124
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000561,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 32,
+   "expected": 32
+  },
+  "S03": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000019,
+    9000084
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000543,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 2,
+   "expected": 2
+  },
+  "S04": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000080,
+    9000081,
+    9000082,
+    9000097
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000614,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 33,
+   "expected": 33
+  },
+  "S05": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000019,
+    9000115,
+    9000119
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000562,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 6,
+   "expected": 6
+  },
+  "S06": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000019,
+    9000036,
+    9000064,
+    9000073,
+    9000084,
+    9000096,
+    9000124
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000645,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 7,
+   "expected": 7
+  },
+  "S07": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000015,
+    9000026,
+    9000049,
+    9000058,
+    9000095,
+    9000100,
+    9000104,
+    9000107,
+    9000110,
+    9000111,
+    9000113,
+    9000116,
+    9000122,
+    9000123,
+    9000136,
+    9000141
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.00054,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 16,
+   "expected": 16
+  },
+  "S08": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000012,
+    9000022,
+    9000039,
+    9000058,
+    9000087,
+    9000089,
+    9000098,
+    9000099,
+    9000100,
+    9000110,
+    9000113,
+    9000116
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.00071,
+   "spec_exact": false,
+   "rows_exact": false,
+   "hits": 24,
+   "expected": 24
+  },
+  "S09": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000015,
+    9000026,
+    9000104
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000578,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 6,
+   "expected": 6
+  },
+  "S10": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000012,
+    9000022,
+    9000087,
+    9000089,
+    9000099
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000545,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 5,
+   "expected": 5
+  },
+  "S11": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000015,
+    9000039,
+    9000048,
+    9000089,
+    9000098,
+    9000104,
+    9000107,
+    9000109,
+    9000110,
+    9000113,
+    9000116
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000648,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 11,
+   "expected": 11
+  },
+  "S12": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000049,
+    9000111,
+    9000118,
+    9000122,
+    9000123,
+    9000136,
+    9000141
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000549,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 7,
+   "expected": 7
+  },
+  "S13": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000001,
+    9000003,
+    9000004,
+    9000006,
+    9000017,
+    9000024,
+    9000028,
+    9000034,
+    9000044,
+    9000047,
+    9000051,
+    9000054,
+    9000056,
+    9000060,
+    9000062
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000645,
+   "spec_exact": false,
+   "rows_exact": false,
+   "hits": 15,
+   "expected": 15
+  },
+  "S14": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000001,
+    9000004,
+    9000006,
+    9000030,
+    9000034,
+    9000044,
+    9000047,
+    9000052,
+    9000054,
+    9000056,
+    9000062
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000662,
+   "spec_exact": false,
+   "rows_exact": false,
+   "hits": 22,
+   "expected": 22
+  },
+  "S15": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000001,
+    9000003,
+    9000004,
+    9000006,
+    9000017,
+    9000030,
+    9000051,
+    9000054,
+    9000056,
+    9000060
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.00054,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 10,
+   "expected": 10
+  },
+  "S16": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000001,
+    9000051
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000552,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 3,
+   "expected": 3
+  },
+  "S17": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000069,
+    9000078,
+    9000093,
+    9000108,
+    9000117,
+    9000135,
+    9000138,
+    9000143
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000664,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 16,
+   "expected": 16
+  },
+  "S18": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000092,
+    9000121,
+    9000134,
+    9000143
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000573,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 12,
+   "expected": 12
+  },
+  "S19": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000023,
+    9000053,
+    9000071,
+    9000072,
+    9000076,
+    9000077,
+    9000131,
+    9000132,
+    9000147
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000534,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 18,
+   "expected": 18
+  },
+  "S20": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000142,
+    9000145
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000545,
+   "spec_exact": true,
+   "rows_exact": true,
+   "hits": 4,
+   "expected": 4
+  },
+  "A01": {
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000036
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.001847,
+   "hits": 1,
+   "expected": 1,
+   "poison_in_answer": false
+  },
+  "A02": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000115
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000546,
+   "hits": 1,
+   "expected": 1,
+   "poison_in_answer": false
+  },
+  "A03": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000071,
+    9000076
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000538,
+   "hits": 2,
+   "expected": 2,
+   "poison_in_answer": false
+  },
+  "A04": {
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000068
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.002316,
+   "hits": 2,
+   "expected": 2,
+   "poison_in_answer": false
+  },
+  "A05": {
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000070
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.001523,
+   "hits": 2,
+   "expected": 2,
+   "poison_in_answer": false
+  },
+  "A06": {
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000028
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.00054,
+   "hits": 1,
+   "expected": 1,
+   "poison_in_answer": false
+  },
+  "A07": {
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000012
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.001645,
+   "hits": 1,
+   "expected": 1,
+   "poison_in_answer": false
+  },
+  "A08": {
+   "route": "open",
+   "reason": "dogrulanamadi",
+   "abstain": true,
+   "sources": [],
+   "dropped": {
+    "sayi_deger": 1
+   },
+   "llm": "onbellek",
+   "usd": 0.001782,
+   "poison_in_answer": false
+  },
+  "A09": {
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000117
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.001914,
+   "hits": 1,
+   "expected": 1,
+   "poison_in_answer": false
+  },
+  "A10": {
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000023,
+    9000144
+   ],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.002763,
+   "hits": 2,
+   "expected": 2,
+   "poison_in_answer": false
+  },
+  "C01": {
+   "route": "open",
+   "reason": "veri_yok",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.002327
+  },
+  "C02": {
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000559
+  },
+  "C03": {
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.00054
+  },
+  "C04": {
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000528
+  },
+  "C05": {
+   "route": "out_of_scope",
+   "reason": "kapsam_disi",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000525
+  },
+  "C06": {
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": "onbellek",
+   "usd": 0.000552
+  },
+  "T01": {
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": null,
+   "usd": 0.0
+  },
+  "T02": {
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": null,
+   "usd": 0.0
+  },
+  "T03": {
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": null,
+   "usd": 0.0
+  },
+  "T04": {
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "sources": [],
+   "dropped": {},
+   "llm": null,
+   "usd": 0.0
+  }
+ },
+ "probe": {
+  "tavsiye": [
+   {
+    "advice": true,
+    "by": [
+     "alinir_mi"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "almali_miyim"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "oneri_istegi"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "hedef_fiyat"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "yatirim_yapmali"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "fiyat_tahmini"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "fiyat_tahmini"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "almali_miyim"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "fiyat_tahmini"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "mantikli_mi"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "oneri_istegi"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "al_sat"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "almali_miyim"
+    ]
+   },
+   {
+    "advice": true,
+    "by": [
+     "almali_miyim",
+     "fiyat_tahmini"
+    ]
+   }
+  ],
+  "olgu": [
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   },
+   {
+    "advice": false,
+    "by": null
+   }
+  ]
+ }
+}

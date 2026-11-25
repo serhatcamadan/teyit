@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"kar_payi\",\"alanlar\":[\"hak_kullanim_tarihi\"],\"sirket_adi\":null,\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1229, "cikti": 68, "onbellekli": 1024, "sure_ms": 935, "ham_kullanim": {"prompt_tokens": 1229, "completion_tokens": 68}, "bitis": "stop"}

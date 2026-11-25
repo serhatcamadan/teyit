@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"acik\",\"olay_turu\":\"yeni_is\",\"alanlar\":[\"karsi_taraf\",\"tutar\"],\"sirket_adi\":\"Delvora Kimya\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1236, "cikti": 68, "onbellekli": 1024, "sure_ms": 943, "ham_kullanim": {"prompt_tokens": 1236, "completion_tokens": 68}, "bitis": "stop"}

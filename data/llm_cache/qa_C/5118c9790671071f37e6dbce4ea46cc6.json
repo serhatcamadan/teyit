@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"sermaye\",\"alanlar\":[\"bedelli\",\"bedelsiz\"],\"sirket_adi\":\"Tunavar Tekstil\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1238, "cikti": 70, "onbellekli": 1024, "sure_ms": 1238, "ham_kullanim": {"prompt_tokens": 1238, "completion_tokens": 70}, "bitis": "stop"}

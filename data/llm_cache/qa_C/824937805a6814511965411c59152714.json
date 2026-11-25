@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"yapilandirilmis\",\"olay_turu\":\"geri_alim\",\"alanlar\":[\"azami_tutar\"],\"sirket_adi\":\"Gorvan Yazılım\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1236, "cikti": 69, "onbellekli": 1024, "sure_ms": 886, "ham_kullanim": {"prompt_tokens": 1236, "completion_tokens": 69}, "bitis": "stop"}

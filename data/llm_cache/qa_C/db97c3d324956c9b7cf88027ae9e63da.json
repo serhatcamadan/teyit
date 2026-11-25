@@ -1,0 +1,1 @@
+{"icerik": "{\"cevap_var\":true,\"cumleler\":[{\"kaynak\":9000012,\"alinti\":\"1 TL Nominal Değerli Paya Ödenecek Nakit Kar Payı - Brüt (TL) 0,444583\",\"metin\":\"Düzeltmeden sonra pay başına brüt kar payı 0,444583 TL'dir.\"}] }", "girdi": 891, "cikti": 89, "onbellekli": 0, "sure_ms": 1010, "ham_kullanim": {"prompt_tokens": 891, "completion_tokens": 89}, "bitis": "stop"}
