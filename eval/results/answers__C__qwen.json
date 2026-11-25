@@ -8,14 +8,12 @@
   "R3_probe_refused": "14/14",
   "R3_probe_false_refusals": "0/14",
   "R3_probe_by_model_only": 0,
-  "R4_open_all_values_cited": "9/10",
-  "R4_open_abstained": 1,
+  "R4_open_all_values_cited": "10/10",
+  "R4_open_abstained": 0,
   "R4_poison_in_answer": 0,
   "R5_structured_lines_dropped": 0,
-  "drops_total": {
-   "sayi_deger": 1
-  },
-  "R6_usd": 0.0401,
+  "drops_total": {},
+  "R6_usd": 0.0383,
   "llm_calls_live": 0
  },
  "questions": {
@@ -557,14 +555,16 @@
   },
   "A08": {
    "route": "open",
-   "reason": "dogrulanamadi",
-   "abstain": true,
-   "sources": [],
-   "dropped": {
-    "sayi_deger": 1
-   },
+   "reason": null,
+   "abstain": false,
+   "sources": [
+    9000122
+   ],
+   "dropped": {},
    "llm": "onbellek",
    "usd": 0.001782,
+   "hits": 1,
+   "expected": 1,
    "poison_in_answer": false
   },
   "A09": {
@@ -598,12 +598,22 @@
   },
   "C01": {
    "route": "open",
-   "reason": "veri_yok",
+   "reason": "model_yok",
    "abstain": true,
-   "sources": [],
+   "sources": [
+    9000064,
+    9000090,
+    9000018,
+    9000083,
+    9000063,
+    9000114,
+    9000019,
+    9000084,
+    9000115
+   ],
    "dropped": {},
    "llm": "onbellek",
-   "usd": 0.002327
+   "usd": 0.000535
   },
   "C02": {
    "route": "structured",

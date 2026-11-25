@@ -1,4 +1,6 @@
-"""TEYİT · gate.py — SAYI KAPISI                                        v1.2 · 2026-11-24
+"""TEYİT · gate.py — SAYI KAPISI                                        v1.3 · 2026-11-25
+v1.3: a bare year (1900–2100, no unit) is EQUAL when a source DATE has that year ("Kasım 2026'daki" ↔ "2 Kasım 2026
+      tarihli"). Found in Step 8 A08 via --explain: the only sentence was dropped for echoing the year. Post-hoc (dev set).
 v1.2: unit hint "Nominal Tutarı (TL)" (KAP buyback table header) → nominal_TL. Found in Step 8 R5: the code-rendered
       "287.000 nominal TL" was rejected against that header (only "(TL)" was read as a hint).
 v1.1: ATIF KAPSAMI. alintilar {kaynak_id: metin} verilirse, [kaynak:ID] taşıyan cümlenin sayıları YALNIZCA o
@@ -112,6 +114,11 @@ def _is_derivable(c: Number, kaynak: list[Number]) -> bool:
     return False
 
 
+def _is_bare_year(c: Number) -> bool:
+    return (c.birim in (Unit.NONE, Unit.YEAR) and len(c.adaylar) == 1 and c.kuantum == 1
+            and 1900 <= c.deger <= 2100)
+
+
 def number_verdict(c: Number, alintilar: list[list[Number]], ipuclari: list[set[Unit]]) -> tuple[Verdict, int | None]:
     birim_hatasi: int | None = None
     for i, kaynak in enumerate(alintilar):
@@ -124,6 +131,10 @@ def number_verdict(c: Number, alintilar: list[list[Number]], ipuclari: list[set[
         return Verdict.UNIT_MISMATCH, birim_hatasi
     if c.birim is Unit.DATE:
         return Verdict.NOT_IN_SOURCE, None
+    if _is_bare_year(c):                                    # v1.3: "Kasım 2026" ↔ source date "2 Kasım 2026"
+        for i, kaynak in enumerate(alintilar):
+            if any(s.birim is Unit.DATE and s.deger // 10000 == c.deger for s in kaynak):
+                return Verdict.EQUAL, i
     for i, kaynak in enumerate(alintilar):
         for s in kaynak:
             if s.birim is not Unit.DATE and _units_compatible(c, s, ipuclari[i]) and \

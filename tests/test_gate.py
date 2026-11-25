@@ -171,3 +171,11 @@ def test_mutation_cited_seeds(tohum):
     for t in DEGER_TURLERI:
         if t in oran:
             assert oran[t][0] == oran[t][1], (tohum, t, oran[t])
+
+
+def test_bare_year_matches_year_of_a_source_date_v13():
+    """Step 8 A08: 'Kasım 2026'daki' must pass against '2 Kasım 2026 tarihli'; a year absent from every date must not."""
+    src = ["2 Kasım 2026 tarihli Olağan Genel Kurul'da brüt 0,525 TL nakit kar payı dağıtılmasına karar verilmiştir."]
+    assert number_gate("Kasım 2026'daki genel kurulda brüt 0,525 TL dağıtılmasına karar verildi", src).passed
+    assert not number_gate("Kasım 2025'teki genel kurulda brüt 0,525 TL dağıtılmasına karar verildi", src).passed
+    assert not number_gate("Toplam 2026 TL ödenecek", ["Tutar 5 TL"]).passed
