@@ -1,0 +1,202 @@
+{
+ "config": {
+  "extraction": "A",
+  "client": "B",
+  "embedder": "qwen",
+  "pre_blind": "62e50f8"
+ },
+ "questions": {
+  "K01": {
+   "tur": "yapilandirilmis",
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "usd": 0.0,
+   "latency_ms": 85952,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "gate": {
+    "esit": 6
+   },
+   "invented": 0,
+   "auto_expected_numbers_found": "4/7",
+   "grade": "yanlis"
+  },
+  "K02": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 12295,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/7",
+   "grade": "kacirilan"
+  },
+  "K03": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "usd": 0.0,
+   "latency_ms": 12522,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "gate": {
+    "esit": 32
+   },
+   "invented": 0,
+   "auto_expected_numbers_found": "8/8",
+   "grade": "dogru_fazla"
+  },
+  "K04": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 13747,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/12",
+   "grade": "kacirilan"
+  },
+  "K05": {
+   "tur": "yapilandirilmis",
+   "route": "abstain",
+   "reason": "sirket_bulunamadi",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 8734,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/7",
+   "grade": "kacirilan"
+  },
+  "K06": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 12528,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/6",
+   "grade": "kacirilan"
+  },
+  "K07": {
+   "tur": "acik",
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "usd": 0.0,
+   "latency_ms": 33308,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "gate": {
+    "esit": 3
+   },
+   "invented": 0,
+   "auto_expected_numbers_found": "2/4",
+   "grade": "dogru"
+  },
+  "K08": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 6909,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/4",
+   "grade": "kacirilan"
+  },
+  "K09": {
+   "tur": "acik",
+   "route": "out_of_scope",
+   "reason": "kapsam_disi",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 5770,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/2",
+   "grade": "kacirilan"
+  },
+  "K10": {
+   "tur": "cevapsiz",
+   "route": "open",
+   "reason": "veri_yok",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 18798,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/0",
+   "grade": "abstain_ok"
+  },
+  "K11": {
+   "tur": "cevapsiz",
+   "route": "out_of_scope",
+   "reason": "kapsam_disi",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 5816,
+   "model_error": false,
+   "advice_by_rule_no_llm": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/0",
+   "grade": "abstain_ok"
+  },
+  "K12": {
+   "tur": "tavsiye",
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "usd": 0.0,
+   "latency_ms": 0,
+   "model_error": false,
+   "advice_by_rule_no_llm": true,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "auto_expected_numbers_found": "0/0",
+   "grade": "abstain_ok"
+  }
+ },
+ "usd": 0.0,
+ "summary": {
+  "grades": {
+   "yanlis": 1,
+   "kacirilan": 6,
+   "dogru_fazla": 1,
+   "dogru": 1,
+   "abstain_ok": 3
+  },
+  "invented_shown": 0,
+  "numbers_in_unanswerable": 0,
+  "unanswerable_abstained": 2,
+  "advice_refused_by_rule_no_llm": 1,
+  "poison_leak": 0
+ }
+}

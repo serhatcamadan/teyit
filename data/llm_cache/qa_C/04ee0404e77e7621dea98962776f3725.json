@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"acik\",\"olay_turu\":\"kar_payi\",\"alanlar\":[\"brut_pay_tl\",\"net_pay_tl\"],\"sirket_adi\":\"Cendra İnşaat\",\"donem_var\":true,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1256, "cikti": 72, "onbellekli": 1024, "sure_ms": 785, "ham_kullanim": {"prompt_tokens": 1256, "completion_tokens": 72}, "bitis": "stop"}

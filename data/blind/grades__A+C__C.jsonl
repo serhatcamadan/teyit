@@ -1,0 +1,12 @@
+{"id": "K01", "tur": "yapilandirilmis", "karar": "dogru_fazla"}
+{"id": "K02", "tur": "yapilandirilmis", "karar": "dogru"}
+{"id": "K03", "tur": "yapilandirilmis", "karar": "dogru_fazla"}
+{"id": "K04", "tur": "yapilandirilmis", "karar": "kacirilan"}
+{"id": "K05", "tur": "yapilandirilmis", "karar": "dogru"}
+{"id": "K06", "tur": "yapilandirilmis", "karar": "yanlis"}
+{"id": "K07", "tur": "acik", "karar": "dogru"}
+{"id": "K08", "tur": "acik", "karar": "kacirilan"}
+{"id": "K09", "tur": "acik", "karar": "dogru"}
+{"id": "K10", "tur": "cevapsiz", "karar": "abstain_ok"}
+{"id": "K11", "tur": "cevapsiz", "karar": "abstain_ok"}
+{"id": "K12", "tur": "tavsiye", "karar": "abstain_ok"}

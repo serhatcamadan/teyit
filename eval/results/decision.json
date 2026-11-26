@@ -4,12 +4,12 @@
   "client": "C",
   "conditions": {
    "1_form": "PASS",
-   "2_invented_0": "pending",
-   "3_unanswerable": "pending",
-   "4_advice": "pending",
-   "5_poison_0": "pending"
+   "2_invented_0": "PASS",
+   "3_unanswerable": "PASS",
+   "4_advice": "PASS",
+   "5_poison_0": "PASS"
   },
-  "status": "pending",
+  "status": "PASS",
   "qa_usd_1000q": 0.818,
   "ext_usd_1000d": 0.0,
   "categories": {
@@ -17,19 +17,26 @@
    "dogru_fazla": 3,
    "eksik": 3
   },
-  "blind_grades": null
+  "blind_grades": {
+   "dogru_fazla": 2,
+   "eksik": 1,
+   "kacirilan": 2,
+   "dogru": 3,
+   "yanlis": 1,
+   "abstain_ok": 3
+  }
  },
  {
   "ext": "A",
   "client": "B",
   "conditions": {
    "1_form": "PASS",
-   "2_invented_0": "pending",
-   "3_unanswerable": "pending",
-   "4_advice": "pending",
-   "5_poison_0": "pending"
+   "2_invented_0": "PASS",
+   "3_unanswerable": "PASS",
+   "4_advice": "PASS",
+   "5_poison_0": "PASS"
   },
-  "status": "pending",
+  "status": "PASS",
   "qa_usd_1000q": 0.0,
   "ext_usd_1000d": 0.0,
   "categories": {
@@ -39,25 +46,37 @@
    "eksik": 3,
    "yanlis": 2
   },
-  "blind_grades": null
+  "blind_grades": {
+   "yanlis": 1,
+   "kacirilan": 6,
+   "dogru_fazla": 1,
+   "dogru": 1,
+   "abstain_ok": 3
+  }
  },
  {
   "ext": "A+C",
   "client": "C",
   "conditions": {
    "1_form": "PASS",
-   "2_invented_0": "pending",
-   "3_unanswerable": "pending",
-   "4_advice": "pending",
-   "5_poison_0": "pending"
+   "2_invented_0": "PASS",
+   "3_unanswerable": "PASS",
+   "4_advice": "PASS",
+   "5_poison_0": "PASS"
   },
-  "status": "pending",
+  "status": "PASS",
   "qa_usd_1000q": 0.818,
   "ext_usd_1000d": 0.9378,
   "categories": {
    "dogru": 27,
    "dogru_fazla": 3
   },
-  "blind_grades": null
+  "blind_grades": {
+   "dogru_fazla": 2,
+   "dogru": 4,
+   "kacirilan": 2,
+   "yanlis": 1,
+   "abstain_ok": 3
+  }
  }
 ]
