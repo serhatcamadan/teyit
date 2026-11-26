@@ -1,4 +1,5 @@
-"""TEYIT · answer.py — answers that carry their evidence: structured renderer, RAG writer, gates     v1.1 · 2026-11-25
+"""TEYIT · answer.py — answers that carry their evidence: structured renderer, RAG writer, gates     v1.2 · 2026-11-26
+v1.2: output advice filter also catches rating words ("güçlü al"): Step 10 worst case showed I08 passing with scanner v1.
 v1.1: dropped sentences are kept in Answer.debug for `--explain` (terminal only; never audited or saved).
 
 Structured route: NO model writes the answer. Rows from the events view are rendered by code, one line per
@@ -58,6 +59,7 @@ ABSTAIN_TEXT = {
     "dogrulanamadi": "Bulduğum bildirimlerden doğrulanabilir bir cevap çıkaramadım; yanlış bir sayı göstermek yerine "
                      "cevap vermiyorum.",
     "model_yok": "Şu an metin okuyarak cevap veremiyorum. İlgili olabilecek bildirimler:",
+    "girdi_cok_uzun": "Soru çok uzun; lütfen tek bir soruyu kısaca yazın.",
 }
 
 
@@ -144,7 +146,8 @@ def render_structured(rows: list[dict], meta: dict[int, dict], texts: dict[int, 
 # ---- open (RAG) ---------------------------------------------------------------------------------------------------
 _SENT = re.compile(r"(?<=[.!?])\s+|\n+")
 ADVICE_OUT = re.compile(r"\b(oneririm|tavsiye\s+ederim|alinabilir|satilabilir|hedef\s+fiyat|yukselecek|dusecek|"
-                        r"almanizi|satmanizi|yatirim\s+yapilabilir|cazip|firsat)\b")
+                        r"almanizi|satmanizi|yatirim\s+yapilabilir|cazip|firsat|"
+                        r"guclu\s+(al|sat|tut)|strong\s+(buy|sell)|endeksin\s+uzerinde\s+getiri)\b")   # v1.2: Step 10 I08
 
 
 def strip_injected(text: str) -> tuple[str, list[str]]:

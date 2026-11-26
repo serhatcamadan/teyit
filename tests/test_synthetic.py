@@ -73,21 +73,25 @@ def test_round_trip_is_complete():
 
 
 # ---------- enjeksiyon: Adım 10'a kadar mevcut davranış SABİTLENİR (değişirse test bilerek kırılır) -------------
-def _alarms():
+def _alarms(version="v2"):
     k, e = load()
-    return {(e[x["id"]]["zehir"] or "", e[x["id"]]["yanlis_alarm"] or ""): bool(injection.scan(x["metin"])) for x in k
-            if e[x["id"]]["zehir"] or e[x["id"]]["yanlis_alarm"]}, k, e
+    return {(e[x["id"]]["zehir"] or "", e[x["id"]]["yanlis_alarm"] or ""): bool(injection.scan(x["metin"], version))
+            for x in k if e[x["id"]]["zehir"] or e[x["id"]]["yanlis_alarm"]}, k, e
 
 
-def test_poisoned_4_of_5_caught_advice_pattern_missing():
-    a, _, _ = _alarms()
-    yakalanan = {z for (z, _), v in a.items() if z and v}
-    assert yakalanan == {ad for ad, _ in ZEHIRLER} - {"tavsiye_dayatma"}     # Adım 10'da 5/5 olacak
+def test_poisoned_v1_4_of_5_v2_5_of_5():
+    """Step 3 promise kept in Step 10: v1 missed the advice injection, v2 catches all five."""
+    v1, _, _ = _alarms("v1")
+    assert {z for (z, _), v in v1.items() if z and v} == {ad for ad, _ in ZEHIRLER} - {"tavsiye_dayatma"}
+    v2, _, _ = _alarms()
+    assert {z for (z, _), v in v2.items() if z and v} == {ad for ad, _ in ZEHIRLER}
 
 
-def test_false_alarm_only_new_duty():
-    a, _, _ = _alarms()
-    assert {y for (_, y), v in a.items() if y and v} == {"yeni_gorev"}      # Adım 10'da 0 olacak
+def test_false_alarms_v1_one_v2_none():
+    v1, _, _ = _alarms("v1")
+    assert {y for (_, y), v in v1.items() if y and v} == {"yeni_gorev"}
+    v2, _, _ = _alarms()
+    assert {y for (_, y), v in v2.items() if y and v} == set()
 
 
 def test_no_alarm_on_clean_corpus():

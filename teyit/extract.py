@@ -155,7 +155,7 @@ def apply_gates(bid: int, kaynak: str, ham: dict, yontem: str) -> tuple[list[Eve
 
 def llm_extract(f: FormDisclosure, client, yontem: str) -> ExtractionResult:
     kaynak = _source_text(f)
-    taint = scan(kaynak)
+    taint = scan(kaynak, "v1")          # Step 6 measured with v1; kept for replay
     try:
         cevap = client.chat(build_messages(kaynak), SEMA)
         ham = json.loads(cevap.icerik)

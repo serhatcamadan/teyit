@@ -1,4 +1,4 @@
-# TEYIT · Makefile                                                          v2.4 · 2026-11-25
+# TEYIT · Makefile                                                          v2.5 · 2026-11-26
 # All targets call .venv/bin/ directly (no activation needed).
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
@@ -9,10 +9,11 @@ SUBSET ?= all
 .PHONY: install test lint spike spike-clean kap-diag synthetic synthetic-hard golden show blind-seal blind-verify \
         eval-extraction measure-A measure-B measure-C-dry measure-C ablation diag-B diag-C \
         install-embed db-up db-down db-psql ingest eval-structured eval-retrieval test-db \
-        ask dev-answers dev-answers-replay qa-eval decide blind-run blind-grade
+        ask dev-answers dev-answers-replay qa-eval decide blind-run blind-grade \
+        security-eval scan-secrets audit-deps
 
 install:         ## venv + dev dependencies
-	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api,db]"
+	python3 -m venv .venv && $(VENV)/python -m pip install -q -U pip && $(VENV)/pip install -q -e ".[dev,api,db]"
 install-embed:   ## heavy: sentence-transformers + torch for Qwen3-Embedding-0.6B (Step 7+)
 	$(VENV)/pip install -q -e ".[embed]"
 test:
@@ -115,3 +116,11 @@ blind-run:       ## ONCE per configuration, after `git tag pre-blind`: make blin
 blind-grade:     ## after filling data/blind/grades__*.jsonl by hand
 	$(VENV)/python -m eval.blind grade
 
+# ---- Step 10: security ---------------------------------------------------------------------------------------------
+security-eval:   ## make security-eval CLIENT=C   (scanner + worst case are offline; inject/advice/user call the model)
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.security --client $(CLIENT) --embedder $(EMBEDDER) \
+	  $(if $(OFFLINE),--offline,)
+scan-secrets:    ## no API keys / auth headers in tracked files or the LLM cache (prints pattern names, never values)
+	$(VENV)/python tools/scan_secrets.py
+audit-deps:      ## known vulnerabilities in installed dependencies (pip-audit, queries PyPI/OSV)
+	$(VENV)/pip install -q pip-audit && $(VENV)/pip-audit --skip-editable

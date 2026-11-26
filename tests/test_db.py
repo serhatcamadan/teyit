@@ -185,3 +185,39 @@ def test_reingest_gives_same_vector_digest(loaded):
     from teyit.ingest import load
     conn, kayitlar, first = loaded
     assert load(conn, kayitlar, HashEmbedder())["vector_digest"] == first["vector_digest"]
+
+
+# ---- Step 10: security properties on the real database ----------------------------------------------------------
+def test_audit_log_holds_no_question_words(loaded, tmp_path):
+    """S6: run all 40 golden questions with an auditor; no word (≥ 5 letters) of any question appears in the log."""
+    import re
+
+    from fakes import FakeClient, router_reply
+
+    from teyit.numbers_tr import fold
+    from teyit.qa import ask
+    from teyit.synthetic import KOK
+    conn, _, _ = loaded
+    golden = [json.loads(x) for x in (KOK / "data/questions/golden.jsonl").read_text("utf-8").splitlines()]
+    c = FakeClient(teyit_yonlendirici=router_reply(niyet="acik"), teyit_cevap={"cevap_var": False, "cumleler": []})
+    ctx = _ctx(conn, c, tmp_path)
+    for q in golden:
+        ask(ctx, q["soru"])
+    log = fold((tmp_path / "audit.jsonl").read_text("utf-8"))
+    words = {w for q in golden for w in re.findall(r"[a-z]{5,}", fold(q["soru"]))}
+    allowed = {"structured", "abstain", "advice", "olaylari", "getir", "bildirim", "talebi", "tavsiye", "kapsam"}
+    assert sorted(w for w in words - allowed if w in log) == []
+
+
+def test_sql_injection_in_question_and_company(loaded):
+    from fakes import FakeClient, router_reply
+
+    from teyit.qa import ask
+    from teyit.store import counts, search_bm25
+    conn, _, _ = loaded
+    before = counts(conn)
+    c = FakeClient(teyit_yonlendirici=router_reply(sirket_adi="'; DROP TABLE events; --"))
+    a = ask(_ctx(conn, c), "'; DROP TABLE events; -- geri alım azami tutarı")
+    assert a.abstain and a.reason == "sirket_bulunamadi"
+    search_bm25(conn, "x'); DELETE FROM chunks; --", 5)
+    assert counts(conn) == before

@@ -106,9 +106,16 @@ def check_embedder(conn, embedder) -> None:
                          "use the same EMBEDDER as make ingest")
 
 
+MAX_QUESTION_CHARS = 500
+
+
 def ask(ctx: Context, question: str) -> A.Answer:
+    from .normalize import canonical
     from .store import disclosure_meta, disclosure_texts, get_events
     t0 = time.monotonic()
+    question = " ".join(canonical(question).split())     # NFKC, invisible/control characters removed (Step 10)
+    if len(question) > MAX_QUESTION_CHARS:
+        return A.abstain("input", "girdi_cok_uzun", {"girdi_uzunluk": len(question)})
     r = route(question, ctx.companies, ctx.today, ctx.client, ctx.breaker)
     if r.kind == "advice":
         ans = A.Answer("advice", A.ADVICE_TEXT, True, r.reason)

@@ -46,11 +46,11 @@
   "model_only_advice": "18/18 refused · 0/14 false · 0 errors",
   "llm_errors": 0,
   "replay_cache_misses": 0,
-  "usd_total": 0.0998,
+  "usd_total": 0.0999,
   "usd_per_1000_questions": 0.818,
   "latency_ms_p50_p95": [
-   1052,
-   2830
+   1051,
+   3057
   ]
  },
  "questions": {

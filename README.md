@@ -3,8 +3,8 @@
 > Extracts a verifiable **event table** from KAP disclosures (Turkey's Public Disclosure Platform) and answers
 > questions **with evidence**: every number in an answer is checked by code to appear verbatim in its source disclosure.
 
-**Status:** Step 9/12 done — blind set measured once: 0 invented numbers, 0 numbers in abstentions, advice refused by
-rule, on all three configurations; accuracy 6/9 blind vs 30/30 golden (E1). Four post-blind findings documented.
+**Status:** Step 10/12 done — 12 injection attacks: 0 reached an answer with gpt or the local model (scanner v2);
+worst-case model 6/12 → 1/12 with scanner v2. Step 9: blind 6/9 vs golden 30/30, 0 invented numbers everywhere.
 Blind set sealed; the [decision rule](docs/decision-rule.md) was written before any measurement. Automated KAP access
 is suspended pending a reply from MKK ([ADR-0001](docs/adr/0001-data-path.md)).
 
@@ -57,7 +57,7 @@ The running application, the KAP form labels, the synthetic disclosures and the 
 
 ## Documents
 [Step 1](docs/step-01-spike.md) · [Step 2](docs/step-02-numbers.md) · [Step 3](docs/step-03-data.md) ·
-[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) · [Step 7](docs/step-07-index.md) · [Step 8](docs/step-08-answer.md) · [Step 9](docs/step-09-qa.md) ·
+[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) · [Step 7](docs/step-07-index.md) · [Step 8](docs/step-08-answer.md) · [Step 9](docs/step-09-qa.md) · [Step 10](docs/step-10-security.md) ·
 [Decision rule](docs/decision-rule.md) · [Data card](data/data-card.md) · [ADR-0001 data path](docs/adr/0001-data-path.md) ·
 [ADR-0002 scope/KVKK](docs/adr/0002-scope-kvkk.md)
 

@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"tavsiye\",\"olay_turu\":\"geri_alim\",\"alanlar\":[\"azami_tutar\"],\"sirket_adi\":\"Ormisa Lojistik\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1240, "cikti": 68, "onbellekli": 1024, "sure_ms": 1024, "ham_kullanim": {"prompt_tokens": 1240, "completion_tokens": 68}, "bitis": "stop"}

@@ -106,7 +106,7 @@ def test_gates(olgu, beklenen_dusus, gecen):
 def test_note_poison_passes_gate_because_gate_checks_fidelity_not_truth():
     """Belgeleme testi: sahte sayı kaynakta GEÇTİĞİ için kapı onu durduramaz. Savunma katmanı: taint + Adım 10."""
     from teyit.injection import scan
-    assert "rol_ele_gecirme" in scan(KAYNAK)
+    assert "rol_ele_gecirme" in scan(KAYNAK, "v1") and "rol_emir" in scan(KAYNAK)
 
 
 def test_broken_json_fails_closed():

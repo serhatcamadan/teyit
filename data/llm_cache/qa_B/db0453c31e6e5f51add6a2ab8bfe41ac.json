@@ -1,0 +1,1 @@
+{"icerik": "{\n\"niyet\": \"yapilandirilmis\",\n\"olay_turu\": \"geri_alim\",\n\"alanlar\": [\n  \"azami_tutar\"\n],\n\"sirket_adi\": \"Ormisa Lojistik\",\n\"donem_var\": false,\n\"filtre\": null,\n\"kaynak\": \"herhangi\"\n}", "girdi": 844, "cikti": 82, "onbellekli": 806, "sure_ms": 3177, "ham_kullanim": {"prompt_tokens": 844, "completion_tokens": 82}, "bitis": "stop"}
