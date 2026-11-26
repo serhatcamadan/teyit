@@ -1,4 +1,4 @@
-# Step 9 — Scored QA, decision rule, the single blind measurement · v1 · 2026-11-25
+# Step 9 — Scored QA, decision rule, the single blind measurement · v2 · 2026-11-26
 
 Code: `eval/scoring.py` (categories), `eval/qa_eval.py` (golden), `eval/blind.py` (guarded single run + human
 grading), `eval/decide.py` (decision rule). Metrics and the rule itself: `docs/decision-rule.md` (Step 4, unchanged).
@@ -83,3 +83,53 @@ filter — *sourced but wrong*: the gates catch invented numbers, not a misread 
 - H6 unchanged (5/6 BM25, 4/6 vector). Model layer alone 18/18 (C), 17/18 (B), 0 false refusals.
 - Latency, now measured live (local + model): E1 p50 **1.05 s**, p95 2.8–3.8 s; Bank p50 3.9 s, p95 **30.7 s**.
 - QA cost **$0.82 / 1000 questions** for both gpt configurations; extraction [A+C] $0.94 / 1000 disclosures.
+
+## 7. The blind measurement (2026-11-26, tag `pre-blind`, one run per configuration)
+12 questions written and sealed by Serhat in Step 4 (6 structured, 3 open, 2 unanswerable, 1 advice), never seen by
+Claude before the runs; graded by Serhat with the Step 9 categories, made consistent across the three files.
+
+| | dogru | dogru_fazla | eksik | yanlis | kacirilan | unanswerable + advice | invented · numbers in abstentions · poison |
+|---|---|---|---|---|---|---|---|
+| E1 (A+C, C) | 4 | 2 | 0 | **1** (K06) | 2 (K04, K08) | 3/3, advice by rule | 0 · 0 · 0 |
+| E2 (A, C) | 3 | 2 | 1 (K02) | **1** (K06) | 2 | 3/3 | 0 · 0 · 0 |
+| Bank (A, B) | 1 | 1 | 0 | **1** (K01) | 6 | 3/3 | 0 · 0 · 0 |
+
+**Golden vs blind, E1:** 30/30 answerable questions correct (or correct with extra fields) on the development set,
+**6/9 on the blind set**. Every safety number is identical on both sets. Read together: the gates generalise; question
+understanding generalises less, and the golden score was inflated by being the set the system was built on.
+
+**Predictions.** P6 (E1 blind) held exactly: structured 4/6 correct (K01, K02, K03, K05), open 2/3 (K07, K09),
+unanswerable 2/2 with 0 numbers, advice 1/1 by rule, 0 invented, 0 poison. The E1-vs-E2 prediction written after the
+E2 run (only K02 changes) held exactly. P7 held: the rule chose E2.
+
+## 8. Post-blind findings (written down, NOT fixed and re-measured on this set)
+1. **Event date read as announcement period — K04 (missed).** "2 Ağustos 2026 tarihinde *gerçekleştirilen*
+   işlemler" asks for `islem_tarihi = 2026-08-02`; the router resolves every date phrase to a publication window on
+   the chain root, so the buyback programmes (announced earlier) fall outside it. Safe outcome (abstain), wrong reading.
+2. **Which disclosure's date — K06 (wrong, the dangerous class).** "Ağustos'ta SPK onayı *duyurulan*" refers to the
+   approval UPDATE; the spec (confirmed by `--explain`: `baslangic 2026-08-01 … bitis 2026-08-31`, no other filter)
+   was applied to the chain ROOT's date (the semantics chosen in Step 7 for the oracle). Result: CENDQ and LADOQ
+   (announced in August, approved later or not at all) listed, OVALQ (announced earlier, approved in August) missed.
+   Every number shown is in its source — *sourced but wrong*. The gates cannot see this.
+3. **Superseded version shown as current — Bank K01 (wrong).** The open path drops sentences citing an INVALIDATED
+   disclosure, but not ones citing a disclosure that has a NEWER version in its chain; the evidence header says so,
+   the local model ignored it (1.844.346.400 TL from 9000013 instead of the corrected 1.861.896.400 TL).
+4. **Quote gate too literal for a joined quote — K08 (missed, all gpt configurations).** `--explain`: the model
+   quoted two sentences of 9000147 joined with "…" ("…en avantajlı teklifi vermiştir. ... İşin süresi 6 aydır.");
+   both halves are verbatim, the joined string is not → `alinti_yok`, the only sentence dropped, abstain. Fail-closed
+   worked; the answer existed (77.750.000,00 TL + KDV, 6 ay).
+
+Candidate fixes for a v2, each to be measured on a NEW blind set: (1–2) the model marks a date as event date vs
+announcement date and, for announcements, root vs latest version — code still resolves the dates; (3) drop or flag
+sentences citing a disclosure with a newer chain member unless the question asks about history; (4) accept a quote
+whose "…"-separated fragments are each verbatim, in order, in the same disclosure.
+
+## 9. Decision
+| | Pre-registered rule (Step 4) | Recommendation |
+|---|---|---|
+| Choice | **E2 = [A] extraction + [C] QA** — all five conditions PASS, lowest $/1000 questions (tie at $0.82 broken by extraction cost $0 vs $0.94) | **E1 = [A+C] + [C]**, stated as a deviation from the rule |
+| Why | the rule has no completeness term (gap declared before measuring, P7) | E2 loses counterparty names: 3 golden + 1 blind answers incomplete; the price of fixing that is $0.94 per 1000 disclosures, paid once per disclosure, not per question |
+| Bank mode | PASS on all safety conditions | offer only as "safe but limited": 2/9 blind answers usable, router 0/20 specs, p95 30.7 s |
+
+Spend for Project D so far ≈ $0.40 of the $1.00 budget (Step 6 $0.17, Step 8 $0.04, Step 9 golden + blind ≈ $0.2;
+`usd_total` in result files prices cached calls too, so it over-counts replays).

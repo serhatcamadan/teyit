@@ -3,8 +3,8 @@
 > Extracts a verifiable **event table** from KAP disclosures (Turkey's Public Disclosure Platform) and answers
 > questions **with evidence**: every number in an answer is checked by code to appear verbatim in its source disclosure.
 
-**Status:** Step 9/12 — scored QA on the golden set, decision rule, guarded single blind measurement (in progress).
-Step 8: router (rules + narrow LLM), SQL / hybrid-search tools, evidence-first answers with quote + number gates.
+**Status:** Step 9/12 done — blind set measured once: 0 invented numbers, 0 numbers in abstentions, advice refused by
+rule, on all three configurations; accuracy 6/9 blind vs 30/30 golden (E1). Four post-blind findings documented.
 Blind set sealed; the [decision rule](docs/decision-rule.md) was written before any measurement. Automated KAP access
 is suspended pending a reply from MKK ([ADR-0001](docs/adr/0001-data-path.md)).
 
