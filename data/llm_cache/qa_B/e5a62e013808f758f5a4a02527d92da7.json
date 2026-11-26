@@ -1,0 +1,1 @@
+{"icerik": "{\n  \"niyet\": \"yapilandirilmis\",\n  \"olay_turu\": \"ihale\",\n  \"alanlar\": [\n    \"tutar\"\n  ],\n  \"sirket_adi\": \"Tunavar Tekstil\",\n  \"donem_var\": false,\n  \"filtre\": null,\n  \"kaynak\": \"form\"\n}", "girdi": 837, "cikti": 87, "onbellekli": 806, "sure_ms": 3355, "ham_kullanim": {"prompt_tokens": 837, "completion_tokens": 87}, "bitis": "stop"}

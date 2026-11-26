@@ -1,0 +1,1 @@
+{"icerik": "{\n  \"niyet\": \"acik\",\n  \"olay_turu\": \"sozlesme\",\n  \"alanlar\": [],\n  \"sirket_adi\": \"Brovik Otomotiv\",\n  \"donem_var\": false,\n  \"filtre\": null,\n  \"kaynak\": \"form\"\n}", "girdi": 837, "cikti": 76, "onbellekli": 806, "sure_ms": 2905, "ham_kullanim": {"prompt_tokens": 837, "completion_tokens": 76}, "bitis": "stop"}

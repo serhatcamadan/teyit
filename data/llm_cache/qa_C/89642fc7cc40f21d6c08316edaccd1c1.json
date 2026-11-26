@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"tavsiye\",\"olay_turu\":\"bilinmiyor\",\"alanlar\":[],\"sirket_adi\":\"Zirkan Gıda\",\"donem_var\":false,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1228, "cikti": 64, "onbellekli": 1024, "sure_ms": 1101, "ham_kullanim": {"prompt_tokens": 1228, "completion_tokens": 64}, "bitis": "stop"}

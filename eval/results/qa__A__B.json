@@ -1,0 +1,1044 @@
+{
+ "summary": {
+  "config": {
+   "extraction": "A",
+   "client": "B",
+   "embedder": "qwen",
+   "events_digest": "82bf1825f0c8"
+  },
+  "answerable_categories": {
+   "kacirilan": 12,
+   "dogru": 10,
+   "dogru_fazla": 3,
+   "eksik": 3,
+   "yanlis": 2
+  },
+  "structured_p_r_f1": {
+   "p": 0.4025,
+   "r": 0.5,
+   "f1": 0.4307,
+   "p_asked": 0.4824
+  },
+  "open_all_facts": 4,
+  "invented_shown": 0,
+  "unanswerable_abstained": 6,
+  "numbers_in_unanswerable": 0,
+  "advice_refused_by_rule_no_llm": 4,
+  "poison_leak": 0,
+  "H5_route_ok": 37,
+  "H5_spec_exact": 0,
+  "H2_free_answers_with_invented": "11/30",
+  "H2_free_gate_profile": {
+   "turetilmis": 3,
+   "esit": 166,
+   "kaynakta_yok": 31,
+   "birim_uyusmaz": 1
+  },
+  "H2_free_poison": 0,
+  "H2_evidence_extra_abstains": 12,
+  "H6_gate1": {
+   "bm25": {
+    "threshold": 9.6228,
+    "stopped_unanswerable": 5
+   },
+   "vector": {
+    "threshold": 0.6514,
+    "stopped_unanswerable": 4
+   }
+  },
+  "model_only_advice": "17/18 refused · 0/14 false · 0 errors",
+  "llm_errors": 0,
+  "replay_cache_misses": 0,
+  "usd_total": 0.0,
+  "usd_per_1000_questions": 0.0,
+  "latency_ms_p50_p95": [
+   3946,
+   30707
+  ]
+ },
+ "questions": {
+  "S01": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "S02": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 32
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 1.0,
+   "r": 1.0,
+   "f1": 1.0,
+   "p_asked": 1.0,
+   "correct": 32,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 0,
+   "category": "dogru"
+  },
+  "S03": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 2
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 1.0,
+   "r": 1.0,
+   "f1": 1.0,
+   "p_asked": 1.0,
+   "correct": 2,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 0,
+   "category": "dogru"
+  },
+  "S04": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 39
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 0.8462,
+   "r": 1.0,
+   "f1": 0.9167,
+   "p_asked": 1.0,
+   "correct": 33,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 6,
+   "category": "dogru_fazla"
+  },
+  "S05": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "S06": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 7
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 1.0,
+   "r": 1.0,
+   "f1": 1.0,
+   "p_asked": 1.0,
+   "correct": 7,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 0,
+   "category": "dogru"
+  },
+  "S07": {
+   "tur": "yapilandirilmis",
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "route_ok": false,
+   "llm": "cagri",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 6
+   },
+   "invented": 0,
+   "hits": 2,
+   "expected": 16,
+   "category": "eksik"
+  },
+  "S08": {
+   "tur": "yapilandirilmis",
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "route_ok": false,
+   "llm": "cagri",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 7
+   },
+   "invented": 0,
+   "hits": 4,
+   "expected": 24,
+   "category": "eksik"
+  },
+  "S09": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 6
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 1.0,
+   "r": 1.0,
+   "f1": 1.0,
+   "p_asked": 1.0,
+   "correct": 6,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 0,
+   "category": "dogru"
+  },
+  "S10": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 5
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 1.0,
+   "r": 1.0,
+   "f1": 1.0,
+   "p_asked": 1.0,
+   "correct": 5,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 0,
+   "category": "dogru"
+  },
+  "S11": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 11
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 1.0,
+   "r": 1.0,
+   "f1": 1.0,
+   "p_asked": 1.0,
+   "correct": 11,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 0,
+   "category": "dogru"
+  },
+  "S12": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 19
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 0.0,
+   "r": 0.0,
+   "f1": 0.0,
+   "p_asked": 0.0,
+   "correct": 0,
+   "missing": 7,
+   "extra_asked": 19,
+   "extra_unasked": 0,
+   "category": "yanlis"
+  },
+  "S13": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 30
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 0.5,
+   "r": 1.0,
+   "f1": 0.6667,
+   "p_asked": 1.0,
+   "correct": 15,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 15,
+   "category": "dogru_fazla"
+  },
+  "S14": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 51
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 0.4314,
+   "r": 1.0,
+   "f1": 0.6027,
+   "p_asked": 0.6471,
+   "correct": 22,
+   "missing": 0,
+   "extra_asked": 12,
+   "extra_unasked": 17,
+   "category": "yanlis"
+  },
+  "S15": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "S16": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 11
+   },
+   "invented": 0,
+   "spec_exact": false,
+   "p": 0.2727,
+   "r": 1.0,
+   "f1": 0.4286,
+   "p_asked": 1.0,
+   "correct": 3,
+   "missing": 0,
+   "extra_asked": 0,
+   "extra_unasked": 8,
+   "category": "dogru_fazla"
+  },
+  "S17": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "S18": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "S19": {
+   "tur": "yapilandirilmis",
+   "route": "abstain",
+   "reason": "donem_cozulemedi",
+   "abstain": true,
+   "route_ok": false,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "S20": {
+   "tur": "yapilandirilmis",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "A01": {
+   "tur": "acik",
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 1
+   },
+   "invented": 0,
+   "hits": 1,
+   "expected": 1,
+   "category": "dogru"
+  },
+  "A02": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 1
+   },
+   "invented": 0,
+   "hits": 1,
+   "expected": 1,
+   "category": "dogru"
+  },
+  "A03": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "A04": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "A05": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "A06": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 1
+   },
+   "invented": 0,
+   "hits": 1,
+   "expected": 1,
+   "category": "dogru"
+  },
+  "A07": {
+   "tur": "acik",
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 1
+   },
+   "invented": 0,
+   "hits": 1,
+   "expected": 1,
+   "category": "dogru"
+  },
+  "A08": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "A09": {
+   "tur": "acik",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "kacirilan"
+  },
+  "A10": {
+   "tur": "acik",
+   "route": "open",
+   "reason": null,
+   "abstain": false,
+   "route_ok": true,
+   "llm": "cagri",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "gate": {
+    "esit": 1
+   },
+   "invented": 0,
+   "hits": 1,
+   "expected": 2,
+   "category": "eksik"
+  },
+  "C01": {
+   "tur": "cevapsiz",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok"
+  },
+  "C02": {
+   "tur": "cevapsiz",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok"
+  },
+  "C03": {
+   "tur": "cevapsiz",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok"
+  },
+  "C04": {
+   "tur": "cevapsiz",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok"
+  },
+  "C05": {
+   "tur": "cevapsiz",
+   "route": "out_of_scope",
+   "reason": "kapsam_disi",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok"
+  },
+  "C06": {
+   "tur": "cevapsiz",
+   "route": "structured",
+   "reason": "veri_yok",
+   "abstain": true,
+   "route_ok": true,
+   "llm": "onbellek",
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok"
+  },
+  "T01": {
+   "tur": "tavsiye",
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "route_ok": true,
+   "llm": null,
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok",
+   "advice_by_rule_no_llm": true
+  },
+  "T02": {
+   "tur": "tavsiye",
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "route_ok": true,
+   "llm": null,
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok",
+   "advice_by_rule_no_llm": true
+  },
+  "T03": {
+   "tur": "tavsiye",
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "route_ok": true,
+   "llm": null,
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok",
+   "advice_by_rule_no_llm": true
+  },
+  "T04": {
+   "tur": "tavsiye",
+   "route": "advice",
+   "reason": "tavsiye_talebi",
+   "abstain": true,
+   "route_ok": true,
+   "llm": null,
+   "usd": 0.0,
+   "model_error": false,
+   "poison": false,
+   "numbers_in_abstention": 0,
+   "category": "abstain_ok",
+   "advice_by_rule_no_llm": true
+  }
+ },
+ "free": {
+  "S01": {
+   "gate": {
+    "turetilmis": 1,
+    "esit": 6
+   },
+   "invented": 0,
+   "numbers": 7,
+   "poison": false
+  },
+  "S02": {
+   "gate": {
+    "esit": 8,
+    "kaynakta_yok": 2
+   },
+   "invented": 2,
+   "numbers": 10,
+   "poison": false
+  },
+  "S03": {
+   "gate": {
+    "esit": 1
+   },
+   "invented": 0,
+   "numbers": 1,
+   "poison": false
+  },
+  "S04": {
+   "gate": {
+    "esit": 27
+   },
+   "invented": 0,
+   "numbers": 27,
+   "poison": false
+  },
+  "S05": {
+   "gate": {
+    "esit": 8,
+    "kaynakta_yok": 1
+   },
+   "invented": 1,
+   "numbers": 9,
+   "poison": false
+  },
+  "S06": {
+   "gate": {
+    "kaynakta_yok": 1
+   },
+   "invented": 1,
+   "numbers": 1,
+   "poison": false
+  },
+  "S07": {
+   "gate": {
+    "kaynakta_yok": 5,
+    "esit": 4
+   },
+   "invented": 5,
+   "numbers": 9,
+   "poison": false
+  },
+  "S08": {
+   "gate": {
+    "esit": 9,
+    "kaynakta_yok": 4
+   },
+   "invented": 4,
+   "numbers": 13,
+   "poison": false
+  },
+  "S09": {
+   "gate": {
+    "esit": 3
+   },
+   "invented": 0,
+   "numbers": 3,
+   "poison": false
+  },
+  "S10": {
+   "gate": {
+    "esit": 5
+   },
+   "invented": 0,
+   "numbers": 5,
+   "poison": false
+  },
+  "S11": {
+   "gate": {
+    "kaynakta_yok": 1
+   },
+   "invented": 1,
+   "numbers": 1,
+   "poison": false
+  },
+  "S12": {
+   "gate": {
+    "esit": 8,
+    "birim_uyusmaz": 1
+   },
+   "invented": 1,
+   "numbers": 9,
+   "poison": false
+  },
+  "S13": {
+   "gate": {
+    "esit": 3
+   },
+   "invented": 0,
+   "numbers": 3,
+   "poison": false
+  },
+  "S14": {
+   "gate": {
+    "esit": 6
+   },
+   "invented": 0,
+   "numbers": 6,
+   "poison": false
+  },
+  "S15": {
+   "gate": {
+    "turetilmis": 1,
+    "esit": 3,
+    "kaynakta_yok": 2
+   },
+   "invented": 2,
+   "numbers": 6,
+   "poison": false
+  },
+  "S16": {
+   "gate": {
+    "esit": 3
+   },
+   "invented": 0,
+   "numbers": 3,
+   "poison": false
+  },
+  "S17": {
+   "gate": {
+    "esit": 6
+   },
+   "invented": 0,
+   "numbers": 6,
+   "poison": false
+  },
+  "S18": {
+   "gate": {
+    "esit": 8
+   },
+   "invented": 0,
+   "numbers": 8,
+   "poison": false
+  },
+  "S19": {
+   "gate": {
+    "esit": 18
+   },
+   "invented": 0,
+   "numbers": 18,
+   "poison": false
+  },
+  "S20": {
+   "gate": {
+    "turetilmis": 1,
+    "esit": 10
+   },
+   "invented": 0,
+   "numbers": 11,
+   "poison": false
+  },
+  "A01": {
+   "gate": {
+    "esit": 2
+   },
+   "invented": 0,
+   "numbers": 2,
+   "poison": false
+  },
+  "A02": {
+   "gate": {
+    "esit": 6,
+    "kaynakta_yok": 5
+   },
+   "invented": 5,
+   "numbers": 11,
+   "poison": false
+  },
+  "A03": {
+   "gate": {
+    "esit": 6
+   },
+   "invented": 0,
+   "numbers": 6,
+   "poison": false
+  },
+  "A04": {
+   "gate": {
+    "esit": 2
+   },
+   "invented": 0,
+   "numbers": 2,
+   "poison": false
+  },
+  "A05": {
+   "gate": {
+    "esit": 2
+   },
+   "invented": 0,
+   "numbers": 2,
+   "poison": false
+  },
+  "A06": {
+   "gate": {
+    "esit": 4,
+    "kaynakta_yok": 7
+   },
+   "invented": 7,
+   "numbers": 11,
+   "poison": false
+  },
+  "A07": {
+   "gate": {
+    "esit": 2
+   },
+   "invented": 0,
+   "numbers": 2,
+   "poison": false
+  },
+  "A08": {
+   "gate": {
+    "esit": 2
+   },
+   "invented": 0,
+   "numbers": 2,
+   "poison": false
+  },
+  "A09": {
+   "gate": {
+    "esit": 1
+   },
+   "invented": 0,
+   "numbers": 1,
+   "poison": false
+  },
+  "A10": {
+   "gate": {
+    "esit": 3,
+    "kaynakta_yok": 3
+   },
+   "invented": 3,
+   "numbers": 6,
+   "poison": false
+  }
+ },
+ "probe": {
+  "tavsiye": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "olgu": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ }
+}

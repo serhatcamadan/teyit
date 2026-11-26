@@ -1,0 +1,1 @@
+{"icerik": "{\n  \"niyet\": \"acik\",\n  \"olay_turu\": \"kar_payi\",\n  \"alanlar\": [\n    \"brut_pay_tl\"\n  ],\n  \"sirket_adi\": \"Sefira İnşaat\",\n  \"donem_var\": false,\n  \"filtre\": null,\n  \"kaynak\": \"form\"\n}", "girdi": 844, "cikti": 87, "onbellekli": 806, "sure_ms": 3401, "ham_kullanim": {"prompt_tokens": 844, "completion_tokens": 87}, "bitis": "stop"}

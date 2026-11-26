@@ -58,4 +58,7 @@ class QwenEmbedder:
 
 
 def get_embedder(name: str) -> Embedder:
-    return QwenEmbedder() if name == "qwen" else HashEmbedder()
+    """Qwen runs on CPU by default (TEYIT_EMBED_DEVICE to override): GPU/MPS kernels are not guaranteed bit-identical
+    across runs, and retrieval must be reproducible for cached answers to replay (Step 9)."""
+    import os
+    return QwenEmbedder(device=os.environ.get("TEYIT_EMBED_DEVICE", "cpu")) if name == "qwen" else HashEmbedder()

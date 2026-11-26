@@ -84,7 +84,8 @@ def load(conn, kayitlar: list[dict], embedder) -> dict:
     sonra = counts(conn)
     ozet = conn.execute("""SELECT md5(string_agg(disclosure_id || field || row_idx || value || unit, '|'
                                    ORDER BY disclosure_id, field, row_idx)) FROM events""").fetchone()[0]
-    return {"before": once, "after": sonra, "events_digest": ozet}
+    from .store import vector_digest
+    return {"before": once, "after": sonra, "events_digest": ozet, "vector_digest": vector_digest(conn)}
 
 
 def main() -> int:
@@ -106,7 +107,7 @@ def main() -> int:
     if g.reset:
         reset(conn)
     r = load(conn, kayitlar, get_embedder(g.embedder))
-    print(f"{g.corpus}/{g.method}/{g.embedder}: {r['before']} → {r['after']} · olay özeti {r['events_digest'][:12]}")
+    print(f"{g.corpus}/{g.method}/{g.embedder}: {r['before']} → {r['after']} · olay özeti {r['events_digest'][:12]} · vektör özeti {r['vector_digest']}")
     return 0
 
 

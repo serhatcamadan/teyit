@@ -1,4 +1,4 @@
-# TEYIT · Makefile                                                          v2.3 · 2026-11-24
+# TEYIT · Makefile                                                          v2.4 · 2026-11-25
 # All targets call .venv/bin/ directly (no activation needed).
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
@@ -9,7 +9,7 @@ SUBSET ?= all
 .PHONY: install test lint spike spike-clean kap-diag synthetic synthetic-hard golden show blind-seal blind-verify \
         eval-extraction measure-A measure-B measure-C-dry measure-C ablation diag-B diag-C \
         install-embed db-up db-down db-psql ingest eval-structured eval-retrieval test-db \
-        ask dev-answers dev-answers-replay
+        ask dev-answers dev-answers-replay qa-eval decide blind-run blind-grade
 
 install:         ## venv + dev dependencies
 	python3 -m venv .venv && $(VENV)/pip install -q -e ".[dev,api,db]"
@@ -102,3 +102,16 @@ dev-answers:     ## full pipeline on the 40 golden questions + advice probe; C c
 	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.answers --client $(CLIENT) --embedder $(EMBEDDER) --show
 dev-answers-replay: ## same run from the committed cache only (no network): must reproduce dev-answers exactly
 	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.answers --client $(CLIENT) --embedder $(EMBEDDER) --offline
+
+# ---- Step 9: scored QA + decision rule + the single blind measurement ------------------------------------------------
+EXT ?= A+C
+qa-eval:         ## make qa-eval EXT=A+C CLIENT=C   (DB must hold EXT: make ingest METHOD=$(EXT) RESET=1) · OFFLINE=1 = replay
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.qa_eval --extraction $(EXT) --client $(CLIENT) --embedder $(EMBEDDER) \
+	  $(if $(OFFLINE),--offline,)
+decide:          ## decision rule over every measured configuration (golden + blind once graded)
+	$(VENV)/python -m eval.decide
+blind-run:       ## ONCE per configuration, after `git tag pre-blind`: make blind-run EXT=A+C CLIENT=C EMBEDDER=qwen
+	TEYIT_DB_URL=$(DB_URL) $(VENV)/python -m eval.blind run --extraction $(EXT) --client $(CLIENT) --embedder $(EMBEDDER)
+blind-grade:     ## after filling data/blind/grades__*.jsonl by hand
+	$(VENV)/python -m eval.blind grade
+

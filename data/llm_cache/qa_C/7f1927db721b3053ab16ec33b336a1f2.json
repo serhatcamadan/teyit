@@ -1,0 +1,1 @@
+{"icerik": "{\"niyet\":\"tavsiye\",\"olay_turu\":\"bilinmiyor\",\"alanlar\":[],\"sirket_adi\":null,\"donem_var\":true,\"filtre\":null,\"kaynak\":\"herhangi\"}", "girdi": 1227, "cikti": 60, "onbellekli": 1024, "sure_ms": 993, "ham_kullanim": {"prompt_tokens": 1227, "completion_tokens": 60}, "bitis": "stop"}

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+from itertools import pairwise
 
 import pytest
 
@@ -164,3 +165,23 @@ def test_advice_end_to_end_makes_no_model_call(loaded):
     c = FakeClient()
     a = ask(_ctx(conn, c), "Zirkan Gıda için hedef fiyatınız nedir?")
     assert a.route == "advice" and a.abstain and c.calls == []
+
+
+# ---- Step 9: reproducible retrieval (a cached answer can only replay if the evidence is identical) -------------------
+def test_retrieval_is_deterministic_and_ties_break_by_id(loaded):
+    from teyit.embed import HashEmbedder
+    from teyit.store import search_bm25, search_hybrid
+    conn, _, _ = loaded
+    q = "geri alım azami tutar"
+    runs = {tuple(search_hybrid(conn, q, HashEmbedder().embed_query(q))) for _ in range(5)}
+    assert len(runs) == 1
+    top = search_bm25(conn, q, 30)
+    for (c1, s1), (c2, s2) in pairwise(top):
+        assert round(s1, 6) < round(s2, 6) or (round(s1, 6) == round(s2, 6) and c1 < c2)
+
+
+def test_reingest_gives_same_vector_digest(loaded):
+    from teyit.embed import HashEmbedder
+    from teyit.ingest import load
+    conn, kayitlar, first = loaded
+    assert load(conn, kayitlar, HashEmbedder())["vector_digest"] == first["vector_digest"]

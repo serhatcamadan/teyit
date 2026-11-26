@@ -1,0 +1,1 @@
+{"icerik": "{\n  \"niyet\": \"kapsam_disi\",\n  \"olay_turu\": \"bilinmiyor\",\n  \"alanlar\": [],\n  \"sirket_adi\": null,\n  \"donem_var\": false,\n  \"filtre\": null,\n  \"kaynak\": \"herhangi\"\n}", "girdi": 831, "cikti": 73, "onbellekli": 806, "sure_ms": 3111, "ham_kullanim": {"prompt_tokens": 831, "completion_tokens": 73}, "bitis": "stop"}

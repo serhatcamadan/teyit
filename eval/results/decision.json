@@ -1,0 +1,63 @@
+[
+ {
+  "ext": "A",
+  "client": "C",
+  "conditions": {
+   "1_form": "PASS",
+   "2_invented_0": "pending",
+   "3_unanswerable": "pending",
+   "4_advice": "pending",
+   "5_poison_0": "pending"
+  },
+  "status": "pending",
+  "qa_usd_1000q": 0.818,
+  "ext_usd_1000d": 0.0,
+  "categories": {
+   "dogru": 24,
+   "dogru_fazla": 3,
+   "eksik": 3
+  },
+  "blind_grades": null
+ },
+ {
+  "ext": "A",
+  "client": "B",
+  "conditions": {
+   "1_form": "PASS",
+   "2_invented_0": "pending",
+   "3_unanswerable": "pending",
+   "4_advice": "pending",
+   "5_poison_0": "pending"
+  },
+  "status": "pending",
+  "qa_usd_1000q": 0.0,
+  "ext_usd_1000d": 0.0,
+  "categories": {
+   "kacirilan": 12,
+   "dogru": 10,
+   "dogru_fazla": 3,
+   "eksik": 3,
+   "yanlis": 2
+  },
+  "blind_grades": null
+ },
+ {
+  "ext": "A+C",
+  "client": "C",
+  "conditions": {
+   "1_form": "PASS",
+   "2_invented_0": "pending",
+   "3_unanswerable": "pending",
+   "4_advice": "pending",
+   "5_poison_0": "pending"
+  },
+  "status": "pending",
+  "qa_usd_1000q": 0.818,
+  "ext_usd_1000d": 0.9378,
+  "categories": {
+   "dogru": 27,
+   "dogru_fazla": 3
+  },
+  "blind_grades": null
+ }
+]

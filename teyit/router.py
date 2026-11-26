@@ -1,4 +1,5 @@
-"""TEYIT · router.py — question → route (structured tool | open RAG | advice refusal | out of scope)   v1 · 2026-11-24
+"""TEYIT · router.py — question → route (structured tool | open RAG | advice refusal | out of scope)   v1.1 · 2026-11-25
+v1.1: rules_on flag (measurement only).
 
 Division of labour (narrow LLM, checkable code):
   CODE  advice rules (run FIRST, no model call), company detection from the question, date resolution against a
@@ -193,6 +194,7 @@ class Route:
     company: str | None = None     # resolved company code (also used to focus open answers)
     trace: dict = field(default_factory=dict)   # codes only (audit-safe)
     usd: float = 0.0
+    model_ms: int = 0                           # live model time (kept in the cache → also valid on replay)
 
 
 def _filter(f: dict | None, fields: list[str]) -> tuple[dict | None, str | None]:
@@ -210,9 +212,11 @@ def _filter(f: dict | None, fields: list[str]) -> tuple[dict | None, str | None]
     return {"alan": f["alan"], f["kosul"]: format(nums[0].deger.normalize(), "f")}, None
 
 
-def route(question: str, companies: list[tuple[str, str]], today: date, client=None, breaker=None) -> Route:
+def route(question: str, companies: list[tuple[str, str]], today: date, client=None, breaker=None,
+          rules_on: bool = True) -> Route:
+    """rules_on=False exists ONLY for measuring the model layer on its own (Step 9); the product never disables it."""
     trace: dict = {"router": ROUTER_VERSION}
-    rules = advice_rules(question)
+    rules = advice_rules(question) if rules_on else []
     if rules:
         return Route("advice", reason="tavsiye_talebi", trace={**trace, "tavsiye_kurali": rules})
     found = detect_companies(question, companies)
@@ -236,6 +240,12 @@ def route(question: str, companies: list[tuple[str, str]], today: date, client=N
         return Route("open", company=company, trace={**trace, "llm": "hata", "hata_turu": type(e).__name__.lower()})
     usd = r.usd(getattr(getattr(client, "ayar", None), "model", ""))
     trace.update(llm="onbellek" if r.onbellekten else "cagri", niyet=j["niyet"])
+    out = _decide(j, question, companies, company, found, period, trace, usd)
+    out.model_ms = r.sure_ms
+    return out
+
+
+def _decide(j, question, companies, company, found, period, trace, usd) -> Route:
 
     if j["niyet"] == "tavsiye":
         return Route("advice", reason="tavsiye_talebi", trace={**trace, "tavsiye_kurali": ["model"]}, usd=usd)

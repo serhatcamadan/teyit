@@ -123,3 +123,16 @@ def test_advice_text_has_no_numbers():
 
 def test_evidence_type():
     assert isinstance(ev(NEW)[0], Evidence)
+
+
+def test_offline_replay_counts_cache_misses(tmp_path, monkeypatch):
+    import pytest
+
+    from teyit.backends.openai_compat import ModelError
+    from teyit.qa import make_client, replay_misses
+    monkeypatch.setattr("teyit.qa.KOK", tmp_path)                       # empty cache dir
+    c = make_client("C", offline=True)
+    with pytest.raises(ModelError):
+        c.chat([{"role": "user", "content": "x"}], {"type": "object", "properties": {}, "required": [],
+                                                    "additionalProperties": False}, ad="t")
+    assert replay_misses(c) == 1 and replay_misses(None) == 0

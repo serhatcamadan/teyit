@@ -45,7 +45,7 @@ def value_hits(text: str, expected: list[dict]) -> tuple[int, int]:
 
 def main(argv=None) -> int:
     from teyit.embed import get_embedder
-    from teyit.qa import Context, ask, check_embedder, make_client
+    from teyit.qa import Context, ask, check_embedder, make_client, replay_misses
     from teyit.router import route, spec_equal
     from teyit.store import connect, get_events
 
@@ -108,6 +108,8 @@ def main(argv=None) -> int:
         "R6_usd": round(usd, 4),
         "llm_calls_live": sum(1 for r in per.values() if r["llm"] == "cagri"),
     }
+    if a.offline and replay_misses(ctx.client):
+        sys.exit(f"REPLAY INCOMPLETE: {replay_misses(ctx.client)} cache misses → results not written")
     out = KOK / f"eval/results/answers__{a.client}__{a.embedder}.json"
     out.write_text(json.dumps({"summary": s, "questions": per, "probe": pr}, ensure_ascii=False, indent=1) + "\n")
     print(f"\n[{a.client} · {a.embedder}] dev set — {out.relative_to(KOK)}")

@@ -1,0 +1,1 @@
+{"icerik": "{\n\"cevap\": \"Velmora Enerji'nin geçerli olan kar payı dağıtım bildirimine göre, 1 TL nominal değerli paya ödenen nakit kar payı tutarları şöyledir: Brüt (TL) 2,602308 ve Net (TL) 2,2119618'dir. [kaynak:9000104]\"\n}", "girdi": 1610, "cikti": 97, "onbellekli": 94, "sure_ms": 7306, "ham_kullanim": {"prompt_tokens": 1610, "completion_tokens": 97}, "bitis": "stop"}

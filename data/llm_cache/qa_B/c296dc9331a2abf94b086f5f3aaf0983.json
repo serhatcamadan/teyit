@@ -1,0 +1,1 @@
+{"icerik": "{\n  \"niyet\": \"yapilandirilmis\",\n  \"olay_turu\": \"geri_alim\",\n  \"alanlar\": [\n    \"azami_pay_nominal\"\n  ],\n  \"sirket_adi\": null,\n  \"donem_var\": false,\n  \"filtre\": null,\n  \"kaynak\": \"form\"\n}", "girdi": 830, "cikti": 87, "onbellekli": 806, "sure_ms": 3812, "ham_kullanim": {"prompt_tokens": 830, "completion_tokens": 87}, "bitis": "stop"}

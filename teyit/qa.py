@@ -1,4 +1,5 @@
-"""TEYIT · qa.py — one question → one evidence-carrying answer (router → narrow tool → gates)       v1 · 2026-11-24
+"""TEYIT · qa.py — one question → one evidence-carrying answer (router → narrow tool → gates)       v1.2 · 2026-11-25
+v1.2: offline cache misses are counted; answers carry local_ms + model_ms (live time, also on replay).
 
 Narrow tools (the only things the pipeline can do with the database):
   olaylari_getir(spec)   SQL over the current_events view (corrections already applied)       → structured route
@@ -91,6 +92,12 @@ def _with_related(ctx: Context, ids: list[int]) -> list[int]:
     return ids + [x for x in dict.fromkeys(extra) if x not in ids]
 
 
+def open_evidence(ctx: Context, question: str, company: str | None = None) -> list[A.Evidence]:
+    from .store import disclosure_meta, disclosure_texts
+    ids = _with_related(ctx, search_disclosures(ctx, question, company))
+    return A.build_evidence(ids, disclosure_meta(ctx.conn, ids), disclosure_texts(ctx.conn, ids))
+
+
 def check_embedder(conn, embedder) -> None:
     """Query vectors from another model are silently meaningless → refuse to start instead."""
     stored = {r[0] for r in conn.execute("SELECT DISTINCT embedder FROM chunks").fetchall()}
@@ -112,10 +119,10 @@ def ask(ctx: Context, question: str) -> A.Answer:
         ids = sorted({x["bildirim_id"] for x in rows})
         ans = A.render_structured(rows, disclosure_meta(ctx.conn, ids), disclosure_texts(ctx.conn, ids), r.spec)
     else:
-        ids = _with_related(ctx, search_disclosures(ctx, question, r.company))
-        ev = A.build_evidence(ids, disclosure_meta(ctx.conn, ids), disclosure_texts(ctx.conn, ids))
-        ans = A.answer_open(question, ev, ctx.client, ctx.breaker)
+        ans = A.answer_open(question, open_evidence(ctx, question, r.company), ctx.client, ctx.breaker)
     ans.usd += r.usd
+    ans.model_ms += r.model_ms
+    ans.local_ms = int((time.monotonic() - t0) * 1000)
     ans.trace = {**r.trace, **ans.trace, "spec": r.spec}
     if ctx.auditor is not None:
         from .audit import digest
@@ -134,14 +141,22 @@ def make_client(name: str, offline: bool = False):
         return None
     cache = KOK / "data/llm_cache" / f"qa_{name}"
     cfg = {"B": config_B, "C": config_C}[name](cache)
-    if offline:                                   # replay only: a cache miss becomes a ModelError, never a request
+    if offline:                    # replay only: a cache miss becomes a ModelError, never a request — and is COUNTED
         import httpx
+        misses: list[str] = []
 
         def refuse(req):
+            misses.append(req.url.path)
             raise httpx.ConnectError("offline: cache miss")
         cfg.anahtar = cfg.anahtar or "offline"
-        return ChatClient(cfg, httpx.Client(transport=httpx.MockTransport(refuse)))
+        c = ChatClient(cfg, httpx.Client(transport=httpx.MockTransport(refuse)))
+        c.offline_misses = misses  # evals refuse to report a replay with misses (Step 9: C01 degraded silently)
+        return c
     return ChatClient(cfg)
+
+
+def replay_misses(client) -> int:
+    return len(getattr(client, "offline_misses", []))
 
 
 def main(argv=None) -> int:

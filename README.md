@@ -3,8 +3,8 @@
 > Extracts a verifiable **event table** from KAP disclosures (Turkey's Public Disclosure Platform) and answers
 > questions **with evidence**: every number in an answer is checked by code to appear verbatim in its source disclosure.
 
-**Status:** Step 8/12 — question router (rules + narrow LLM), two narrow tools (SQL events / hybrid search), answers
-that carry evidence: code-rendered structured answers, evidence-first RAG with quote + number gates, advice refusal.
+**Status:** Step 9/12 — scored QA on the golden set, decision rule, guarded single blind measurement (in progress).
+Step 8: router (rules + narrow LLM), SQL / hybrid-search tools, evidence-first answers with quote + number gates.
 Blind set sealed; the [decision rule](docs/decision-rule.md) was written before any measurement. Automated KAP access
 is suspended pending a reply from MKK ([ADR-0001](docs/adr/0001-data-path.md)).
 
@@ -57,7 +57,7 @@ The running application, the KAP form labels, the synthetic disclosures and the 
 
 ## Documents
 [Step 1](docs/step-01-spike.md) · [Step 2](docs/step-02-numbers.md) · [Step 3](docs/step-03-data.md) ·
-[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) · [Step 7](docs/step-07-index.md) · [Step 8](docs/step-08-answer.md) ·
+[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) · [Step 7](docs/step-07-index.md) · [Step 8](docs/step-08-answer.md) · [Step 9](docs/step-09-qa.md) ·
 [Decision rule](docs/decision-rule.md) · [Data card](data/data-card.md) · [ADR-0001 data path](docs/adr/0001-data-path.md) ·
 [ADR-0002 scope/KVKK](docs/adr/0002-scope-kvkk.md)
 

@@ -103,6 +103,8 @@ class Answer:
     trace: dict = field(default_factory=dict)
     usd: float = 0.0
     debug: list = field(default_factory=list)      # (code, source id, sentence, detail) — terminal only
+    model_ms: int = 0                               # live model time of the calls behind this answer
+    local_ms: int = 0                               # this run's own processing time (retrieval, SQL, gates)
 
 
 def abstain(route: str, reason: str, trace: dict | None = None, usd: float = 0.0) -> Answer:
@@ -314,6 +316,12 @@ def answer_open(question: str, evidence: list[Evidence], client, breaker=None) -
         a = sources_only(evidence, "model_yok")
         a.trace["hata_turu"] = type(e).__name__.lower()
         return a
+    a = _finish_open(j, r, client, evidence)
+    a.model_ms = r.sure_ms
+    return a
+
+
+def _finish_open(j: dict, r, client, evidence: list[Evidence]) -> Answer:
     usd = r.usd(getattr(getattr(client, "ayar", None), "model", ""))
     trace = {"llm": "onbellek" if r.onbellekten else "cagri", "cumle": len(j.get("cumleler", []))}
     if not j.get("cevap_var") or not j.get("cumleler"):

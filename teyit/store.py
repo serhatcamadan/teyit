@@ -128,17 +128,39 @@ def get_events(conn, spec: dict) -> list[dict]:
 
 
 # ---- arama ------------------------------------------------------------------------------------------------------
+# Step 9 (v1.1): retrieval must be REPRODUCIBLE, or a cached model answer cannot be replayed (C01 in Step 8: the HNSW
+# index is rebuilt on every ingest with random levels → approximate neighbours changed → new prompt → cache miss).
+# Both searches order by a rounded score, then chunk_id; vector search is exact (no index) below EXACT_MAX_CHUNKS.
+EXACT_MAX_CHUNKS = 50_000
+
+
 def search_bm25(conn, query: str, k: int = 20) -> list[tuple[str, float]]:
-    rows = conn.execute("""SELECT chunk_id, content <@> to_bm25query(%s, 'chunks_bm25') AS skor
-                           FROM chunks ORDER BY skor LIMIT %s""", (query, k)).fetchall()
+    rows = conn.execute("""SELECT chunk_id, skor FROM (
+                             SELECT chunk_id, content <@> to_bm25query(%s, 'chunks_bm25') AS skor FROM chunks) t
+                           ORDER BY round(skor::numeric, 6), chunk_id LIMIT %s""", (query, k)).fetchall()
     return [(r[0], float(r[1])) for r in rows if r[1] < 0]   # skor 0 = eşleşme yok (sıralamaya yine de girer)
 
 
 def search_vector(conn, vector: list[float], k: int = 20) -> list[tuple[str, float]]:
     from pgvector import Vector
-    rows = conn.execute("""SELECT chunk_id, embedding <=> %s AS mesafe FROM chunks ORDER BY mesafe LIMIT %s""",
-                        (Vector(vector), k)).fetchall()
+    q = """SELECT chunk_id, embedding <=> %s AS mesafe FROM chunks
+           ORDER BY round((embedding <=> %s)::numeric, 6), chunk_id LIMIT %s"""
+    with conn.transaction():
+        n = conn.execute("SELECT count(*) FROM chunks").fetchone()[0]
+        if n <= EXACT_MAX_CHUNKS:
+            conn.execute("SET LOCAL enable_indexscan = off")          # exact scan: same answer every time
+        rows = conn.execute(q, (Vector(vector), Vector(vector), k)).fetchall()
     return [(r[0], float(r[1])) for r in rows]
+
+
+def vector_digest(conn) -> str:
+    """Fingerprint of the stored embeddings (rounded to 5 decimals): two ingests must give the same value."""
+    import hashlib
+    h = hashlib.md5()
+    for cid, emb in conn.execute("SELECT chunk_id, embedding FROM chunks ORDER BY chunk_id"):
+        h.update(cid.encode())
+        h.update(",".join(f"{x:.5f}" for x in emb.to_list()).encode())
+    return h.hexdigest()[:12]
 
 
 def rrf(*rankings: list[tuple[str, float]], k: int = RRF_K) -> list[tuple[str, float]]:
