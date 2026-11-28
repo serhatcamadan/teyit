@@ -48,6 +48,8 @@ make ablation    # extraction ablation table from eval/results/
 make db-up && make test-db                      # Postgres 18 + pgvector + pg_textsearch in Docker, integration tests
 make ingest METHOD=A RESET=1 && make eval-structured METHOD=A
 make ask Q="Ormisa Lojistik'in geri alım azami tutarı nedir?"   # one answer with [kaynak:ID] citations
+make serve EMBEDDER=qwen                        # UI + API on http://127.0.0.1:8001 (dev DB)
+make app-up && make app-ingest                  # the full stack in Docker (db + api), synthetic data only
 ```
 
 ## Data principle
@@ -57,7 +59,7 @@ The running application, the KAP form labels, the synthetic disclosures and the 
 
 ## Documents
 [Step 1](docs/step-01-spike.md) · [Step 2](docs/step-02-numbers.md) · [Step 3](docs/step-03-data.md) ·
-[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) · [Step 7](docs/step-07-index.md) · [Step 8](docs/step-08-answer.md) · [Step 9](docs/step-09-qa.md) · [Step 10](docs/step-10-security.md) ·
+[Step 4](docs/step-04-golden.md) · [Step 5](docs/step-05-parser.md) · [Step 6](docs/step-06-llm.md) · [Step 7](docs/step-07-index.md) · [Step 8](docs/step-08-answer.md) · [Step 9](docs/step-09-qa.md) · [Step 10](docs/step-10-security.md) · [Step 11](docs/step-11-api.md) ·
 [Decision rule](docs/decision-rule.md) · [Data card](data/data-card.md) · [ADR-0001 data path](docs/adr/0001-data-path.md) ·
 [ADR-0002 scope/KVKK](docs/adr/0002-scope-kvkk.md)
 

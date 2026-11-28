@@ -24,17 +24,28 @@ CORPORA = {"main": KOK / "data/synthetic", "hard": KOK / "data/synthetic/hard"}
 ODA_TUR = {"kar_payi_odada": "kar_payi"}            # ÖDA ile duyurulan kar payı → kar payı olayı (ADR-0002)
 
 
+def _online_client(method: str):
+    """Extraction client (live calls, cache written). Lives here, not in eval/: the API image ships no eval code."""
+    from .backends.openai_compat import ChatClient, config_B, config_C
+    ob = KOK / "data/llm_cache"
+    return ChatClient(config_B(ob / "B") if "B" in method else config_C(ob / "C"))
+
+
 def _offline_client(method: str):
     import httpx
 
     from .backends.openai_compat import ChatClient, config_B, config_C
+    misses: list[str] = []
 
     def yasak(req):
+        misses.append(req.url.path)
         raise httpx.ConnectError("offline: cache miss")
     ob = KOK / "data/llm_cache"
     a = config_B(ob / "B") if "B" in method else config_C(ob / "C")
     a.anahtar = a.anahtar or "offline"
-    return ChatClient(a, httpx.Client(transport=httpx.MockTransport(yasak)))
+    c = ChatClient(a, httpx.Client(transport=httpx.MockTransport(yasak)))
+    c.offline_misses = misses
+    return c
 
 
 def build(corpus: Path, method: str = "A", client=None) -> list[dict]:
@@ -99,9 +110,11 @@ def main() -> int:
     g = p.parse_args()
     client = None
     if g.method != "A":
-        from eval.extraction import _client
-        client = _offline_client(g.method) if g.offline else _client(g.method)
+        client = _offline_client(g.method) if g.offline else _online_client(g.method)
     kayitlar = build(CORPORA[g.corpus], g.method, client)
+    if getattr(client, "offline_misses", None):              # a miss silently falls back to [A] → refuse to load
+        raise SystemExit(f"STOP: {len(client.offline_misses)} extraction calls missing from the cache "
+                         f"(data/llm_cache/{'B' if 'B' in g.method else 'C'}) → nothing loaded")
     conn = connect()
     apply_schema(conn)
     if g.reset:

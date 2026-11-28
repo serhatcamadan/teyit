@@ -1,4 +1,5 @@
-"""TEYİT · backends/openai_compat.py — OpenAI uyumlu sohbet istemcisi (OpenAI + yerel Ollama)   v1.3 · 2026-11-24
+"""TEYİT · backends/openai_compat.py — OpenAI uyumlu sohbet istemcisi (OpenAI + yerel Ollama)   v1.4 · 2026-11-26
+v1.4: Config.onbellek_yaz — the public API reads the shipped cache but never stores a user's question (Step 11).
 v1.3: chat() takes a schema name and an optional local (bounded) schema, for the router and answer schemas of Step 8.
       Defaults are unchanged → extraction cache keys from Step 6 stay valid.
 v1.2: yerel şemaya dilbilgisi sınırları (olgu ≤ 12, alıntı ≤ 200, değer ≤ 40 kr). qwen3.5:4b düşünmeden de JSON'u
@@ -39,6 +40,7 @@ class Config:
     zaman_asimi_sn: float = float(os.environ.get("TEYIT_LLM_TIMEOUT", "180"))
     onbellek: Path | None = None
     max_cikti: int = 2048                     # sonsuz JSON üretimine karşı tavan
+    onbellek_yaz: bool = True                 # v1.4: the public API READS the shipped cache but never writes user questions
 
 
 class ModelError(RuntimeError):
@@ -138,7 +140,7 @@ class ChatClient:
                   cikti=k.get("completion_tokens", 0),
                   onbellekli=(k.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0, sure_ms=sure,
                   ham_kullanim={x: k[x] for x in ("prompt_tokens", "completion_tokens") if x in k})
-        if dosya:
+        if dosya and self.ayar.onbellek_yaz:
             dosya.parent.mkdir(parents=True, exist_ok=True)
             d = {x: getattr(c, x) for x in ("icerik", "girdi", "cikti", "onbellekli", "sure_ms", "ham_kullanim",
                                             "bitis")}

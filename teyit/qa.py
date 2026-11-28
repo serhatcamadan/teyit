@@ -142,12 +142,13 @@ def ask(ctx: Context, question: str) -> A.Answer:
     return ans
 
 
-def make_client(name: str, offline: bool = False):
+def make_client(name: str, offline: bool = False, cache_write: bool = True):
     from .backends.openai_compat import ChatClient, config_B, config_C
     if name == "none":
         return None
     cache = KOK / "data/llm_cache" / f"qa_{name}"
     cfg = {"B": config_B, "C": config_C}[name](cache)
+    cfg.onbellek_yaz = cache_write
     if offline:                    # replay only: a cache miss becomes a ModelError, never a request — and is COUNTED
         import httpx
         misses: list[str] = []

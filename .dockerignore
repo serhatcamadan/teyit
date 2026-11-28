@@ -1,0 +1,9 @@
+# TEYIT · allow-list for the API image (build context = repo root)                    v1 · 2026-11-26
+*
+!pyproject.toml
+!README.md
+!teyit/
+!db/
+!data/synthetic/
+!data/llm_cache/
+**/__pycache__

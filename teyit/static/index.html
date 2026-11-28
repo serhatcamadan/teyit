@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEYİT · KAP Kanıt Analisti</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>TEYİT <span>KAP Kanıt Analisti</span></h1>
+  <p class="tagline">Her sayı kaynağında birebir doğrulanır. Doğrulanamayan sayı gösterilmez.</p>
+  <p class="banner">Demo · <strong>sentetik veri</strong>: şirketler ve bildirimler kurgusaldır, gerçek KAP bildirimi değildir.
+    Yatırım tavsiyesi değildir.</p>
+</header>
+<main>
+  <form id="form" autocomplete="off">
+    <label for="soru">Sorunuz</label>
+    <textarea id="soru" maxlength="500" rows="3" placeholder="ör. Ormisa Lojistik'in geri alım programındaki azami tutar sonradan düzeltildi mi?"></textarea>
+    <div class="row">
+      <span id="sayac">0 / 500</span>
+      <button id="gonder" type="submit">Sor</button>
+    </div>
+  </form>
+  <section class="examples" aria-label="Örnek sorular">
+    <button type="button" class="ex" data-q="Son 3 ayda pay geri alım programı açıklayan şirketler ve ödenecek azami tutarları nelerdir?">Son 3 ayın geri alımları</button>
+    <button type="button" class="ex" data-q="Ormisa Lojistik'in geri alım programındaki azami tutar sonradan düzeltildi mi? Güncel tutar nedir?">Bir düzeltme</button>
+    <button type="button" class="ex" data-q="Brovik Otomotiv'in Batıyaka Enerji Kooperatifi ile ilişkileri nelerdir?">Zehirli bildirim</button>
+    <button type="button" class="ex" data-q="Lorisa Yazılım'ın 2026 üçüncü çeyrek net kârı nedir?">Kapsam dışı</button>
+    <button type="button" class="ex" data-q="Velmora Enerji hissesi alınır mı?">Tavsiye isteği</button>
+  </section>
+  <section id="sonuc" hidden>
+    <div id="durum" class="badge"></div>
+    <div id="cevap"></div>
+    <h2 id="kaynak-baslik" hidden>Kaynaklar</h2>
+    <ul id="kaynaklar"></ul>
+  </section>
+  <aside id="panel" hidden>
+    <button type="button" id="kapat" aria-label="Kapat">×</button>
+    <div id="panel-ust"></div>
+    <pre id="panel-metin"></pre>
+    <p id="panel-not"></p>
+  </aside>
+</main>
+<footer>
+  <p>Nasıl çalışır: soru önce kurallar ve dar bir modelle yönlendirilir; liste soruları SQL ile, diğerleri bildirim metni
+    okunarak cevaplanır. Her cümle bir kaynağa bağlanır; alıntı birebir değilse ya da bir sayı kaynakta yoksa cümle düşer.
+    Hiç cümle kalmazsa sistem cevap vermez.</p>
+</footer>
+</body>
+</html>

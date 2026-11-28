@@ -1,0 +1,75 @@
+# TEYIT · deploy/app/compose.yaml — full stack: Postgres 18 (+pgvector, pg_textsearch) + API     v1.1 · 2026-11-27
+# Local:   make app-up      → http://127.0.0.1:8001   (first build ~10 min: torch CPU + embedding model)
+#          make app-ingest  → loads the synthetic corpus once (A+C extraction from the shipped cache, no API calls)
+# Secrets: OPENAI_API_KEY comes from YOUR shell / deploy/app/.env (never committed). Without it the API runs
+#          without the model (advice rules + source lists only) — by design, not an error.
+name: teyit
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+x-app-env: &app-env
+  TEYIT_DB_URL: postgresql://teyit:${TEYIT_DB_PAROLA:-teyit}@db:5432/teyit
+  TEYIT_EMBEDDER: qwen
+
+services:
+  db:
+    <<: *hardening
+    build: ../db
+    image: teyit-db:pg18-ts1.4.0
+    read_only: false                       # Postgres writes its own files (data volume + run dir)
+    cap_drop: []                           # the image entrypoint chowns the data dir as root, then drops to postgres
+    environment:
+      POSTGRES_USER: teyit
+      POSTGRES_PASSWORD: ${TEYIT_DB_PAROLA:-teyit}
+      POSTGRES_DB: teyit
+    volumes: ["teyit-veri:/var/lib/postgresql"]
+    expose: ["5432"]                        # internal network only, never published
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teyit -d teyit"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api:
+    <<: *hardening
+    build: {context: ../.., dockerfile: deploy/app/Dockerfile}
+    image: teyit-api:0.11.0
+    environment:
+      <<: *app-env
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      TEYIT_DENETIM_YOL: /app/logs/denetim.jsonl
+      TEYIT_DENETIM_TUZ: ${TEYIT_DENETIM_TUZ:-}
+      TEYIT_GUVENILIR_VEKIL: ${TEYIT_GUVENILIR_VEKIL:-0}
+      TEYIT_LIMIT_DAKIKA: ${TEYIT_LIMIT_DAKIKA:-6}
+      TEYIT_LIMIT_GUN: ${TEYIT_LIMIT_GUN:-100}
+      TEYIT_GUNLUK_USD: ${TEYIT_GUNLUK_USD:-0.50}
+    ports: ["127.0.0.1:${TEYIT_PORT:-8001}:8000"]
+    # named volume, not ./logs: Docker creates a bind-mount dir as root on Linux and the API runs as uid 10001
+    # (Mac's Docker Desktop hides this). A named volume copies /app/logs from the image, owner included.
+    # Read: docker compose exec api tail -n 5 /app/logs/denetim.jsonl
+    volumes: ["teyit-logs:/app/logs"]
+    mem_limit: 2g
+    depends_on:
+      db: {condition: service_healthy}
+
+  ingest:                                   # one-shot: docker compose run --rm ingest
+    profiles: ["ingest"]
+    image: teyit-api:0.11.0
+    read_only: true
+    tmpfs: ["/tmp"]
+    environment: *app-env
+    command: ["python", "-m", "teyit.ingest", "--corpus", "main", "--method", "A+C", "--embedder", "qwen",
+              "--offline", "--reset"]
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  teyit-veri:
+  teyit-logs:

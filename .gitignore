@@ -22,3 +22,7 @@ eval/results/*__real*.json
 
 # blind set stays local until the single measurement in Step 9; only its hash is committed (docs/blind-seal.json)
 data/blind/blind.jsonl
+
+# Step 11
+deploy/app/.env
+deploy/app/logs/

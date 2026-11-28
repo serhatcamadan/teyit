@@ -221,3 +221,47 @@ def test_sql_injection_in_question_and_company(loaded):
     assert a.abstain and a.reason == "sirket_bulunamadi"
     search_bm25(conn, "x'); DELETE FROM chunks; --", 5)
     assert counts(conn) == before
+
+
+# ---- Step 11: HTTP API on the real database -------------------------------------------------------------------------
+def _api(conn, client, budget=None):
+    from fastapi.testclient import TestClient
+
+    from teyit.api import create_app
+    return TestClient(create_app(context=_ctx(conn, client), budget=budget))
+
+
+def test_api_answers_with_sources_and_refuses_advice(loaded):
+    pytest.importorskip("fastapi")
+    from fakes import FakeClient, router_reply
+    conn, _, _ = loaded
+    c = FakeClient(teyit_yonlendirici=router_reply(sirket_adi="Revnak Kimya"))
+    api = _api(conn, c)
+    d = api.post("/sor", json={"soru": "Revnak Kimya'nın geri alım programlarının güncel azami tutarları ne kadar?"}).json()
+    assert d["yol"] == "structured" and [k["id"] for k in d["kaynaklar"]] == [9000019, 9000084]
+    assert {k["durum"] for k in d["kaynaklar"]} == {"duzeltme"} and "[kaynak:9000019]" in d["cevap"]
+    adv = api.post("/sor", json={"soru": "Velmora Enerji hissesi alınır mı?"}).json()
+    assert adv["yol"] == "advice" and adv["kaynaklar"] == [] and len(c.calls) == 1   # advice made no model call
+    h = api.get("/saglik").json()
+    assert h["veritabani"] == "ok" and h["model"] == "gpt" and h["hazir"] and h["parca"] == 179
+
+
+def test_api_source_text_strips_injection(loaded):
+    pytest.importorskip("fastapi")
+    conn, _, _ = loaded
+    d = _api(conn, None).get("/kaynak/9000144").json()
+    assert "5.000.000.000" not in d["metin"] and d["cikarilan_kaliplar"] and d["uyari"]
+    assert _api(conn, None).get("/kaynak/1").status_code == 404
+
+
+def test_api_over_budget_runs_without_model(loaded):
+    pytest.importorskip("fastapi")
+    from fakes import FakeClient, router_reply
+
+    from teyit.api import DailyBudget
+    conn, _, _ = loaded
+    b = DailyBudget(0.0)                                                       # already spent
+    c = FakeClient(teyit_yonlendirici=router_reply(niyet="acik"))
+    d = _api(conn, c, b).post("/sor", json={"soru": "Ormisa Lojistik'in geri alım azami tutarı nedir?"}).json()
+    assert c.calls == [] and d["cevapsiz"] and d["sebep"] == "model_yok"
+    assert not any(ch.isdigit() for ch in d["cevap"].replace("[kaynak:", "").split("]")[-1])

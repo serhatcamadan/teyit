@@ -1,4 +1,4 @@
-# TEYIT v2 · 2026-11-24 · sürümler 2026-11-23 PyPI'den doğrulandı
+# TEYIT v3 · 2026-11-26 · sürümler 2026-11-23 PyPI'den doğrulandı
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -7,11 +7,11 @@ build-backend = "setuptools.build_meta"
 include = ["teyit*"]
 
 [tool.setuptools.package-data]
-teyit = ["web/*"]
+teyit = ["static/*"]
 
 [project]
 name = "teyit"
-version = "0.1.0"
+version = "0.11.0"
 description = "KAP Kanıt Analisti — her sayısı kaynağında birebir doğrulanan olay tablosu"
 readme = "README.md"
 requires-python = ">=3.11"

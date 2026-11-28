@@ -1,4 +1,4 @@
-# TEYIT · Makefile                                                          v2.5 · 2026-11-26
+# TEYIT · Makefile                                                          v2.6 · 2026-11-26
 # All targets call .venv/bin/ directly (no activation needed).
 VENV := .venv/bin
 UA   := TeyitArastirma/0.1 (kisisel portfolyo; istekler arasi >=2 sn; github.com/serhatcamadan/teyit)
@@ -10,7 +10,8 @@ SUBSET ?= all
         eval-extraction measure-A measure-B measure-C-dry measure-C ablation diag-B diag-C \
         install-embed db-up db-down db-psql ingest eval-structured eval-retrieval test-db \
         ask dev-answers dev-answers-replay qa-eval decide blind-run blind-grade \
-        security-eval scan-secrets audit-deps
+        security-eval scan-secrets audit-deps serve app-up app-ingest app-down app-logs smoke \
+        vps-gonder yayinla vps-ingest
 
 install:         ## venv + dev dependencies
 	python3 -m venv .venv && $(VENV)/python -m pip install -q -U pip && $(VENV)/pip install -q -e ".[dev,api,db]"
@@ -124,3 +125,30 @@ scan-secrets:    ## no API keys / auth headers in tracked files or the LLM cache
 	$(VENV)/python tools/scan_secrets.py
 audit-deps:      ## known vulnerabilities in installed dependencies (pip-audit, queries PyPI/OSV)
 	$(VENV)/pip install -q pip-audit && $(VENV)/pip-audit --skip-editable
+
+# ---- Step 11: API + full stack in Docker ---------------------------------------------------------------------------
+APP = docker compose -f deploy/app/compose.yaml
+serve:           ## dev server on the dev DB (make db-up first): http://127.0.0.1:8001
+	TEYIT_DB_URL=$(DB_URL) TEYIT_EMBEDDER=$(EMBEDDER) $(VENV)/uvicorn teyit.api:create_app --factory --host 127.0.0.1 --port 8001
+app-up:          ## build + start db and api (first build ~10 min) → http://127.0.0.1:8001
+	$(APP) up -d --build --wait db api
+app-ingest:      ## load the synthetic corpus into the stack's own database (offline, from the shipped cache)
+	$(APP) --profile ingest run --rm ingest
+app-down:
+	$(APP) down
+app-logs:
+	$(APP) logs --tail 50 api
+smoke:           ## the five UI example questions against a running API: make smoke URL=http://127.0.0.1:8001
+	$(VENV)/python tools/smoke_api.py $(or $(URL),http://127.0.0.1:8001)
+
+# ---- Step 11b: VPS (runtime files only, no git on the server — same rule as Kalkan) -------------------------------
+VPS ?= vps
+VPS_DIR ?= teyit
+VPS_COMPOSE = cd $(VPS_DIR)/deploy/app && docker compose -f compose.yaml -f compose.vps.yaml
+vps-gonder:      ## rsync ONLY what the image needs (no data/real, data/blind, eval, tests, git history)
+	rsync -az --delete --relative --exclude '__pycache__' --exclude 'deploy/app/.env' --exclude 'deploy/app/logs' \
+	  pyproject.toml README.md .dockerignore teyit db data/synthetic data/llm_cache deploy/app deploy/db $(VPS):$(VPS_DIR)/
+yayinla: test vps-gonder  ## test → send → (re)build + start on the VPS → health
+	ssh $(VPS) '$(VPS_COMPOSE) up -d --build --wait db api && curl -s 127.0.0.1:8001/saglik'
+vps-ingest:      ## load the synthetic corpus on the VPS (offline, shipped cache)
+	ssh $(VPS) '$(VPS_COMPOSE) --profile ingest run --rm ingest'
