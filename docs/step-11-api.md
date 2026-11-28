@@ -53,3 +53,20 @@ architecture from the Mac). The OpenAI key lives in `deploy/app/.env` on the ser
 | Y7 | After start: host `available` ≥ 1.5 GiB; teyit-api ≤ 1.6 GiB; Kalkan health unchanged |
 | Y8 | Certificate for the new name ≤ 60 s; `make smoke URL=https://…` 5/5 OK; p50 ≤ 4 s (model calls dominate) |
 | Y9 | Vector digest on the VPS differs from both Mac and local Docker (amd64); events digest `d7e446cccbca` |
+
+## 11b. Results (2026-11-28)
+| # | Result |
+|---|---|
+| Y6 | Build on the VPS **4.5 min** (predicted ≤ 25; the Mac's 18 min was the home-line model download). Image ≈ 4 GB. |
+| Y8 | Certificate for `kap-teyit.duckdns.org` in **≈ 6 s** after the Caddy restart. `make smoke URL=https://kap-teyit.duckdns.org`: **5/5 OK**; S01 2.3 s, A01 4.5 s, A10 3.3 s, C05 0.9 s, T01 0 ms (rule refusal, no model) → p50 2.3 s. |
+| Y9 | Events digest `d7e446cccbca` (same as Mac); vector digest `10c4acf25b56` (third value: Mac, Docker-on-Mac, VPS all differ). |
+| — | First start on the VPS: `PermissionError` — the `./logs` bind mount is created root-owned on Linux, the API runs as uid 10001 (Docker Desktop on the Mac hides ownership). Logs moved to a named volume; the model is now loaded once even when a later start-up step fails. |
+
+**Incident — Kalkan's domain served TEYIT (found by the check that was planned for it).** After the shared Caddy came
+up, `https://kalkan-serhat.duckdns.org/saglik` answered with TEYIT's health JSON. Cause: a compose *service name* is
+a DNS name on **every** network the service joins. TEYIT's service was called `api` (alias `teyit-api` added on
+`edge`); Kalkan's Caddyfile proxies to `api:8000`; Caddy sits on both networks, so `api` resolved to either project.
+Mitigation within minutes: disconnect TEYIT from `edge`. Fix: the service is now `teyit-api` (unique name, no
+alias), nothing on `edge` is called `api` any more. Lesson for shared networks: unique service names, and the
+"other site still answers as itself" check runs after every change to the shared proxy — it is the check that
+caught this.

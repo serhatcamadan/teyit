@@ -131,13 +131,13 @@ APP = docker compose -f deploy/app/compose.yaml
 serve:           ## dev server on the dev DB (make db-up first): http://127.0.0.1:8001
 	TEYIT_DB_URL=$(DB_URL) TEYIT_EMBEDDER=$(EMBEDDER) $(VENV)/uvicorn teyit.api:create_app --factory --host 127.0.0.1 --port 8001
 app-up:          ## build + start db and api (first build ~10 min) → http://127.0.0.1:8001
-	$(APP) up -d --build --wait db api
+	$(APP) up -d --build --wait db teyit-api
 app-ingest:      ## load the synthetic corpus into the stack's own database (offline, from the shipped cache)
 	$(APP) --profile ingest run --rm ingest
 app-down:
 	$(APP) down
 app-logs:
-	$(APP) logs --tail 50 api
+	$(APP) logs --tail 50 teyit-api
 smoke:           ## the five UI example questions against a running API: make smoke URL=http://127.0.0.1:8001
 	$(VENV)/python tools/smoke_api.py $(or $(URL),http://127.0.0.1:8001)
 
@@ -149,6 +149,6 @@ vps-gonder:      ## rsync ONLY what the image needs (no data/real, data/blind, e
 	rsync -az --delete --relative --exclude '__pycache__' --exclude 'deploy/app/.env' --exclude 'deploy/app/logs' \
 	  pyproject.toml README.md .dockerignore teyit db data/synthetic data/llm_cache deploy/app deploy/db $(VPS):$(VPS_DIR)/
 yayinla: test vps-gonder  ## test → send → (re)build + start on the VPS → health
-	ssh $(VPS) '$(VPS_COMPOSE) up -d --build --wait db api && curl -s 127.0.0.1:8001/saglik'
+	ssh $(VPS) '$(VPS_COMPOSE) up -d --build --wait db teyit-api && curl -s 127.0.0.1:8001/saglik'
 vps-ingest:      ## load the synthetic corpus on the VPS (offline, shipped cache)
 	ssh $(VPS) '$(VPS_COMPOSE) --profile ingest run --rm ingest'

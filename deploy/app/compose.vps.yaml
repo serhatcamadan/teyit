@@ -1,14 +1,11 @@
-# TEYIT · deploy/app/compose.vps.yaml — VPS overlay: join the shared "edge" network of the single Caddy   v1 · 2026-11-27
+# TEYIT · deploy/app/compose.vps.yaml — VPS overlay: join the shared "edge" network of the single Caddy   v1.1 · 2026-11-28
 # Usage on the VPS (inside ~/teyit/deploy/app):
 #   docker network create edge            # once; Kalkan's Caddy joins the same network
-#   docker compose -f compose.yaml -f compose.vps.yaml up -d --build --wait db api
+#   docker compose -f compose.yaml -f compose.vps.yaml up -d --build --wait db teyit-api
 # The API stays bound to 127.0.0.1 on the host; the internet reaches it ONLY through Caddy (TLS, 16 KB body cap).
 services:
-  api:
-    networks:
-      default: {}
-      edge:
-        aliases: [teyit-api]
+  teyit-api:                              # v1.1: was "api" + alias → the name "api" also leaked onto edge
+    networks: [default, edge]
     environment:
       TEYIT_GUVENILIR_VEKIL: "1"          # behind Caddy, which overwrites X-Forwarded-For with what it saw
 

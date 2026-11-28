@@ -1,4 +1,4 @@
-# TEYIT · deploy/app/compose.yaml — full stack: Postgres 18 (+pgvector, pg_textsearch) + API     v1.1 · 2026-11-27
+# TEYIT · deploy/app/compose.yaml — full stack: Postgres 18 (+pgvector, pg_textsearch) + API     v1.2 · 2026-11-28
 # Local:   make app-up      → http://127.0.0.1:8001   (first build ~10 min: torch CPU + embedding model)
 #          make app-ingest  → loads the synthetic corpus once (A+C extraction from the shipped cache, no API calls)
 # Secrets: OPENAI_API_KEY comes from YOUR shell / deploy/app/.env (never committed). Without it the API runs
@@ -37,7 +37,9 @@ services:
       timeout: 3s
       retries: 30
 
-  api:
+  # service name = DNS name on EVERY network it joins. "api" collided with Kalkan's api on the shared edge network
+  # (v1.1: Caddy sent kalkan-serhat.duckdns.org traffic to TEYIT). Unique name, no aliases needed.
+  teyit-api:
     <<: *hardening
     build: {context: ../.., dockerfile: deploy/app/Dockerfile}
     image: teyit-api:0.11.0

@@ -192,7 +192,7 @@ def create_app(context=None, budget: DailyBudget | None = None):
         r.headers["Cache-Control"] = "no-store"
         return r
 
-    @app.get("/")
+    @app.api_route("/", methods=["GET", "HEAD"])
     def index():
         return FileResponse(static / "index.html")
 
